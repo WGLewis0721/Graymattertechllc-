@@ -38,34 +38,31 @@ def blop(f0, f1, amp):
 
 
 def crew(buf, rng):
-    # Polisher spinning down to a stop
-    place(buf, 0.0, 1.8, lambda t: 0.10 * (1 - t / 1.8) * (0.7 + 0.3 * math.sin(TAU * 38 * t)) * math.sin(TAU * 140 * t)
-          + 0.03 * (1 - t / 1.8) * rng.uniform(-1, 1))
-    # Neighbour's sprinkler, a soft swish under the spot
-    place(buf, 2.0, 11.0, lambda t: 0.012 * (0.6 + 0.4 * math.sin(TAU * 1.3 * t)) * rng.uniform(-1, 1))
-    # Checklist tap at 8.0s
-    place(buf, 8.0, 0.2, click(rng, 0.5, 300))
-    place(buf, 8.0, 0.06, ping(2400, 0.25, 120))
-    # Van side door latch at 12.2s
-    place(buf, 12.2, 0.3, click(rng, 0.6, 120))
-    place(buf, 12.2, 0.1, ping(1400, 0.2, 60))
+    # Sprinkler swish on the first wide shot
+    place(buf, 0.0, 5.0, lambda t: 0.012 * (0.6 + 0.4 * math.sin(TAU * 1.3 * t)) * rng.uniform(-1, 1))
+    # Cloth squeak on the door
+    place(buf, 2.6, 2.0, lambda t: 0.02 * (0.5 + 0.5 * math.sin(TAU * 6 * t)) * math.sin(TAU * 2700 * t)
+          * min(1, t / 0.1) * min(1, (2.0 - t) / 0.2))
+    # Tap on the last line of the checklist
+    place(buf, 8.8, 0.2, click(rng, 0.5, 300))
+    place(buf, 8.8, 0.06, ping(2400, 0.25, 120))
+    # Footsteps on gravel as the detailer walks off
+    for ts in [10.0 + 0.5 * i for i in range(6)]:
+        place(buf, ts, 0.12, click(rng, 0.18, 90))
 
 
 def conservator(buf, rng):
-    # One low synth note under the opening
-    place(buf, 0.0, 2.0, lambda t: 0.05 * min(1, t / 0.3) * min(1, (2.0 - t) / 0.4) * math.sin(TAU * 110 * t))
-    # Pour: faint hiss and a few bubbles
-    place(buf, 0.2, 1.2, lambda t: 0.015 * rng.uniform(-1, 1) * (1 - t / 1.2))
-    for ts in (0.6, 0.9, 1.25, 1.55, 1.8):
-        place(buf, ts, 0.15, blop(380, 620, 0.22))
+    # One low synth note under the gallery opening
+    place(buf, 0.0, 2.5, lambda t: 0.05 * min(1, t / 0.3) * min(1, (2.5 - t) / 0.4) * math.sin(TAU * 110 * t))
     # Microfiber squeak on the panel
-    place(buf, 2.2, 2.4, lambda t: 0.025 * (0.5 + 0.5 * math.sin(TAU * 6 * t)) * math.sin(TAU * 2700 * t)
-          * min(1, t / 0.1) * min(1, (2.4 - t) / 0.2))
-    # Metal tap at 8.2s, when the panel turns out to be a car door
-    place(buf, 8.2, 0.8, lambda t: 0.4 * math.exp(-6 * t) * math.sin(TAU * 1800 * t)
-          + 0.15 * math.exp(-9 * t) * math.sin(TAU * 3600 * t))
-    # Label flip tick at 12.25s
-    place(buf, 12.25, 0.03, click(rng, 0.25, 400))
+    place(buf, 2.6, 2.0, lambda t: 0.025 * (0.5 + 0.5 * math.sin(TAU * 6 * t)) * math.sin(TAU * 2700 * t)
+          * min(1, t / 0.1) * min(1, (2.0 - t) / 0.2))
+    # Pour into the cylinder: faint hiss and bubbles
+    place(buf, 7.6, 1.2, lambda t: 0.015 * rng.uniform(-1, 1) * (1 - t / 1.2))
+    for ts in (7.7, 8.0, 8.3, 8.6, 8.9):
+        place(buf, ts, 0.15, blop(380, 620, 0.22))
+    # Plaque flips to AFTER
+    place(buf, 10.25, 0.03, click(rng, 0.25, 400))
 
 
 def write(path, buf):

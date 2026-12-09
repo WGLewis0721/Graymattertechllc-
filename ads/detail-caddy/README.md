@@ -1,29 +1,56 @@
 # Detail Caddy: 15-second ad animatics
 
-Two ads from the Creative Director Mode slate, rendered for review.
+Two ads from the Creative Director Mode slate, rebuilt as storyboard-style animatics so the story reads without explanation.
 
 | File | Route | Length |
 |---|---|---|
 | `crew-of-one/crew-of-one.mp4` | Crew of One (grounded) | 15 s, 1080×1920, 30 fps |
+| `crew-of-one/storyboard.png` | Crew of One, six beats with timecodes and on-screen text | 1200 px wide |
 | `conservator/conservator.mp4` | Conservator (unexpected) | 15 s, 1080×1920, 30 fps |
+| `conservator/storyboard.png` | Conservator, six beats with timecodes and on-screen text | 1200 px wide |
 
-## Fidelity
+## Story and fidelity
 
-- These are **animatics**: timed motion graphics that follow the scripts beat by beat. They are not live footage.
+- Each beat has a recognizable person, object, or action, and an on-screen caption that states it. Nothing depends on a voiceover.
+- These are **animatics**: flat SVG figures and timed motion that follow the script beat by beat. They are not live footage.
 - Phone screens are **concept mockups**. Detail Caddy is not a shipping app.
 - The conservator's narration appears as **on-screen captions**. No voice was recorded.
 - Sound is **synthesized placeholder** (polisher, tap, latch, pour, squeak). There is no music.
 - The ratio figures (1 : 9, 400 mL, 40 mL / 360 mL) are **examples**, not a recommended mix.
 
-## Source and rebuild
+## Layout
 
-Each ad is one HTML file driven by `window.render(t)`, where `t` is seconds. The tools render it frame by frame.
+| Path | What it is |
+|---|---|
+| `shared/figures.js` | Shared SVG helpers: `person()`, `car()`, `bucket()`, `doorPanel()`, `backdrop()`, swirl marks. Both ads draw their figures from here. |
+| `crew-of-one/index.html` | Crew of One animatic. Exposes `window.render(t)`, where `t` is seconds. |
+| `conservator/index.html` | Conservator animatic. Same `window.render(t)` contract. |
+| `tools/render-frames.cjs` | Renders an animatic to JPEG frames with Playwright (Chromium). |
+| `tools/make-sfx.py` | Writes the placeholder sound bed as a WAV: `crew` or `conservator`. |
+| `tools/shoot-page.cjs` | Screenshots a full HTML page, used for the storyboard sheets. |
+
+## Rebuild
+
+Set a scratch directory first, then run from the repository root.
 
 ```sh
-node tools/render-frames.cjs crew-of-one/index.html "$TMP/frames-crew"
+TMP=/tmp/detail-caddy-build   # any scratch directory
+
+# Crew of One
+node tools/render-frames.cjs crew-of-one/index.html "$TMP/frames-crew" 30 15
 python3 tools/make-sfx.py crew "$TMP/crew.wav"
 ffmpeg -y -framerate 30 -i "$TMP/frames-crew/f%04d.jpg" -i "$TMP/crew.wav" \
-  -c:v libx264 -pix_fmt yuv420p -crf 20 -c:a aac -b:a 160k -t 15 crew-of-one/crew-of-one.mp4
+  -c:v libx264 -pix_fmt yuv420p -crf 18 -preset medium -c:a aac -b:a 128k \
+  -shortest -movflags +faststart crew-of-one/crew-of-one.mp4
+
+# Conservator
+node tools/render-frames.cjs conservator/index.html "$TMP/frames-conservator" 30 15
+python3 tools/make-sfx.py conservator "$TMP/conservator.wav"
+ffmpeg -y -framerate 30 -i "$TMP/frames-conservator/f%04d.jpg" -i "$TMP/conservator.wav" \
+  -c:v libx264 -pix_fmt yuv420p -crf 18 -preset medium -c:a aac -b:a 128k \
+  -shortest -movflags +faststart conservator/conservator.mp4
 ```
 
-Swap `crew` for `conservator` and the matching paths for the second ad.
+Check each MP4 with `ffprobe` (expect 1080×1920, 30 fps, 15.000 s).
+
+The storyboard PNGs are screenshots of a sheet built from the rendered frames. Each panel shows one frame at the beat's midpoint, with its timecode, a plain description of the action, and the on-screen caption. The sheet source is not committed. To regenerate a sheet, rebuild the HTML from the frames and run `node tools/shoot-page.cjs <sheet.html> <out.png> 1200 1`.

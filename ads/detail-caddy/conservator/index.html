@@ -2,134 +2,90 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Detail Caddy · Conservator · animatic</title>
+<title>Detail Caddy · Conservator · storyboard animatic</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 #stage{position:relative;width:1080px;height:1920px;overflow:hidden}
-.layer{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
+.scene > svg{position:absolute;left:0;top:0}
 .abs{position:absolute}
-#wm{position:absolute;left:0;right:0;bottom:60px;text-align:center;font-size:22px;letter-spacing:5px;font-weight:600;color:rgba(255,255,255,.5);z-index:99}
-#cap{position:absolute;left:70px;right:70px;top:1520px;text-align:center;font-family:"DejaVu Serif",Georgia,serif;font-size:50px;line-height:1.3;color:#f4eee2;text-shadow:0 2px 18px rgba(0,0,0,.75);z-index:60;opacity:0}
+.cap{position:absolute;left:70px;right:70px;top:1560px;text-align:center;font-family:"DejaVu Serif",Georgia,serif;font-size:60px;line-height:1.3;color:#f4eee2;text-shadow:0 2px 18px rgba(0,0,0,.75);opacity:0}
+.cap.dark{color:#1b1b1f;text-shadow:none}
+#wm{position:absolute;left:0;right:0;bottom:36px;text-align:center;font-size:20px;letter-spacing:5px;font-weight:600;color:rgba(255,255,255,.55);z-index:99}
 
-/* S1: pour into a graduated cylinder */
-#s1{background:#050506}
-#cyl{left:380px;top:250px;width:320px;height:1320px;border:4px solid rgba(255,255,255,.38);border-radius:26px 26px 70px 70px;overflow:hidden;background:rgba(255,255,255,.03)}
-#liq{left:0;bottom:0;width:312px;height:0;background:linear-gradient(90deg,#7a3f07,#ec9d2e 38%,#ffd27a 55%,#b86a10 100%)}
-#stream{left:532px;top:150px;width:8px;height:0;background:linear-gradient(#f4b44f,#c97a1c);opacity:0}
-#rake1{left:-600px;top:0;width:520px;height:1920px;background:linear-gradient(90deg,transparent,rgba(255,236,200,.16),transparent)}
+/* Museum label card, used for BEFORE (scene 3) and BEFORE → AFTER (scene 5) */
+.lc{position:absolute;left:200px;top:400px;width:680px;height:900px;background:#f2eee4;border-radius:8px;box-shadow:0 30px 70px rgba(0,0,0,.6);overflow:hidden}
+.lc .tagB,.lc .tagA{position:absolute;left:60px;top:64px;font-weight:600;font-size:24px;letter-spacing:10px;color:#4a463f}
+.lc .tagA{opacity:0}
+.lc .ttl{position:absolute;left:60px;top:112px;font-family:"DejaVu Serif",Georgia,serif;font-size:60px;color:#1d1b18}
+.lc .sub{position:absolute;left:60px;top:196px;font-family:"DejaVu Serif",Georgia,serif;font-size:28px;color:#5b564e}
+.lc .thumb{position:absolute;left:60px;top:270px;width:560px;height:440px;overflow:hidden;background:#15141a}
+.lc .thB,.lc .thA{position:absolute;left:0;top:0;width:560px;height:440px;overflow:hidden}
+.lc .thB{background:linear-gradient(165deg,#2e2c36,#16151b 55%,#25232c)}
+.lc .thB svg{position:absolute;left:0;top:0}
+.lc .thA{opacity:0;background:linear-gradient(165deg,#3b3947 0%,#1d1c24 50%,#2d2b36 100%)}
+.lc .glint{position:absolute;left:-200px;top:120px;width:900px;height:120px;transform:rotate(-14deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent)}
+.lc .noteB,.lc .noteA{position:absolute;left:60px;top:750px;font-size:26px;color:#5b564e}
+.lc .noteA{opacity:0}
 
-/* S2: raking light on a dark panel, microfiber wipes the swirl marks */
-#s2{background:#0a090c}
-#panel2{left:110px;top:360px;width:860px;height:1200px;border-radius:36px;background:linear-gradient(165deg,#2e2c36 0%,#16151b 55%,#25232c 100%);overflow:hidden}
-#rake2{left:-700px;top:0;width:700px;height:1200px;background:linear-gradient(90deg,transparent,rgba(255,240,210,.16),transparent)}
-#swirl{left:0;top:0}
-#cloth2{left:0;top:840px;width:240px;height:170px;border-radius:42px;background:linear-gradient(160deg,#fbfaf6,#e2ded3);box-shadow:0 22px 40px rgba(0,0,0,.5);opacity:0}
-
-/* S3: museum wall label, BEFORE then flips to AFTER */
-#s3{background:#0a090c}
-#label{left:200px;top:400px;width:680px;height:900px;background:#f2eee4;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.6);overflow:hidden}
-#thumbBefore{left:0;top:0;width:560px;height:440px;background:linear-gradient(165deg,#2e2c36,#16151b 55%,#25232c)}
-#thumbAfter{left:0;top:0;width:560px;height:440px;opacity:0;background:linear-gradient(165deg,#3b3947 0%,#1d1c24 50%,#2d2b36 100%);overflow:hidden}
-
-/* S4: shop lights on, the panel is a car door in a bay */
-#s4{background:linear-gradient(180deg,#2b2d33 0%,#17181c 60%,#0f1014 100%)}
-#bars{left:0;top:0;width:1080px;height:1920px}
-.bar{position:absolute;left:160px;width:760px;height:14px;border-radius:7px;background:#f4f1ea;box-shadow:0 0 40px rgba(255,250,235,.6)}
-#door{left:0;top:0;opacity:0}
-
-/* S5: the product moment, mix from the label */
-#s5{background:#0a090c}
-#calc{left:150px;top:700px;width:780px;height:800px;background:#fff;border-radius:44px;padding:56px 60px;box-shadow:0 30px 80px rgba(0,0,0,.5);color:#1b1b1f;opacity:0}
-.kv{display:flex;justify-content:space-between;font-size:32px}
-.kv span:first-child{color:#5d5a63}
-.kv span:last-child{font-weight:600}
-.num{font-size:112px;font-weight:700;letter-spacing:-3px;line-height:1.1}
-
-/* S7: end card */
-#s7{background:linear-gradient(180deg,#171320 0%,#0a090c 100%)}
+/* Mix card, full frame (scene 4) */
+.kv{position:absolute;left:80px;width:920px;display:flex;justify-content:space-between;font-size:48px;color:#5d5a63}
+.kv b{color:#1b1b1f;font-weight:600}
+.num{position:absolute;left:76px;font-size:250px;font-weight:700;letter-spacing:-6px;color:#1b1b1f;line-height:1}
 </style>
 </head>
 <body>
 <div id="stage">
 
-  <div id="s1" class="layer">
-    <div id="rake1" class="abs"></div>
-    <div id="cyl" class="abs">
-      <div id="liq" class="abs"></div>
-      <div class="abs" style="right:0;top:0;width:70px;height:100%;background:repeating-linear-gradient(180deg,rgba(255,255,255,.55) 0 2px,transparent 2px 66px)"></div>
-    </div>
-    <div id="stream" class="abs"></div>
+  <!-- 1. Wide: a car door hung in a gallery, a conservator beside it -->
+  <div id="c1" class="scene">
+    <svg id="g1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+    <div class="cap">A conservator treats a car door like a masterpiece.</div>
   </div>
 
-  <div id="s2" class="layer">
-    <div id="panel2" class="abs">
-      <div id="rake2" class="abs"></div>
-      <svg id="swirl" class="abs" width="860" height="1200" viewBox="0 0 860 1200"></svg>
-    </div>
-    <div id="cloth2" class="abs"></div>
+  <!-- 2. Close: a cloth wipes the panel and the swirl marks clear -->
+  <div id="c2" class="scene">
+    <svg id="g2" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+    <div class="cap">Surface first.</div>
   </div>
 
-  <div id="s3" class="layer">
-    <div id="label" class="abs">
-      <div id="tagBefore" class="abs" style="left:60px;top:64px;font-weight:600;font-size:24px;letter-spacing:10px;color:#4a463f">BEFORE</div>
-      <div id="tagAfter" class="abs" style="left:60px;top:64px;font-weight:600;font-size:24px;letter-spacing:10px;color:#4a463f;opacity:0">AFTER</div>
-      <div class="abs" style="left:60px;top:112px;font-family:'DejaVu Serif',Georgia,serif;font-size:60px;color:#1d1b18">Door panel</div>
-      <div class="abs" style="left:60px;top:196px;font-family:'DejaVu Serif',Georgia,serif;font-size:28px;color:#5b564e">Sedan · same angle</div>
-      <div class="abs" style="left:60px;top:270px;width:560px;height:440px;overflow:hidden;background:#15141a">
-        <div id="thumbBefore" class="abs">
-          <svg id="swirlThumb" class="abs" style="left:0;top:0" width="560" height="440" viewBox="0 0 860 1200" preserveAspectRatio="xMidYMid slice"></svg>
-        </div>
-        <div id="thumbAfter" class="abs">
-          <div class="abs" style="left:-200px;top:120px;width:900px;height:120px;transform:rotate(-14deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent)"></div>
-        </div>
-      </div>
-      <div id="note" class="abs" style="left:60px;top:750px;font-size:26px;color:#5b564e">Condition: as found</div>
-    </div>
+  <!-- 3. Plaque: BEFORE, recorded as found -->
+  <div id="c3" class="scene">
+    <div id="lab3" class="lc"></div>
+    <div class="cap">Record it as found.</div>
   </div>
 
-  <div id="s4" class="layer">
-    <div id="bars" class="abs">
-      <div class="bar" style="top:110px"></div>
-      <div class="bar" style="top:210px"></div>
-    </div>
-    <svg id="door" class="abs" width="1080" height="1920" viewBox="0 0 1080 1920">
-      <defs>
-        <linearGradient id="paint" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#3b3f4a"/><stop offset=".5" stop-color="#23262e"/><stop offset="1" stop-color="#15171c"/>
-        </linearGradient>
-      </defs>
-      <ellipse cx="150" cy="392" rx="46" ry="30" fill="#1e2026"/>
-      <path d="M170 420 Q170 340 260 330 L820 330 Q930 345 940 450 L950 1430 Q950 1520 860 1525 L250 1525 Q170 1515 170 1430 Z" fill="url(#paint)"/>
-      <path d="M230 440 Q232 390 290 384 L790 384 Q865 392 872 455 L872 640 L230 640 Z" fill="#0b0c0f" opacity=".85"/>
-      <rect x="800" y="860" width="110" height="26" rx="13" fill="#0b0c0f"/>
-      <path d="M200 760 L920 760" stroke="rgba(255,255,255,.08)" stroke-width="3"/>
-    </svg>
+  <!-- 4. The mix, from the label, full frame -->
+  <div id="c4" class="scene" style="background:#f7f6f3">
+    <div class="abs" style="left:80px;top:200px;font-size:60px;font-weight:600;color:#7a7780">Mix from label</div>
+    <div class="kv" style="top:320px"><span>Label ratio</span><b>1 : 9</b></div>
+    <div class="kv" style="top:400px"><span>Batch size</span><b>400 mL</b></div>
+    <div class="abs" style="left:80px;top:500px;width:920px;height:3px;background:#e2dfe6"></div>
+    <div class="abs" style="left:80px;top:560px;font-size:44px;color:#5d5a63">Concentrate</div>
+    <div id="numC" class="num" style="top:620px">0 mL</div>
+    <div class="abs" style="left:80px;top:950px;font-size:44px;color:#5d5a63">Water</div>
+    <div id="numW" class="num" style="top:1010px">0 mL</div>
+    <div class="abs" style="left:80px;top:1370px;width:920px;font-size:34px;color:#8a8690">Example figures from a sample label. Not a recommendation.</div>
+    <div class="cap dark">Mix from the label, not from memory.</div>
   </div>
 
-  <div id="s5" class="layer">
-    <div id="calc" class="abs">
-      <div style="font-size:30px;font-weight:600;color:#7a7780;letter-spacing:.4px">Mix from label</div>
-      <div class="kv" style="margin-top:34px"><span>Label ratio</span><span>1 : 9</span></div>
-      <div class="kv" style="margin-top:18px"><span>Batch size</span><span>400 mL</span></div>
-      <div style="height:2px;background:#ebe9ee;margin:40px 0"></div>
-      <div style="font-size:30px;color:#5d5a63">Concentrate</div>
-      <div id="numC" class="num">0 mL</div>
-      <div style="font-size:30px;color:#5d5a63;margin-top:22px">Water</div>
-      <div id="numW" class="num">0 mL</div>
-      <div class="abs" style="left:60px;right:60px;bottom:48px;font-size:24px;color:#8a8690">Example figures from a sample label. Not a recommendation.</div>
-    </div>
+  <!-- 5. Plaque flips to AFTER, same angle -->
+  <div id="c5" class="scene">
+    <div id="lab5" class="lc"></div>
+    <div class="cap">Same angle. After.</div>
   </div>
 
-  <div id="s7" class="layer">
-    <div id="wm7" class="abs" style="left:0;top:820px;width:1080px;text-align:center;font-size:120px;font-weight:700;letter-spacing:-3px;color:#fff;opacity:0">Detail Caddy</div>
-    <div id="close7" class="abs" style="left:0;top:990px;width:1080px;text-align:center;font-family:'DejaVu Serif',Georgia,serif;font-size:54px;color:#f4eee2;opacity:0">Every restoration needs a record.</div>
+  <!-- 6. End card -->
+  <div id="c6" class="scene" style="background:linear-gradient(180deg,#171320 0%,#0a090c 100%)">
+    <div id="wordmark" class="abs" style="left:0;top:800px;width:1080px;text-align:center;font-size:120px;font-weight:700;letter-spacing:-3px;color:#fff;opacity:0">Detail Caddy</div>
+    <div id="closing" class="abs" style="left:0;top:990px;width:1080px;text-align:center;font-family:'DejaVu Serif',Georgia,serif;font-size:54px;color:#f4eee2;opacity:0">Every restoration needs a record.</div>
   </div>
 
-  <div id="cap"></div>
   <div id="wm">CONCEPT ANIMATIC · NOT LIVE FOOTAGE</div>
 </div>
 
+<script src="../shared/figures.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -137,94 +93,74 @@ const prog = (t, a, b) => clamp((t - a) / (b - a));
 const lerp = (a, b, k) => a + (b - a) * k;
 const easeOut = k => 1 - Math.pow(1 - k, 3);
 const easeIO = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-const vis = (id, on) => { $(id).style.opacity = on ? 1 : 0; };
 
-// Swirl marks on the panel and on the BEFORE thumbnail.
-const SWIRL = [
-  'M90 220 C250 150 360 300 520 220 S760 250 800 160',
-  'M60 420 C200 360 330 470 470 400 S720 430 820 350',
-  'M120 610 C260 560 380 680 540 610 S760 640 820 560',
-  'M50 800 C200 740 340 860 500 790 S740 820 830 740',
-  'M110 990 C240 930 390 1050 560 980 S760 1010 820 940',
-  'M70 1120 C210 1080 330 1160 480 1110 S720 1130 800 1080',
-  'M160 300 C280 260 330 360 420 320 S620 300 700 380',
-  'M200 520 C300 480 400 560 520 500 S700 520 760 470',
-  'M90 700 C190 660 300 740 430 690 S650 700 740 660',
-  'M150 900 C260 850 360 930 490 880 S700 900 780 860'
-];
-const swirlInner = `<g fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2.6" stroke-linecap="round">${SWIRL.map(d => `<path d="${d}"/>`).join('')}</g>`;
-$('swirl').innerHTML = swirlInner;
-$('swirlThumb').innerHTML = swirlInner;
+// Scene 1: gallery, spotlight, door on the wall, conservator in a white coat
+$('g1').innerHTML = '<defs><radialGradient id="spot" cx=".5" cy="0" r="1">'
+  + '<stop offset="0" stop-color="#fff6e0" stop-opacity=".4"/><stop offset="1" stop-color="#fff6e0" stop-opacity="0"/>'
+  + '</radialGradient></defs>'
+  + '<rect width="1080" height="1920" fill="#0b0a0e"/>'
+  + '<rect y="1480" width="1080" height="440" fill="#17151b"/>'
+  + '<polygon points="420,0 660,0 840,1330 240,1330" fill="url(#spot)"/>'
+  + doorPanel({ x: 196, y: 170, s: 0.72, color: '#2a2f3a' })
+  + '<rect x="380" y="1290" width="320" height="86" rx="6" fill="#e9e4d8"/>'
+  + '<text x="540" y="1328" text-anchor="middle" font-family="DejaVu Serif, Georgia, serif" font-size="30" fill="#1d1b18">Door · sedan</text>'
+  + '<text x="540" y="1364" text-anchor="middle" font-family="DejaVu Serif, Georgia, serif" font-size="24" fill="#5b564e">as found</text>'
+  + person({ pose: 'stand', skin: '#d9a27a', shirt: '#ecebe6', pants: '#3b3d44', shoe: '#2a2a2e', hands: '#f5f4ef', x: 150, y: 1480, s: 1.2 });
 
-// Museum-style captions: [start, end, text]. The narrator is silent 8–10s.
-const CAPS = [
-  [2.4, 4.6, 'Surface first.'],
-  [5.5, 7.8, 'Then the record. As found.'],
-  [10.4, 11.9, 'The mix, from the label, not from memory.'],
-  [12.6, 13.5, 'Every restoration needs a record.']
-];
-function capAt(t) {
-  for (const [a, b, s] of CAPS) {
-    if (t >= a && t < b) return [s, Math.min(1, (t - a) / 0.2, (b - t) / 0.2)];
-  }
-  return ['', 0];
-}
+// Scene 2: the door fills the frame; the swirl marks sit right of a moving clip edge
+$('g2').innerHTML = '<defs><clipPath id="wipeC"><rect id="wipeRect" x="-120" y="0" width="1300" height="1920"/></clipPath></defs>'
+  + '<rect width="1080" height="1920" fill="#0b0a0e"/>'
+  + doorPanel({ x: -60, y: -60, s: 1.3, color: '#2a2f3a' })
+  + '<g clip-path="url(#wipeC)"><g transform="translate(120,380) scale(1.2)">' + swirlGroup() + '</g></g>'
+  + '<g id="cloth5"><rect x="-120" y="-85" width="240" height="170" rx="60" fill="#f4f2ec" stroke="#d6d1c6" stroke-width="4"/></g>';
+
+// Labels (scenes 3 and 5)
+const labelInner = '<div class="tagB">BEFORE</div><div class="tagA">AFTER</div>'
+  + '<div class="ttl">Door panel</div><div class="sub">Sedan · same angle</div>'
+  + '<div class="thumb"><div class="thB"><svg width="560" height="440" viewBox="0 0 860 1200" preserveAspectRatio="xMidYMid slice">' + swirlGroup() + '</svg></div>'
+  + '<div class="thA"><div class="glint"></div></div></div>'
+  + '<div class="noteB">Condition: as found</div><div class="noteA">Condition: after treatment</div>';
+$('lab3').innerHTML = labelInner;
+$('lab5').innerHTML = labelInner;
+
+const SC = [[0, 2.5, 'c1'], [2.5, 5, 'c2'], [5, 7.5, 'c3'], [7.5, 10, 'c4'], [10, 12.5, 'c5'], [12.5, 15, 'c6']];
 
 function render(t) {
-  vis('s1', t < 2.0);
-  vis('s2', t >= 2.0 && t < 5.0);
-  vis('s3', (t >= 5.0 && t < 8.0) || (t >= 12.0 && t < 13.6));
-  vis('s4', t >= 8.0 && t < 10.0);
-  vis('s5', t >= 10.0 && t < 12.0);
-  vis('s7', t >= 13.6);
+  for (const [a, b, id] of SC) {
+    const on = t >= a && t < b;
+    const el = $(id);
+    el.style.opacity = on ? 1 : 0;
+    const cap = el.querySelector('.cap');
+    if (cap) cap.style.opacity = on ? Math.min(1, (t - a) / 0.25, (b - t) / 0.25) : 0;
+  }
 
-  // S1: liquid rises in slow motion; stream stops at the surface
-  const liq = 800 * easeIO(prog(t, 0.4, 2.0));
-  $('liq').style.height = liq.toFixed(1) + 'px';
-  const surface = 1566 - liq;
-  $('stream').style.height = Math.max(0, surface - 150).toFixed(1) + 'px';
-  $('stream').style.opacity = prog(t, 0.2, 0.5) * (1 - prog(t, 1.6, 2.0));
-  $('rake1').style.left = lerp(-600, 1100, prog(t, 0, 2)).toFixed(1) + 'px';
+  // 2: the clip edge and the cloth move together, left to right
+  const xb = lerp(-120, 1000, easeIO(prog(t, 2.6, 4.6)));
+  $('wipeRect').setAttribute('x', xb.toFixed(1));
+  $('wipeRect').setAttribute('width', (1300 - xb).toFixed(1));
+  $('cloth5').setAttribute('transform', `translate(${xb.toFixed(1)},1000)`);
 
-  // S2: cloth wipes left to right; swirl marks clear behind it; cloth lifts away
-  const p = easeIO(prog(t, 2.2, 3.0)) * 0.85;
-  const lift = easeOut(prog(t, 3.4, 4.2));
-  $('swirl').style.clipPath = `inset(0 0 0 ${(p * 100).toFixed(2)}%)`;
-  $('rake2').style.left = lerp(-700, 1000, prog(t, 2.2, 3.6)).toFixed(1) + 'px';
-  $('cloth2').style.left = (110 + p * 860 - 120).toFixed(1) + 'px';
-  $('cloth2').style.opacity = t < 2.2 ? 0 : (t < 4.6 ? 1 - prog(t, 4.0, 4.6) : 0);
-  $('cloth2').style.transform = `translateY(${(-260 * lift).toFixed(1)}px) scale(${(1 + 0.12 * lift).toFixed(3)})`;
-
-  // S3: label flips (a card turn) at 12.0–12.5s, swapping to AFTER at the midpoint
-  const k = prog(t, 12.0, 12.5);
-  const sx = (t >= 12.0 && t < 12.5) ? Math.max(0.02, Math.abs(Math.cos(Math.PI * k))) : 1;
-  $('label').style.transform = `scaleX(${sx.toFixed(3)})`;
-  const after = t >= 12.25;
-  $('tagBefore').style.opacity = after ? 0 : 1;
-  $('tagAfter').style.opacity = after ? 1 : 0;
-  $('thumbBefore').style.opacity = after ? 0 : 1;
-  $('thumbAfter').style.opacity = after ? 1 : 0;
-  $('note').textContent = after ? 'Condition: after treatment' : 'Condition: as found';
-
-  // S4: shop lights come on, then the door is revealed
-  $('bars').style.opacity = 0.35 + 0.65 * prog(t, 8.0, 8.15);
-  $('door').style.opacity = prog(t, 8.0, 8.2);
-
-  // S5: mix card rises; the amounts count up from the label ratio
-  const ck = easeOut(prog(t, 10.0, 10.4));
-  $('calc').style.top = lerp(700, 520, ck).toFixed(1) + 'px';
-  $('calc').style.opacity = ck;
-  const nk = easeIO(prog(t, 10.6, 11.2));
+  // 4: the amounts count up from the label ratio
+  const nk = easeIO(prog(t, 7.9, 8.5));
   $('numC').textContent = Math.round(40 * nk) + ' mL';
   $('numW').textContent = Math.round(360 * nk) + ' mL';
 
-  // S7: wordmark, then closing line
-  $('wm7').style.opacity = prog(t, 13.6, 14.0);
-  $('close7').style.opacity = prog(t, 14.0, 14.4);
+  // 5: the plaque flips from BEFORE to AFTER at the midpoint
+  const k = prog(t, 10.0, 10.5);
+  const card = $('lab5');
+  const sx = (t >= 10.0 && t < 10.5) ? Math.max(0.02, Math.abs(Math.cos(Math.PI * k))) : 1;
+  card.style.transform = `scaleX(${sx.toFixed(3)})`;
+  const after = t >= 10.25;
+  card.querySelector('.tagB').style.opacity = after ? 0 : 1;
+  card.querySelector('.tagA').style.opacity = after ? 1 : 0;
+  card.querySelector('.thB').style.opacity = after ? 0 : 1;
+  card.querySelector('.thA').style.opacity = after ? 1 : 0;
+  card.querySelector('.noteB').style.opacity = after ? 0 : 1;
+  card.querySelector('.noteA').style.opacity = after ? 1 : 0;
 
-  const [s, o] = capAt(t);
-  $('cap').textContent = s;
-  $('cap').style.opacity = o;
+  // 6: end card
+  $('wordmark').style.opacity = prog(t, 13.0, 13.4);
+  $('closing').style.opacity = prog(t, 13.5, 14.0);
 }
 render(0);
 </script>
