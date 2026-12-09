@@ -29,6 +29,27 @@ Two AI-generated versions were made with Higgsfield Cinema Studio Video v2, buil
 
 The shots are generated footage, not live footage. Captions, overlays, and end cards are added in the edit. The animatic versions above stay as the storyboard reference.
 
+## Creative slate (Higgsfield)
+
+Three concepts, two variants each. Each concept has a timed script, the product reveal, and a closing line. The scripts and the recommendation (run Concept A first) are in `higgsfield/slate.md`.
+
+| File | Concept |
+|---|---|
+| `higgsfield/slate/concept-a-one-step-left.mp4` | A: One step left (safe) |
+| `higgsfield/slate/concept-a2-cold-open.mp4` | A2: cold open on the open line |
+| `higgsfield/slate/concept-b-same-angle.mp4` | B: Same angle (unexpected) |
+| `higgsfield/slate/concept-b2-photos-first.mp4` | B2: photos first |
+| `higgsfield/slate/concept-c-start-with-result.mp4` | C: Start with the result (too strange at first) |
+| `higgsfield/slate/concept-c2-chronological.mp4` | C2: chronological |
+
+All six are 15 s, 1080×1920, 30 fps. The generated source shots are not committed. `higgsfield/build_slate.py` assembles the cuts from them with ffmpeg and writes overlays (captions, the checklist and calculator cards, the photo card, end cards). It expects `crew.wav` and `conservator.wav` in `TMP`, from `tools/make-sfx.py` (see Rebuild above).
+
+```sh
+TMP=/tmp/detail-caddy-build
+SHOTS="$TMP/hf"   # crew-s1..3, a-kneel, b-owner, b-react, c-result, c-hands, c-pour (.mp4); photo-before/after.png
+TMP="$TMP" SHOTS="$SHOTS" python3 higgsfield/build_slate.py higgsfield/slate
+```
+
 ## Layout
 
 | Path | What it is |
