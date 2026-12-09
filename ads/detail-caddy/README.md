@@ -18,6 +18,17 @@ Two ads from the Creative Director Mode slate, rebuilt as storyboard-style anima
 - Sound is **synthesized placeholder** (polisher, tap, latch, pour, squeak). There is no music.
 - The ratio figures (1 : 9, 400 mL, 40 mL / 360 mL) are **examples**, not a recommended mix.
 
+## Cinematic cuts (Higgsfield)
+
+Two AI-generated versions were made with Higgsfield Cinema Studio Video v2, built to the cinematography notes in `higgsfield/shots.md`:
+
+| File | Length |
+|---|---|
+| `crew-of-one/crew-of-one-cinematic.mp4` | 15 s, 1080×1920, 30 fps, captions and checklist card |
+| `conservator/conservator-cinematic.mp4` | 15 s, 1080×1920, 30 fps, captions and BEFORE/AFTER plaques |
+
+The shots are generated footage, not live footage. Captions, overlays, and end cards are added in the edit. The animatic versions above stay as the storyboard reference.
+
 ## Layout
 
 | Path | What it is |
