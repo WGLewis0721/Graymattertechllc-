@@ -6,7 +6,7 @@ import path from 'node:path';
 import {chromium} from 'playwright';
 
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > -1 ? process.argv[i + 1] : d; };
-const W = +arg('w', 1920), OUT = arg('out', 'frames'), WORKERS = +arg('workers', 4);
+const W = +arg('w', 1920), OUT = arg('out', 'frames'), WORKERS = +arg('workers', 4), PAGE = arg('page', 'film.html'), NS = arg('n', '');
 const FPS = 24;
 let frames;
 if (arg('times')) frames = arg('times').split(',').map(x => Math.round(+x * FPS));
@@ -29,8 +29,8 @@ async function worker(id) {
   const page = await browser.newPage({viewport: {width: W, height: Math.round(W * 9 / 16)}});
   page.on('pageerror', e => console.error('PAGE ERROR', e.message));
   page.on('console', m => { if (m.type() === 'error') console.error('console:', m.text()); });
-  await page.goto(`http://localhost:${port}/film.html?w=${W}`);
-  await page.waitForFunction('window.__ready === true', null, {timeout: 120000});
+  await page.goto(`http://localhost:${port}/${PAGE}?w=${W}${NS ? '&n=' + NS : ''}`);
+  await page.waitForFunction('window.__ready === true', null, {timeout: 300000});
   for (;;) {
     const f = todo.shift(); if (f === undefined) break;
     const url = await page.evaluate(f => window.setFrame(f), f);
