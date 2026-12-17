@@ -31,7 +31,7 @@ Legend: **PIC** = picture, **VO** = voiceover, **SFX**, **MUS** = music, **TXT**
 | # | TC | PIC | VO | SFX / MUS | TXT |
 |---|---|---|---|---|---|
 | 6 | 0:28-0:32 | **Smash cut.** The monitor fills with **one window**, then two, then four. Each a fictional SaaS app, each with a tiny price in the corner. | "But every brush came with a bill." | Music cuts. A single notification ping. | `$29/mo` |
-| 7 | 0:32-0:38 | **Pull-back wide.** 24 windows tile the screen. Prices tick upward. Renewal banners. Red notification badges multiply. **Dolly zoom** on the creator's face. | *(under the sound)* "Twenty-four tools..." | Ping accelerates into a rhythmic cascade. Low riser starts. | Running total top-right: `$1,184 / month` |
+| 7 | 0:32-0:38 | **Pull-back wide.** 24 windows tile the screen. Prices tick upward. Renewal banners. Red notification badges multiply. **Dolly zoom** on the creator's face. | *(under the sound)* "Twenty-four tools..." | Ping accelerates into a rhythmic cascade. Low riser starts. | Running total top-right: `$940 / month` |
 | 8 | 0:38-0:44 | **Split-screen.** Left: five terminal windows, five agents, each rewriting the same skill file, hundreds of lines scrolling. Right: tool-schema JSON flooding. | "...five agents, each learning the same tools from scratch." | Typing hail. Whoosh on each swipe. Riser climbing. | `skill_gmail.md` `skill_gmail.md` `skill_gmail.md` |
 | 9 | 0:44-0:48 | **ECU** on a token meter: green, amber, red. It hits zero. A red banner: "Context limit reached." | "And somehow, you're out of tokens by noon." | Hard stop, the riser cuts to **silence**. | `0 TOKENS LEFT` |
 | 10 | 0:48-0:52 | **Black.** A held beat. One pigment drop of gold falls onto the screen from above and spreads. | *(silence)* | Total silence for 2 s. Then one low heartbeat. | none |
@@ -183,4 +183,4 @@ Each prompt follows Subject / Action / Setting / Camera / Lens / Light / Grade /
 ## APPENDIX: the 24 fictional windows (shot 7)
 
 Use invented names and generic marks so nothing implies a real brand: *Ledgerly, Mailwise, Chatterbox, Taskline, Briefcase, Pixelwright, Clipboard, Formfill, Pipelane, Docsmith, Boardroom, Calendly-ish -> Datebook, Invoicely, Stackwise, Notewell, Cloudcart, Heatmap, Signoff, Queuebot, Metriq, Helpdesk, Linkloop, Syncbox, Shipstation -> Parcelly.*
-Prices range $9 to $199/mo; total ticker lands at $1,184/mo as an illustrative figure.
+Prices range $9 to $199/mo; total ticker lands at $940/mo as an illustrative figure.

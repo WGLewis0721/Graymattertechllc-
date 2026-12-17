@@ -1,0 +1,8 @@
+node_modules/
+frames/
+preview/
+bench/
+*.wav
+render.log
+out/*1080p*
+out/poster.jpg
