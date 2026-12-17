@@ -12,3 +12,4 @@ bench/
 mix.wav
 score.wav
 out/*v2-1080p*
+render*.log
