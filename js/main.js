@@ -31,10 +31,14 @@
   }
 
   // Set active nav link based on current page
-  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  const pagePath = (url) => url.pathname
+    .replace(/\/index\.html$/, '/')
+    .replace(/\.html$/, '')
+    .replace(/\/$/, '');
+  const currentPage = pagePath(window.location);
   document.querySelectorAll('.nav-links a, .mobile-nav a').forEach(link => {
-    const href = link.getAttribute('href');
-    if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+    const url = new URL(link.href);
+    if (url.origin === window.location.origin && !url.hash && pagePath(url) === currentPage) {
       link.classList.add('active');
     }
   });
