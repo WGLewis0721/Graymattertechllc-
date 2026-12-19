@@ -117,7 +117,7 @@ def check_links(root, source, page, routes, pages):
             if candidate.is_dir():
                 candidate /= "index.html"
             if not candidate.is_file():
-                errors.append(f"Broken link {raw} → {path}")
+                errors.append(f"Broken link {raw} -> {path}")
             elif url.fragment and target in pages and unquote(url.fragment) not in pages[target].ids:
                 errors.append(f"Missing fragment {url.fragment} in {target}")
     return sorted(set(errors))
@@ -188,7 +188,7 @@ def check_deployed(manifest):
     errors = []
     for path in ("/robots.txt", "/sitemap.xml"):
         status, final, _, body, hops = fetch(ORIGIN + path)
-        print(f"{path}: {hops} → {status} {final}")
+        print(f"{path}: {hops} -> {status} {final}")
         if status != 200 or hops:
             errors.append(f"{path} must return 200 directly")
         elif path == "/robots.txt":
@@ -205,7 +205,7 @@ def check_deployed(manifest):
         status, final, headers, body, hops = fetch(url)
         failures = check_page(Page(body), url, policy)
         if status != 200 or final != url or hops:
-            failures.append(f"Expected direct 200, got {hops} → {status} {final}")
+            failures.append(f"Expected direct 200, got {hops} -> {status} {final}")
         if policy != "noindex" and any(noindex(value) for value in headers.get_all("X-Robots-Tag", [])):
             failures.append("Unexpected X-Robots-Tag blocks indexing")
         return [f"{url}: {failure}" for failure in failures]
@@ -220,7 +220,7 @@ def check_deployed(manifest):
                 "https://www.graymatterdigitalsolutions.com/"):
         url = old if old.startswith("http") else ORIGIN + old + "?site-check=1"
         status, final, _, _, hops = fetch(url)
-        print(f"{url}: {hops} → {status} {final}")
+        print(f"{url}: {hops} -> {status} {final}")
         if old == PROBE and status != 404:
             errors.append(f"Missing path should return 404, got {status}")
         if old in ("/index.html", "/services/business-websites.html", "/industries/detailers.html",

@@ -24,6 +24,12 @@ test('records only the event and source', () => {
   assert.deepEqual(points, [{ blobs: ['phone_click', 'business_profile'], indexes: ['phone_click'] }]);
 });
 
+test('accepts an empty request stream from the edge runtime', () => {
+  const request = new Request(post(), { body: new Uint8Array(), duplex: 'half' });
+  const response = worker.fetch(request, { SITE_EVENTS: { writeDataPoint() {} } });
+  assert.equal(response.status, 204);
+});
+
 test('rejects invalid input without accessing the dataset', () => {
   const cases = [
     [new Request(endpoint), 405],
