@@ -42,6 +42,12 @@
     "logo": "https://graymatterdigitalsolutions.com/assets/gray-matter-media-package/brand/approved-reference/gm-logo-horizontal-approved.png",
     "email": "graymattertechllc@gmail.com",
     "telephone": "+1-334-652-2601",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+1-334-652-2601",
+      "email": "graymattertechllc@gmail.com",
+      "contactType": "customer service"
+    },
     "areaServed": [
       { "@type": "City", "name": "Montgomery, Alabama" },
       { "@type": "Country", "name": "United States" }
@@ -136,13 +142,21 @@
         <li><a href="cloud-consulting.html">Cloud Consulting</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="pay.html">Client Payments</a></li>
-        <li><a href="contact.html" class="btn btn-primary btn-sm">Tell Us What You Need</a></li>
+        <li class="nav-phone-item"><a href="tel:+13346522601" class="nav-phone"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>334-652-2601</span></a></li>
+        <li><a href="index.html#build-my-plan" class="btn btn-primary btn-sm">Build My Plan</a></li>
       </ul>
-      <button class="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+      <div class="nav-actions">
+        <a href="tel:+13346522601" class="nav-call" aria-label="Call 334-652-2601"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
+        <button class="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
+      </div>
     </div>
     <nav class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mnav-contact">
+        <a href="tel:+13346522601">Call 334-652-2601</a>
+        <a href="mailto:graymattertechllc@gmail.com">graymattertechllc@gmail.com</a>
+      </div>
       <a href="index.html">Home</a>
       <div class="mnav-group">
         <button type="button" class="mnav-toggle" aria-expanded="false" aria-controls="mnav-solutions">Solutions <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
@@ -176,7 +190,7 @@
       <a href="pricing.html">Pricing</a>
       <a href="agreement.html">Agreement</a>
       <a href="sops.html">SOPs</a>
-      <a href="contact.html">Tell Us What You Need</a>
+      <a href="index.html#build-my-plan">Build My Plan</a>
     </nav>
   </nav>
 
@@ -252,8 +266,8 @@
            them with in-place controls. -->
       <div class="funnel-bar" data-funnel-bar role="group" aria-label="Plan shortcuts">
         <a class="funnel-bar-btn" href="services.html"><i class="fa-solid fa-list" aria-hidden="true"></i> I Know What I Need</a>
-        <a class="funnel-bar-btn" href="contact.html"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Recommend It for Me</a>
-        <a class="funnel-bar-btn is-start" href="contact.html">Start Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a class="funnel-bar-btn" href="index.html#build-my-plan"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Recommend It for Me</a>
+        <a class="funnel-bar-btn is-start" href="index.html#build-my-plan">Start Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
       </div>
 
       <!-- The funnel renders into this container from js/funnel-data.js.
@@ -517,7 +531,7 @@
       </ol>
       <div class="how-we-work-cta">
         <a href="process.html" class="btn btn-primary btn-lg">See How It Works <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-        <a href="contact.html" class="btn btn-outline btn-lg">Tell Us What You Need</a>
+        <a href="index.html#build-my-plan" class="btn btn-outline btn-lg">Build My Plan</a>
       </div>
     </div>
   </section>
@@ -592,9 +606,10 @@
       <h2>Tell Us What You&rsquo;re Trying to Accomplish</h2>
       <p>You describe the goal in plain language. We&rsquo;ll tell you what it takes, what it costs, and whether we&rsquo;re the right fit — before you commit to anything.</p>
       <div class="btn-actions">
-        <a href="contact.html" class="btn btn-primary btn-lg">Tell Us What You Need <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a href="index.html#build-my-plan" class="btn btn-primary btn-lg">Build My Plan <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         <a href="pricing.html" class="btn btn-outline btn-lg">See Website Solutions Packages</a>
       </div>
+      <p class="cta-email">Prefer to talk? Call <a href="tel:+13346522601">334-652-2601</a> or email <a href="mailto:graymattertechllc@gmail.com">graymattertechllc@gmail.com</a>.</p>
     </div>
   </section>
 
@@ -655,7 +670,8 @@
 
   <!-- PERSISTENT MOBILE CTA -->
   <div class="mobile-cta-bar" data-visible="false">
-    <a href="contact.html" class="btn btn-primary">Tell Us What You Need <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    <a href="tel:+13346522601" class="btn btn-outline"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call</a>
+    <a href="index.html#build-my-plan" class="btn btn-primary">Build My Plan <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
   </div>
 
   <!-- PLAN DRAWER — the full confirmation state, opened deliberately.

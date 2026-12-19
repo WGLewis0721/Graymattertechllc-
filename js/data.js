@@ -747,6 +747,7 @@
       image: 'assets/gray-matter/portfolio/gm-case-mirror-finish.jpg',
       imageAlt: 'Mirror Finish Mobile Detailing homepage with a wheel being washed and a get-your-price form',
       link: 'https://mirrorfinishmgm.com/',
+      source: 'https://github.com/WGLewis0721/WD-AutoDetailing',
       testimonial: null
     },
     {
@@ -764,6 +765,7 @@
       image: 'assets/gray-matter/portfolio/gm-case-barbershop-concept.jpg',
       imageAlt: 'Barbershop concept homepage with a barber trimming a beard and Book Appointment button',
       link: 'https://wglewis0721.github.io/36Chambers-Barbershop/',
+      source: 'https://github.com/WGLewis0721/36Chambers-Barbershop',
       testimonial: null
     }
   ];
