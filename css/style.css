@@ -212,6 +212,8 @@ p { color: var(--gm-ink-60); }
 .portfolio-film video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--gm-radius-control); background: var(--gm-ink); }
 .portfolio-film figcaption { margin-top: 0.5rem; font-size: 0.8rem; color: var(--gm-ink-60); }
 .portfolio-card p { flex-grow: 0; }
+.proof-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; }
+.service-card .proof-links .btn { margin-top: 0; }
 .work-shot { margin: 0; }
 .work-shot img { display: block; width: 100%; height: auto; border-radius: var(--gm-radius-control); border: 1px solid var(--gm-line); background: var(--gm-paper); }
 
@@ -807,6 +809,7 @@ textarea:focus-visible,
 .cs-body .cs-label { font-size: 0.8rem; color: var(--gm-ink); opacity: 0.75; margin: 0.25rem 0 0.75rem; }
 .cs-body .cs-link { display: inline-block; margin-top: 1rem; font-weight: 700; color: var(--gm-blue); text-decoration: none; }
 .cs-body .cs-link:hover, .cs-body .cs-link:focus-visible { text-decoration: underline; }
+.cs-body .cs-link + .cs-link { margin-left: 1.25rem; }
 .cs-template { max-width: 900px; margin: 0 auto; background: var(--gm-white); border: 1px solid var(--gm-line); border-radius: var(--gm-radius-panel); padding: 2.25rem; }
 .cs-template ol { display: grid; grid-template-columns: 1fr; gap: 0.75rem; counter-reset: cs; list-style: none; }
 @media (min-width: 640px) { .cs-template ol { grid-template-columns: repeat(2, 1fr); } }

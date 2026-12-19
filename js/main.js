@@ -674,6 +674,9 @@ function gmEscape(str) {
         (/^https:\/\//.test(cs.link || '')
           ? '<a class="cs-link" href="' + gmEscape(cs.link) + '" target="_blank" rel="noopener">See it live <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>'
           : '') +
+        (/^https:\/\//.test(cs.source || '')
+          ? '<a class="cs-link" href="' + gmEscape(cs.source) + '" target="_blank" rel="noopener">Read the source <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>'
+          : '') +
       '</div>' +
     '</article>'
   )).join('');
