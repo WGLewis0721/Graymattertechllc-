@@ -73,6 +73,47 @@
   });
 })();
 
+// This site records coarse funnel events without contact details or URL strings.
+const trackSiteEvent = (() => {
+  if (window.location.origin !== 'https://graymatterdigitalsolutions.com' ||
+      navigator.globalPrivacyControl === true || navigator.doNotTrack === '1') return () => {};
+
+  const query = new URLSearchParams(window.location.search);
+  const profileVisit = query.get('utm_source') === 'google' &&
+    query.get('utm_medium') === 'organic' && query.get('utm_campaign') === 'business_profile';
+  let source = profileVisit ? 'business_profile' : 'other';
+  let firstVisit = true;
+  try {
+    const saved = sessionStorage.getItem('gm-entry-source');
+    if (saved === 'business_profile' || saved === 'other') {
+      source = saved;
+      firstVisit = false;
+    } else {
+      sessionStorage.setItem('gm-entry-source', source);
+    }
+  } catch {
+    // Continue using the current page when session storage is unavailable.
+  }
+
+  function track(event) {
+    fetch('/api/site-events', {
+      method: 'POST',
+      keepalive: true,
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      headers: { 'X-GM-Event': event, 'X-GM-Source': source },
+    }).catch(() => {});
+  }
+
+  document.addEventListener('click', (event) => {
+    const href = event.target.closest?.('a[href]')?.getAttribute('href') ?? '';
+    if (href.startsWith('tel:')) track('phone_click');
+    if (href.startsWith('mailto:')) track('email_click');
+  });
+  if (firstVisit && profileVisit) track('business_profile_visit');
+  return track;
+})();
+
 // === CONTACT FORM ===
 (function() {
   const form = document.getElementById('contact-form');
@@ -83,16 +124,18 @@
   const submitError = document.getElementById('form-submit-error');
   const submitButton = form.querySelector('[type="submit"]');
   const submitButtonLabel = submitButton ? submitButton.innerHTML : '';
+  let submitting = false;
 
   // Preselect the service dropdown when linked from a service page (?service=slug)
   const serviceField = form.querySelector('#service');
   const preselect = new URLSearchParams(window.location.search).get('service');
-  if (serviceField && preselect && serviceField.querySelector(`option[value="${preselect}"]`)) {
+  if (serviceField && preselect && Array.from(serviceField.options).some(option => option.value === preselect)) {
     serviceField.value = preselect;
   }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (submitting) return;
     let valid = true;
 
     requiredFields.forEach(field => {
@@ -100,9 +143,11 @@
       if (!field.value.trim()) {
         valid = false;
         field.classList.add('error');
+        field.setAttribute('aria-invalid', 'true');
         group.classList.add('has-error');
       } else {
         field.classList.remove('error');
+        field.removeAttribute('aria-invalid');
         group.classList.remove('has-error');
       }
     });
@@ -114,11 +159,18 @@
       if (!emailRegex.test(emailField.value)) {
         valid = false;
         emailField.classList.add('error');
+        emailField.setAttribute('aria-invalid', 'true');
         emailField.closest('.form-group').classList.add('has-error');
       }
     }
 
-    if (!valid) return;
+    if (!valid) {
+      form.querySelector('[aria-invalid="true"]')?.focus();
+      return;
+    }
+
+    submitting = true;
+    trackSiteEvent('inquiry_submit_attempt');
 
     if (submitError) submitError.hidden = true;
     if (submitButton) {
@@ -133,27 +185,33 @@
         headers: { Accept: 'application/json' }
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok || !(result.success === true || result.success === 'true')) {
+      if (!response.ok || !(result?.success === true || result?.success === 'true')) {
         throw new Error('Inquiry service did not confirm delivery.');
       }
 
-      form.reset();
-      form.style.display = 'none';
-      successMsg.classList.add('show');
-      successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } catch (error) {
+      submitting = false;
+      trackSiteEvent('inquiry_submit_error');
       if (submitError) submitError.hidden = false;
       if (submitButton) {
         submitButton.disabled = false;
         submitButton.innerHTML = submitButtonLabel;
       }
+      return;
     }
+
+    trackSiteEvent('inquiry_submit_success');
+    form.reset();
+    form.style.display = 'none';
+    successMsg.classList.add('show');
+    successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
   // Remove error state on input
   requiredFields.forEach(field => {
     field.addEventListener('input', () => {
       field.classList.remove('error');
+      field.removeAttribute('aria-invalid');
       field.closest('.form-group').classList.remove('has-error');
     });
   });

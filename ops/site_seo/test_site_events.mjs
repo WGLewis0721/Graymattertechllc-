@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import worker from '../../worker/site-events.mjs';
+
+const site = 'https://graymatterdigitalsolutions.com';
+const endpoint = site + '/api/site-events';
+
+function post(overrides = {}) {
+  const headers = new Headers({
+    Origin: site,
+    'X-GM-Event': 'phone_click',
+    'X-GM-Source': 'business_profile',
+    ...overrides,
+  });
+  return new Request(endpoint, { method: 'POST', headers });
+}
+
+test('records only the event and source', () => {
+  const points = [];
+  const response = worker.fetch(post(), {
+    SITE_EVENTS: { writeDataPoint: point => points.push(point) },
+  });
+  assert.equal(response.status, 204);
+  assert.deepEqual(points, [{ blobs: ['phone_click', 'business_profile'], indexes: ['phone_click'] }]);
+});
+
+test('rejects invalid input without accessing the dataset', () => {
+  const cases = [
+    [new Request(endpoint), 405],
+    [post({ Origin: 'https://example.com' }), 403],
+    [post({ 'X-GM-Event': 'unrecognized' }), 400],
+    [post({ 'X-GM-Source': 'unrecognized' }), 400],
+    [new Request(post(), { body: 'unexpected content' }), 400],
+  ];
+  for (const [request, status] of cases) assert.equal(worker.fetch(request, {}).status, status);
+});
+
+test('delegates unmatched requests to the existing assets handler', () => {
+  const request = new Request(site + '/missing-page?check=1');
+  const response = new Response(null, { status: 404 });
+  assert.equal(worker.fetch(request, { ASSETS: { fetch: received => {
+    assert.equal(received, request);
+    return response;
+  } } }), response);
+});

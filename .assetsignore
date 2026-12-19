@@ -1,2 +1,4 @@
 .git
 .wrangler
+/ops/site_seo/
+/worker/

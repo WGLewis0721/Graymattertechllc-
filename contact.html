@@ -11,7 +11,11 @@
   <meta property="og:description" content="Tell Gray Matter what you want to improve: reach more customers, simplify daily work, or protect your business. Call or start an inquiry in Montgomery, Alabama." />
   <meta property="og:url" content="https://graymatterdigitalsolutions.com/contact" />
   <meta property="og:site_name" content="Gray Matter" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://graymatterdigitalsolutions.com/assets/gray-matter/social/gm-social-digital-solutions-landscape.png" />
+  <meta property="og:image:alt" content="Gray Matter digital solutions" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://graymatterdigitalsolutions.com/assets/gray-matter/social/gm-social-digital-solutions-landscape.png" />
+  <meta name="twitter:image:alt" content="Gray Matter digital solutions" />
   <meta name="twitter:title" content="Discuss Your Business Goals | Gray Matter LLC in Montgomery, AL" />
   <meta name="twitter:description" content="Tell Gray Matter what you want to improve: reach more customers, simplify daily work, or protect your business. Call or start an inquiry in Montgomery, Alabama." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -146,7 +150,7 @@
           <div data-plan-intake hidden></div>
 
           <h2 style="font-size:1.4rem;margin-bottom:0.5rem;">Tell Us About Your Business</h2>
-          <p style="margin-bottom:2rem;font-size:0.95rem;">Everything below is in plain language. Answer what you can and leave the rest &mdash; we&rsquo;ll fill in the gaps together.</p>
+          <p style="margin-bottom:2rem;font-size:0.95rem;">A name, email, and short description are enough to get started.</p>
 
           <form id="contact-form" action="https://formsubmit.co/ajax/graymattertechllc@gmail.com" method="POST" novalidate>
 
@@ -165,87 +169,90 @@
             <input type="hidden" name="plan_timeline" value="" />
             <input type="hidden" name="plan_next_step" value="" />
 
-            <fieldset class="goal-fieldset">
-              <legend>What are you trying to accomplish?</legend>
-              <p class="field-help">Pick the one that&rsquo;s closest. Not sure is a valid answer.</p>
-              <div class="chip-set" data-goal-chips role="group" aria-label="What you are trying to accomplish"></div>
-              <input type="hidden" id="goal" name="goal" />
-              <!-- Filled in when the visitor arrives from a "how far do you
-                   want to go" card on the recommendation panel. -->
-              <input type="hidden" id="level" name="level" />
-            </fieldset>
-
             <div class="form-group">
               <label for="name">Your Name <span style="color:var(--gm-coral-ink);">*</span></label>
-              <input type="text" id="name" name="name" autocomplete="name" placeholder="e.g. Jordan Smith" required />
-              <span class="form-error-msg">Please enter your name.</span>
-            </div>
-
-            <div class="form-group">
-              <label for="business">Business Name <span style="color:var(--gm-ink-55);font-size:0.8rem;">(optional)</span></label>
-              <input type="text" id="business" name="business" autocomplete="organization" placeholder="e.g. Smith &amp; Co. Detailing" />
+              <input type="text" id="name" name="name" autocomplete="name" placeholder="e.g. Jordan Smith" aria-describedby="name-error" required />
+              <span id="name-error" class="form-error-msg">Please enter your name.</span>
             </div>
 
             <div class="form-group">
               <label for="email">Email Address <span style="color:var(--gm-coral-ink);">*</span></label>
-              <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required />
-              <span class="form-error-msg">Please enter a valid email address.</span>
-            </div>
-
-            <div class="form-group">
-              <label for="phone">Phone Number <span style="color:var(--gm-ink-55);font-size:0.8rem;">(optional)</span></label>
-              <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(555) 000-0000" />
+              <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" aria-describedby="email-error" required />
+              <span id="email-error" class="form-error-msg">Please enter a valid email address.</span>
             </div>
 
             <div class="form-group">
               <label for="description">What&rsquo;s Going On? <span style="color:var(--gm-coral-ink);">*</span></label>
-              <textarea id="description" name="description" placeholder="For example: I want more quote requests, fewer manual reminders, or a better way to back up our files." required></textarea>
-              <span class="form-error-msg">Please tell us a little about it.</span>
+              <textarea id="description" name="description" placeholder="For example: I want more quote requests, fewer manual reminders, or a better way to back up our files." aria-describedby="description-error" required></textarea>
+              <span id="description-error" class="form-error-msg">Please tell us a little about it.</span>
             </div>
 
-            <div class="form-group">
-              <label for="success">What Would Success Look Like? <span style="color:var(--gm-ink-55);font-size:0.8rem;">(optional)</span></label>
-              <textarea id="success" name="success" style="min-height:90px;" placeholder="e.g. Customers book themselves and I stop answering the same question all day."></textarea>
-            </div>
+            <details class="form-optional">
+              <summary>Add project details (optional)</summary>
+              <fieldset class="goal-fieldset">
+                <legend>What are you trying to accomplish?</legend>
+                <p class="field-help">Pick the one that&rsquo;s closest. Not sure is a valid answer.</p>
+                <div class="chip-set" data-goal-chips role="group" aria-label="What you are trying to accomplish"></div>
+                <input type="hidden" id="goal" name="goal" />
+                <!-- Filled in when the visitor arrives from a "how far do you
+                     want to go" card on the recommendation panel. -->
+                <input type="hidden" id="level" name="level" />
+              </fieldset>
 
-            <div class="form-group">
-              <label for="service">Service You Have in Mind <span style="color:var(--gm-ink-55);font-size:0.8rem;">(optional)</span></label>
-              <select id="service" name="service">
-                <option value="" disabled selected>Select a service&hellip;</option>
-                <optgroup label="Small Business Services">
-                  <option value="business-technology-checkup">Business Technology Checkup</option>
-                  <option value="business-websites">Website Solutions</option>
-                  <option value="workflow-automation">Workflow Automation</option>
-                  <option value="process-documentation">Process &amp; Documentation Systems</option>
-                  <option value="backup-recovery">Backup &amp; Recovery</option>
-                  <option value="business-security">Business Security</option>
-                  <option value="work-from-anywhere">Work From Anywhere</option>
-                  <option value="technology-cost-cleanup">Technology Cost Cleanup</option>
-                  <option value="technology-partner">Technology Partner</option>
-                  <option value="business-opportunity-finder">Business Opportunity Finder</option>
-                </optgroup>
-                <optgroup label="Cloud &amp; Contract Consulting">
-                  <option value="cloud-infrastructure">Cloud Infrastructure</option>
-                  <option value="cloud-security">Cloud Security Consulting</option>
-                  <option value="devops">DevOps &amp; Automation</option>
-                  <option value="technology-consulting">Technology Consulting (Contract)</option>
-                </optgroup>
-                <option value="not-sure">Not Sure Yet &mdash; Help Me Decide</option>
-              </select>
-            </div>
+              <div class="form-group">
+                <label for="business">Business Name <span style="color:var(--gm-ink-55);font-size:0.8rem;">(optional)</span></label>
+                <input type="text" id="business" name="business" autocomplete="organization" placeholder="e.g. Smith &amp; Co. Detailing" />
+              </div>
 
-            <div class="form-group">
-              <label for="referral">How Did You Hear About Us? <span style="color:var(--gm-ink-55);font-size:0.8rem;">(optional)</span></label>
-              <select id="referral" name="referral">
-                <option value="" disabled selected>Select one&hellip;</option>
-                <option value="instagram">Instagram</option>
-                <option value="facebook">Facebook</option>
-                <option value="google">Google Search</option>
-                <option value="referral">Referral from a Friend</option>
-                <option value="linkedin">LinkedIn</option>
-                <option value="other">Other</option>
-              </select>
-            </div>
+              <div class="form-group">
+                <label for="phone">Phone Number <span style="color:var(--gm-ink-55);font-size:0.8rem;">(optional)</span></label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(555) 000-0000" />
+              </div>
+
+              <div class="form-group">
+                <label for="success">What Would Success Look Like? <span style="color:var(--gm-ink-55);font-size:0.8rem;">(optional)</span></label>
+                <textarea id="success" name="success" style="min-height:90px;" placeholder="e.g. Customers book themselves and I stop answering the same question all day."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="service">Service You Have in Mind <span style="color:var(--gm-ink-55);font-size:0.8rem;">(optional)</span></label>
+                <select id="service" name="service">
+                  <option value="" disabled selected>Select a service&hellip;</option>
+                  <optgroup label="Small Business Services">
+                    <option value="business-technology-checkup">Business Technology Checkup</option>
+                    <option value="business-websites">Website Solutions</option>
+                    <option value="workflow-automation">Workflow Automation</option>
+                    <option value="process-documentation">Process &amp; Documentation Systems</option>
+                    <option value="backup-recovery">Backup &amp; Recovery</option>
+                    <option value="business-security">Business Security</option>
+                    <option value="work-from-anywhere">Work From Anywhere</option>
+                    <option value="technology-cost-cleanup">Technology Cost Cleanup</option>
+                    <option value="technology-partner">Technology Partner</option>
+                    <option value="business-opportunity-finder">Business Opportunity Finder</option>
+                  </optgroup>
+                  <optgroup label="Cloud &amp; Contract Consulting">
+                    <option value="cloud-infrastructure">Cloud Infrastructure</option>
+                    <option value="cloud-security">Cloud Security Consulting</option>
+                    <option value="devops">DevOps &amp; Automation</option>
+                    <option value="technology-consulting">Technology Consulting (Contract)</option>
+                  </optgroup>
+                  <option value="not-sure">Not Sure Yet &mdash; Help Me Decide</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="referral">How Did You Hear About Us? <span style="color:var(--gm-ink-55);font-size:0.8rem;">(optional)</span></label>
+                <select id="referral" name="referral">
+                  <option value="" disabled selected>Select one&hellip;</option>
+                  <option value="instagram">Instagram</option>
+                  <option value="facebook">Facebook</option>
+                  <option value="google">Google Search</option>
+                  <option value="referral">Referral from a Friend</option>
+                  <option value="linkedin">LinkedIn</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </details>
 
             <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;margin-top:0.5rem;">
               Send My Inquiry <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
