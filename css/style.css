@@ -214,6 +214,8 @@ p { color: var(--gm-ink-60); }
 .portfolio-card p { flex-grow: 0; }
 .proof-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; }
 .service-card .proof-links .btn { margin-top: 0; }
+.proof-links .btn { padding: 0.6rem 0.95rem; font-size: 0.88rem; min-height: 44px; }
+.work-shot figcaption { margin-top: 0.5rem; font-size: 0.8rem; color: var(--gm-ink-60); }
 .work-shot { margin: 0; }
 .work-shot img { display: block; width: 100%; height: auto; border-radius: var(--gm-radius-control); border: 1px solid var(--gm-line); background: var(--gm-paper); }
 
