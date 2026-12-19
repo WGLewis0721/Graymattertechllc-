@@ -1,0 +1,21 @@
+name: Validate public website
+on:
+  pull_request:
+    paths: ['**/*.html', 'js/**', 'worker/**', 'css/**', 'assets/**', 'sitemap.xml', 'robots.txt', 'wrangler.jsonc', '.assetsignore', 'ops/site_seo/**', '.github/workflows/site-validation.yml']
+  push:
+    branches: [main]
+    paths: ['**/*.html', 'js/**', 'worker/**', 'css/**', 'assets/**', 'sitemap.xml', 'robots.txt', 'wrangler.jsonc', '.assetsignore', 'ops/site_seo/**', '.github/workflows/site-validation.yml']
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python3 ops/site_seo/check.py
+      - run: python3 -m unittest discover -s ops/site_seo -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test ops/site_seo/test_site_events.mjs

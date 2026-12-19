@@ -1,8 +1,12 @@
 {
   "$schema": "node_modules/wrangler/wrangler.jsonc.schema.json",
   "name": "graymattertechllc",
+  "main": "worker/site-events.mjs",
   "compatibility_date": "2026-08-31",
   "assets": {
-    "directory": "."
-  }
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/site-events"]
+  },
+  "analytics_engine_datasets": [{ "binding": "SITE_EVENTS", "dataset": "gray_matter_site_events" }]
 }

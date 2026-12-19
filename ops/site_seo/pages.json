@@ -1,0 +1,43 @@
+{
+  "index": [
+    "index.html",
+    "services.html",
+    "about.html",
+    "process.html",
+    "cloud-consulting.html",
+    "services/business-technology-checkup.html",
+    "services/business-websites.html",
+    "services/workflow-automation.html",
+    "services/process-documentation.html",
+    "services/backup-recovery.html",
+    "services/business-security.html",
+    "services/work-from-anywhere.html",
+    "services/technology-cost-cleanup.html",
+    "services/technology-partner.html",
+    "services/business-opportunity-finder.html",
+    "pricing.html",
+    "contact.html",
+    "industries.html",
+    "industries/barbers-salons.html",
+    "industries/detailers.html",
+    "industries/contractors.html",
+    "industries/real-estate.html",
+    "industries/appointment-businesses.html",
+    "industries/professional-services.html",
+    "industries/entrepreneurs.html",
+    "industries/food-trucks.html",
+    "industries/cleaning-services.html",
+    "agreement.html",
+    "portfolio.html"
+  ],
+  "noindex": [
+    "pay.html",
+    "sops.html"
+  ],
+  "outside_sitemap": [
+    "publisher/index.html",
+    "publisher/contact.html",
+    "publisher/privacy.html",
+    "publisher/terms.html"
+  ]
+}
