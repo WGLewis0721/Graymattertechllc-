@@ -81,13 +81,21 @@
         <li><a href="portfolio.html">Work</a></li>
         <li><a href="cloud-consulting.html">Cloud Consulting</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="contact.html" class="btn btn-primary btn-sm">Tell Us What You Need</a></li>
+        <li class="nav-phone-item"><a href="tel:+13346522601" class="nav-phone"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>334-652-2601</span></a></li>
+        <li><a href="index.html#build-my-plan" class="btn btn-primary btn-sm">Build My Plan</a></li>
       </ul>
-      <button class="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+      <div class="nav-actions">
+        <a href="tel:+13346522601" class="nav-call" aria-label="Call 334-652-2601"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
+        <button class="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
+      </div>
     </div>
     <nav class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mnav-contact">
+        <a href="tel:+13346522601">Call 334-652-2601</a>
+        <a href="mailto:graymattertechllc@gmail.com">graymattertechllc@gmail.com</a>
+      </div>
       <a href="index.html">Home</a>
       <div class="mnav-group">
         <button type="button" class="mnav-toggle" aria-expanded="false" aria-controls="mnav-solutions">Solutions <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
@@ -120,7 +128,7 @@
       <a href="pricing.html">Pricing</a>
       <a href="agreement.html">Agreement</a>
       <a href="sops.html">SOPs</a>
-      <a href="contact.html">Tell Us What You Need</a>
+      <a href="index.html#build-my-plan">Build My Plan</a>
     </nav>
   </nav>
 
@@ -139,38 +147,76 @@
   </header>
 
   <main>
-    <section class="section-pad section-paper" id="projects" aria-labelledby="projects-title">
+    <section class="section-pad section-paper" id="case-studies" aria-labelledby="case-studies-title">
       <div class="container">
-        <h2 class="section-title" id="projects-title">What Do You Need Built?</h2>
+        <h2 class="section-title" id="case-studies-title">Case Studies</h2>
+        <p class="section-intro">Mirror Finish is my own business, and it is live. The barbershop build is a concept, labeled as one. I publish client work only with written permission.</p>
+        <div class="cs-grid cs-grid--two" data-case-studies><article class="cs-card"><img src="assets/gray-matter/portfolio/gm-case-mirror-finish.jpg" alt="Mirror Finish Mobile Detailing homepage with a wheel being washed and a get-your-price form" loading="lazy" /><div class="cs-body"><span class="cs-industry">Mobile detailing · Founder-owned</span><h3>Mirror Finish Mobile Detailing</h3><p class="cs-label">Gray Matter founder’s own business</p><dl><div><dt>Problem</dt><dd>The only website was a one-page Square template still showing a San Francisco address, a 555 phone number and placeholder hours, so customers could not tell where the business worked or what anything cost.</dd></div><div><dt>Built</dt><dd>Mobile-first marketing site, Instant price check by town and vehicle, Five-step booking flow with live totals, Service area for eight River Region towns, Text and call buttons on every screen</dd></div><div><dt>Result</dt><dd class="cs-result">Live at mirrorfinishmgm.com. Customers get a price for their own vehicle before they book. Online payment is not switched on yet.</dd></div></dl><a class="cs-link" href="https://mirrorfinishmgm.com/" target="_blank" rel="noopener">See it live <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div></article><article class="cs-card"><img src="assets/gray-matter/portfolio/gm-case-barbershop-concept.jpg" alt="Barbershop concept homepage with a barber trimming a beard and Book Appointment button" loading="lazy" /><div class="cs-body"><span class="cs-industry">Barbershop · Concept build</span><h3>36 Chambers Barbershop</h3><p class="cs-label">Concept build, not a paying client</p><dl><div><dt>Problem</dt><dd>A barbershop that books by phone loses chairs whenever the barber is mid-cut and cannot answer.</dd></div><div><dt>Built</dt><dd>Landing page with services, prices, barbers and hours, Online booking app with an admin dashboard, Accessible, mobile-first layout</dd></div><div><dt>Result</dt><dd class="cs-result">A working demonstration Gray Matter uses to show barbershops the booking flow. Photos are licensed stock images.</dd></div></dl><a class="cs-link" href="https://wglewis0721.github.io/36Chambers-Barbershop/" target="_blank" rel="noopener">See it live <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div></article></div>
+      </div>
+    </section>
+
+    <section class="section-pad section-white" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <h2 class="section-title" id="projects-title">Products, Films, and Systems</h2>
+        <p class="section-intro">Each one shows a decision I made and why. Internal tools are labeled as internal.</p>
         <div class="grid-3">
-          <article class="service-card" id="guided-website">
-            <h3>A Website That Helps Visitors Choose What They Need</h3>
-            <p><strong>Gray Matter website · Founder&rsquo;s business</strong></p>
-            <p>A visitor may know they need more bookings or fewer manual tasks without knowing which service to ask for. I built a guided plan that starts with the goal, narrows the choices, and carries the selected options into the inquiry.</p>
-            <p>The plan uses explicit rules to show compatible choices. Visitors can review the proposed scope before sending it.</p>
-            <a href="index.html#build-my-plan" class="btn btn-outline">Try the Website&rsquo;s Guided Plan</a>
+          <article class="service-card portfolio-card" id="guided-website">
+          <h3>A Website That Helps Visitors Choose What They Need</h3>
+          <p><strong>Gray Matter website · Founder&rsquo;s business</strong></p>
+          <p>A visitor may know they need more bookings or fewer manual tasks without knowing which service to ask for. I built a guided plan that starts with the goal, narrows the choices, and carries the selected options into the inquiry.</p>
+          <p>The plan uses explicit rules to show compatible choices. Visitors can review the proposed scope before sending it.</p>
+          <a href="index.html#build-my-plan" class="btn btn-outline">Try the Website&rsquo;s Guided Plan</a>
           </article>
-          <article class="service-card" id="media-publishing">
-            <h3>A Publishing Workflow With a Human Approval Step</h3>
-            <p><strong>Gray Matter Media Publisher · Internal tool</strong></p>
-            <p>Publishing involves more than uploading a file. The desktop tool verifies the destination channel, stages the video privately, and records the upload result. An operator approves the video and publication time before scheduling.</p>
-            <p>I put the approval at the point where a mistake would become public. The product overview explains what the tool does and how it handles data.</p>
-            <a href="publisher/" class="btn btn-outline">See the Media Publishing Workflow</a>
+          <article class="service-card portfolio-card" id="media-publishing">
+          <h3>A Publishing Workflow With a Human Approval Step</h3>
+          <p><strong>Gray Matter Media Publisher · Internal tool</strong></p>
+          <p>Publishing involves more than uploading a file. The desktop tool verifies the destination channel, stages the video privately, and records the upload result. An operator approves the video and publication time before scheduling.</p>
+          <p>I put the approval at the point where a mistake would become public. The product overview explains what the tool does and how it handles data.</p>
+          <a href="publisher/" class="btn btn-outline">See the Media Publishing Workflow</a>
           </article>
-          <article class="service-card" id="paper-flight">
-            <h3>A Mobile App Experience You Can Understand at a Glance</h3>
-            <p><strong>Paper Flight · Founder&rsquo;s game project</strong></p>
-            <p>I built a playable mobile flight experience around a paper airplane and a route of rings. The interface pushes the instruments to the edges so the aircraft, route, and next ring stay in view.</p>
-            <figure class="portfolio-app-capture">
-              <img src="assets/gray-matter/portfolio/paper-flight-playable-build.png" width="390" height="844" alt="Paper Flight gameplay showing a paper airplane approaching a ring above the Willow Post river, with flight controls at the edges" loading="lazy" />
-              <figcaption>Captured from the playable Willow Post build.</figcaption>
-            </figure>
+          <article class="service-card portfolio-card" id="paper-flight">
+          <h3>A Mobile App Experience You Can Understand at a Glance</h3>
+          <p><strong>Paper Flight · Founder&rsquo;s game project</strong></p>
+          <p>I built a playable mobile flight experience around a paper airplane and a route of rings. The interface pushes the instruments to the edges so the aircraft, route, and next ring stay in view.</p>
+          <figure class="portfolio-app-capture">
+          <img src="assets/gray-matter/portfolio/paper-flight-playable-build.png" width="390" height="844" alt="Paper Flight gameplay showing a paper airplane approaching a ring above the Willow Post river, with flight controls at the edges" loading="lazy" />
+          <figcaption>Captured from the playable Willow Post build.</figcaption>
+          </figure>
+          </article>
+          <article class="service-card portfolio-card" id="promo-films">
+            <h3>Two Promo Films Built to Read With the Sound Off</h3>
+            <p><strong>Gray Matter promo films &middot; Brand and service</strong></p>
+            <p>A 24-second brand film introduces Gray Matter as a TechOps studio. A 20-second film explains workflow automation. Every line of text is burned into the picture, and each film ships in square and vertical cuts for feed, Reels, and Stories.</p>
+            <div class="portfolio-film-row">
+              <figure class="portfolio-film">
+                <video controls preload="none" playsinline poster="assets/gray-matter/portfolio/gm-promo-techops-studio-poster.jpg" aria-label="TechOps Studio promo film, 24 seconds">
+                  <source src="assets/gray-matter-media-package/video/techops-studio/gm-promo-techops-studio-vertical.mp4" type="video/mp4" />
+                </video>
+                <figcaption>TechOps Studio &middot; 24 sec</figcaption>
+              </figure>
+              <figure class="portfolio-film">
+                <video controls preload="none" playsinline poster="assets/gray-matter/portfolio/gm-promo-workflow-automation-poster.jpg" aria-label="Workflow automation promo film, about 20 seconds">
+                  <source src="assets/gray-matter-media-package/video/workflow-automation/gm-promo-workflow-automation-vertical.mp4" type="video/mp4" />
+                </video>
+                <figcaption>Workflow Automation &middot; about 20 sec</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="service-card portfolio-card" id="app-starter">
+            <h3>A Starter That Starts With the Design</h3>
+            <p><strong>React and SwiftUI starter &middot; Internal kit</strong></p>
+            <p>Every project from this starter has to produce a brand board, a UI kit, a screen map, and a design for each requested screen. Then it builds working screens with test evidence. The starter scaffolds those deliverables and the checks that validate them.</p>
+          </article>
+          <article class="service-card portfolio-card" id="website-templates">
+            <h3>Website Templates Built From One Shared Frame</h3>
+            <p><strong>Website template library &middot; Productized service</strong></p>
+            <p>Barber, lawyer, contractor, coach, real estate, and solo templates share one component frame. A client site starts as a copy of a template, themed and filled with that client&rsquo;s own content.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section-pad section-white" id="how-i-use-ai" aria-labelledby="ai-workflow-title">
+    <section class="section-pad section-paper" id="how-i-use-ai" aria-labelledby="ai-workflow-title">
       <div class="container">
         <h2 class="section-title" id="ai-workflow-title">How I Decide Where AI Belongs</h2>
         <div class="grid-3">
@@ -189,6 +235,27 @@
         </div>
       </div>
     </section>
+
+    <section class="section-pad section-white" id="standards" aria-labelledby="standards-title">
+      <div class="container">
+        <h2 class="section-title" id="standards-title">How I Hold the Work to a Standard</h2>
+        <p class="section-intro">The same standards apply to every page on this site, including this one.</p>
+        <div class="grid-3">
+          <article class="service-card">
+            <h3>Checked on Every Change</h3>
+            <p>Automated checks run on every change to the site. They confirm each public page has one main heading, a canonical address, a meta description, valid structured data, working links, and a place in the sitemap.</p>
+          </article>
+          <article class="service-card">
+            <h3>Built for Phones and Keyboards</h3>
+            <p>Touch targets are at least 44 pixels. The guided plan works with a keyboard, and motion stops when a visitor asks for less. Pages are tested for sideways scrolling from phone to desktop widths.</p>
+          </article>
+          <article class="service-card">
+            <h3>Honest About What Is Proven</h3>
+            <p>Concept work is labeled as a concept. Prices come from one published pricing page. Testimonials and results appear only once they are approved and can be verified.</p>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <section class="cta-banner final-cta">
@@ -196,9 +263,10 @@
       <h2>What Would You Like to Improve?</h2>
       <p>Tell me what customers or staff have to do today and where it gets stuck. We can use that to figure out what would help.</p>
       <div class="btn-actions">
-        <a href="contact.html" class="btn btn-primary btn-lg">Describe Your Project</a>
+        <a href="index.html#build-my-plan" class="btn btn-primary btn-lg">Build My Plan</a>
         <a href="tel:+13346522601" class="btn btn-outline btn-lg">Call 334-652-2601</a>
       </div>
+      <p class="cta-email">Prefer to talk? Call <a href="tel:+13346522601">334-652-2601</a> or email <a href="mailto:graymattertechllc@gmail.com">graymattertechllc@gmail.com</a>.</p>
     </div>
   </section>
 
@@ -259,7 +327,8 @@
 
   <!-- PERSISTENT MOBILE CTA -->
   <div class="mobile-cta-bar" data-visible="false">
-    <a href="contact.html" class="btn btn-primary">Tell Us What You Need <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    <a href="tel:+13346522601" class="btn btn-outline"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call</a>
+    <a href="index.html#build-my-plan" class="btn btn-primary">Build My Plan <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
   </div>
 
   <script src="js/data.js"></script>

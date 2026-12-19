@@ -28,7 +28,7 @@ before changing the funnel.
 | `pricing.html` | Website package pricing, add-on pricing, comparison matrix, FAQ |
 | `contact.html` | Goal-first inquiry form; receives plans built in the funnel |
 | `agreement.html` | Client agreement — full service terms |
-| `portfolio.html` | Case-study system, rendered from `js/data.js`; honest empty state until real projects are published |
+| `portfolio.html` | Work page: two approved case studies (`GM_DATA.caseStudies`, pre-rendered for crawlers and re-rendered by `js/main.js`), plus the founder's products, films and systems |
 | `sops.html` | Documented client-journey standard operating procedures |
 
 ## Tech stack
@@ -111,7 +111,7 @@ outcome  →  starting point  →  compatible options  →  plan  →  inquiry
 | `websiteActions` / `automationTasks` / `opportunity*` / other option sets | the service-page configurators |
 | `industries` | industry cards |
 | `packages` | website package tiers |
-| `caseStudies` | the Work page (empty until real projects exist) |
+| `caseStudies` | the case-study cards on the Work page (Mirror Finish and a labeled barbershop concept) |
 
 Pages in a subdirectory set `<body data-root="../">` so `GM_DATA.url()`
 resolves links correctly.
@@ -160,7 +160,7 @@ Jekyll. Merging to `main` redeploys; there is no CI pipeline.
 - Approved prices and timelines for the ten services that currently show the
   fit-check wording (listed in `docs/ARCHITECTURE.md` §8).
 - Real checkout or deposit links for the two website plans.
-- Real, approved case studies for `GM_DATA.caseStudies`.
+- More case studies for `GM_DATA.caseStudies`, only with written client permission.
 
 ## App design and development library
 

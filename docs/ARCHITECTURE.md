@@ -69,10 +69,10 @@ Never mix the vocabularies.
 | `cloud-consulting.html` | The separate technical buyer path. |
 | `contact.html` | The inquiry form. Receives plans built in the funnel. |
 | `agreement.html` | Client agreement. Linked from the plan drawer. |
-| `sops.html`, `portfolio.html` | Internal-process reference and the (currently empty) case-study system. |
+| `sops.html`, `portfolio.html` | Internal-process reference, and the Work page with its case studies and project showcase. |
 
 Primary navigation: **Solutions · How It Works · Cloud Consulting · About ·
-Tell Us What You Need**. Pricing stays reachable from the Solutions menu
+Build My Plan**, which opens the guided funnel. Phone and email are in the header, the mobile menu, the footer, and the closing banner where a page has one. The sticky mobile bar offers Call and Build My Plan. Service-page and pricing CTAs open the matching starting point in the funnel. `cloud-consulting.html` keeps its own contract CTAs, because that buyer path is separate. Pricing stays reachable from the Solutions menu
 footer, the mobile menu, the funnel, and the site footer. The site footer
 keeps links to every individual service page for SEO and direct navigation.
 
