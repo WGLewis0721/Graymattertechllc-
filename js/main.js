@@ -46,11 +46,16 @@
 
 // === INTERSECTION OBSERVER FADE-INS ===
 (function() {
+  if (typeof window.IntersectionObserver !== 'function' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
+        entry.target.classList.remove('reveal-pending');
         observer.unobserve(entry.target);
+      } else {
+        entry.target.classList.add('reveal-pending');
       }
     });
   }, { threshold: 0.12 });

@@ -23,7 +23,8 @@ export default {
 
     const event = request.headers.get('X-GM-Event');
     const source = request.headers.get('X-GM-Source');
-    if (!events.has(event) || !sources.has(source) || request.body) {
+    const hasContent = request.headers.has('Content-Type') || Number(request.headers.get('Content-Length')) > 0;
+    if (!events.has(event) || !sources.has(source) || hasContent) {
       return new Response(null, { status: 400 });
     }
 
