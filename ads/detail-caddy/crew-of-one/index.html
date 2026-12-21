@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Detail Caddy · Crew of One · storyboard animatic</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
+.scene > svg{position:absolute;left:0;top:0}
+.abs{position:absolute}
+.cap{position:absolute;left:70px;right:70px;top:1560px;text-align:center;font-size:66px;line-height:1.2;font-weight:700;color:#fff;text-shadow:0 3px 24px rgba(0,0,0,.6);opacity:0}
+.cap.low{top:1800px;font-size:60px}
+.cap.dark{color:#22211f;text-shadow:none}
+#wm{position:absolute;left:0;right:0;bottom:36px;text-align:center;font-size:20px;letter-spacing:5px;font-weight:600;color:rgba(255,255,255,.55);z-index:99}
+.r4{position:absolute;left:70px;width:940px;height:72px;border-radius:22px}
+.box4{position:absolute;left:20px;top:12px;width:48px;height:48px;border-radius:50%;border:4px solid #c9c3b8;background:#fff}
+.tick4{position:absolute;left:20px;top:12px;width:48px;height:48px;border-radius:50%;background:#1f7a5a;color:#fff;font-size:30px;line-height:48px;text-align:center;font-weight:700}
+.lbl4{position:absolute;left:96px;top:12px;font-size:40px;color:#22211f;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Wide: the detailer, the car, the bucket -->
+  <div id="sc1" class="scene">
+    <svg id="g1" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+    <div class="cap">The last car of the day.</div>
+  </div>
+
+  <!-- 2. Close: wiping the rear door, looking back at the empty driveway -->
+  <div id="sc2" class="scene">
+    <svg id="g2" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+    <div class="cap">Nobody here to ask.</div>
+  </div>
+
+  <!-- 3. Medium: the phone, the checklist with the last line still empty -->
+  <div id="sc3" class="scene">
+    <svg id="g3" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+    <div id="inset" class="abs" style="left:520px;top:200px;width:480px;padding:34px 36px;background:#fff;border-radius:34px;box-shadow:0 20px 50px rgba(0,0,0,.35);font-size:34px;line-height:1.7;color:#22211f;opacity:0">
+      <div style="font-size:38px;font-weight:700;margin-bottom:8px">Rear detail · 12 of 13</div>
+      <div>✓ &nbsp;Wheels &amp; tires</div>
+      <div>✓ &nbsp;Glass, inside &amp; out</div>
+      <div>✓ &nbsp;Tire dressing</div>
+      <div style="color:#7a756c">… 9 more</div>
+      <div style="background:#fff1cf;border-radius:16px;padding:6px 14px;margin-top:6px">☐ &nbsp;Door jambs, front and rear</div>
+    </div>
+    <div class="cap">Did I do the jambs?</div>
+  </div>
+
+  <!-- 4. The phone fills the frame: tap the last line, 13 of 13, job done -->
+  <div id="sc4" class="scene" style="background:#f6f5f2">
+    <div class="abs" style="left:70px;top:110px;font-size:84px;font-weight:700;color:#22211f">Rear detail</div>
+    <div class="abs" style="left:70px;top:212px;font-size:44px;color:#7a756c">Job 14 · 13 steps</div>
+    <div id="count4" class="abs" style="right:70px;top:130px;font-size:56px;font-weight:700;color:#22211f">12 of 13</div>
+    <div class="abs" style="left:70px;top:310px;width:940px;height:14px;border-radius:7px;background:#e4e0d7">
+      <div id="bar4" style="height:14px;border-radius:7px;background:#1f7a5a;width:92.3%"></div>
+    </div>
+    <div id="list4"></div>
+    <div id="touch4" class="abs" style="left:476px;top:1448px;width:88px;height:88px;border-radius:50%;background:rgba(34,33,31,.18);border:3px solid rgba(34,33,31,.55);opacity:0"></div>
+    <div id="ripple4" class="abs" style="left:420px;top:1392px;width:200px;height:200px;border-radius:50%;border:5px solid rgba(31,122,90,.6);opacity:0"></div>
+    <div id="banner4" class="abs" style="left:70px;top:1560px;width:940px;height:190px;border-radius:36px;background:#1f7a5a;color:#fff;padding:36px 44px;opacity:0">
+      <div style="font-size:70px;font-weight:700">Job done</div>
+      <div style="font-size:40px;opacity:.9;margin-top:10px">13 of 13 steps checked</div>
+    </div>
+    <div class="cap low dark">The last step, checked.</div>
+  </div>
+
+  <!-- 5. Wide: the detailer walks off, the car behind them is shining -->
+  <div id="sc5" class="scene">
+    <svg id="g5" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+    <div class="cap">Crew of one.</div>
+  </div>
+
+  <!-- 6. End card -->
+  <div id="sc6" class="scene" style="background:linear-gradient(180deg,#2a1d2e 0%,#0c0a10 100%)">
+    <div id="wordmark" class="abs" style="left:0;top:800px;width:1080px;text-align:center;font-size:120px;font-weight:700;letter-spacing:-3px;color:#fff;opacity:0">Detail Caddy</div>
+    <div id="closing" class="abs" style="left:0;top:980px;width:1080px;text-align:center;font-size:56px;font-weight:500;color:#f4e6cf;opacity:0">Every step, checked.</div>
+  </div>
+
+  <div id="wm">CONCEPT ANIMATIC · NOT LIVE FOOTAGE</div>
+</div>
+
+<script src="../shared/figures.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = k => 1 - Math.pow(1 - k, 3);
+const easeIO = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+
+// Drawings
+$('g1').innerHTML = backdrop('sunset', 'a') + car({ x: 100, y: 1480, s: 1.05 })
+  + person({ pose: 'stand', cap: '#22313f', x: 520, y: 1480, s: 1.2 })
+  + bucket({ x: 650, y: 1480, s: 1.2 });
+
+$('g2').innerHTML = backdrop('sunset', 'b') + car({ x: -67, y: 1480, s: 1.9 })
+  + person({ pose: 'reach', cap: '#22313f', x: 218, y: 1480, s: 1.6, look: -1 })
+  + '<g id="cloth2"><rect x="-120" y="-70" width="240" height="140" rx="60" fill="#f4f2ec" stroke="#d6d1c6" stroke-width="4"/></g>';
+
+$('g3').innerHTML = backdrop('dusk', 'c')
+  + person({ pose: 'phone', cap: '#22313f', x: 340, y: 1480, s: 1.5 })
+  + '<g id="phone3"><g transform="rotate(-8)">'
+  + '<rect x="-74" y="-124" width="148" height="248" rx="26" fill="#0e0e11"/>'
+  + '<rect x="-64" y="-112" width="128" height="224" rx="18" fill="#f6f5f2"/>'
+  + '<rect x="-44" y="-84" width="88" height="10" rx="5" fill="#d8d4cc"/>'
+  + '<rect x="-44" y="-58" width="70" height="10" rx="5" fill="#d8d4cc"/>'
+  + '</g></g>';
+
+$('g5').innerHTML = backdrop('sunset', 'e') + car({ x: -40, y: 1480, s: 1.1, shine: true })
+  + '<g id="walker"><g>' + person({ pose: 'walk', cap: '#22313f', s: 1.4 }) + '</g>'
+  + bucket({ x: 110, y: 0, s: 1 }) + '</g>';
+
+// Checklist rows for the full-screen phone (scene 4)
+const items = ['Wheels & tires', 'Wheel wells', 'Exterior wash', 'Clay bar', 'Glass, inside & out', 'Mirrors', 'Trim & plastics', 'Dash & console', 'Seats & carpet', 'Floor mats', 'Cargo area', 'Tire dressing', 'Door jambs, front and rear'];
+$('list4').innerHTML = items.map((txt, i) => {
+  const last = i === items.length - 1;
+  return `<div class="r4" id="row4-${i}" style="top:${400 + i * 88}px;background:${last ? '#fff1cf' : 'transparent'}">`
+    + `<div class="box4" id="box4-${i}" style="opacity:${last ? 1 : 0}"></div>`
+    + `<div class="tick4" id="tick4-${i}" style="opacity:${last ? 0 : 1}">✓</div>`
+    + `<div class="lbl4">${txt}</div></div>`;
+}).join('');
+
+const SC = [[0, 2.5, 'sc1'], [2.5, 5, 'sc2'], [5, 8, 'sc3'], [8, 10, 'sc4'], [10, 13, 'sc5'], [13, 15, 'sc6']];
+
+function render(t) {
+  for (const [a, b, id] of SC) {
+    const on = t >= a && t < b;
+    const el = $(id);
+    el.style.opacity = on ? 1 : 0;
+    const cap = el.querySelector('.cap');
+    if (cap) cap.style.opacity = on ? Math.min(1, (t - a) / 0.25, (b - t) / 0.25) : 0;
+  }
+
+  // 2: the cloth stops on the door; the detailer looks back
+  $('cloth2').setAttribute('transform', `translate(${(560 + (t < 4.2 ? 12 * Math.sin(t * 9) : 0)).toFixed(1)},853)`);
+
+  // 3: phone lifts toward the face; the checklist card appears
+  $('phone3').setAttribute('transform', `translate(445,${(937 - 30 * easeOut(prog(t, 5.0, 5.8))).toFixed(1)})`);
+  $('inset').style.opacity = prog(t, 5.6, 6.1);
+
+  // 4: thumb hovers over the last line, taps at 8.8s, counter goes to 13 of 13
+  const tapK = prog(t, 8.8, 8.92);
+  const done = t >= 8.9;
+  $('touch4').style.opacity = (t >= 8.0 && t < 8.95) ? prog(t, 8.0, 8.25) * (1 - prog(t, 8.9, 9.0)) : 0;
+  $('touch4').style.transform = `translate(${(4 * Math.sin(t * 3)).toFixed(2)}px,${(2 * Math.sin(t * 2.2)).toFixed(2)}px) scale(${(1 - 0.18 * Math.sin(Math.PI * tapK)).toFixed(3)})`;
+  $('ripple4').style.opacity = (t >= 8.8 && t < 9.4) ? (1 - prog(t, 8.8, 9.4)) * 0.9 : 0;
+  $('ripple4').style.transform = `scale(${(0.4 + 0.9 * prog(t, 8.8, 9.4)).toFixed(3)})`;
+  $('tick4-12').style.opacity = tapK;
+  $('box4-12').style.opacity = 1 - tapK;
+  $('row4-12').style.background = done ? '#e7f3ec' : '#fff1cf';
+  $('count4').textContent = (done ? 13 : 12) + ' of 13';
+  $('bar4').style.width = ((done ? 13 : 12) / 13 * 100).toFixed(2) + '%';
+  $('banner4').style.opacity = easeOut(prog(t, 9.1, 9.5));
+
+  // 5: the detailer walks off to the right
+  $('walker').setAttribute('transform', `translate(${lerp(840, 1000, prog(t, 10, 13)).toFixed(1)},1480)`);
+
+  // 6: end card
+  $('wordmark').style.opacity = prog(t, 13.0, 13.4);
+  $('closing').style.opacity = prog(t, 13.5, 14.0);
+}
+render(0);
+</script>
+</body>
+</html>
