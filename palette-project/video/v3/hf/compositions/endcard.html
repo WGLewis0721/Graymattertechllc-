@@ -1,0 +1,31 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden;background:#06050a;color:#F4EDE0}
+#e-bg{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;transform-origin:50% 40%}
+#e-shade{position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 42%,rgba(6,5,10,0) 0%,rgba(6,5,10,.55) 60%,rgba(6,5,10,.92) 100%)}
+#e-word{position:absolute;left:0;right:0;top:770px;text-align:center;font:600 118px 'Cormorant Garamond',serif;letter-spacing:.3em;padding-left:.3em;color:#E8B04B}
+#e-tag{position:absolute;left:0;right:0;top:902px;text-align:center;font:italic 600 50px 'Cormorant Garamond',serif;color:#F4EDE0}
+#e-url{position:absolute;left:0;right:0;top:972px;text-align:center;font:500 28px 'IBM Plex Mono';letter-spacing:.14em;color:#A79FB5}
+#e-black{position:absolute;inset:0;background:#000}
+</style>
+<div id="root" data-layout-allow-overflow data-composition-id="endcard" data-width="1920" data-height="1080">
+ <img id="e-bg" src="assets/icon-still.png" alt="">
+ <div id="e-shade"></div>
+ <div id="e-word">PALETTE</div>
+ <div id="e-tag">Mix once. Paint with any brush.</div>
+ <div id="e-url">PALETTE.APP · COMING SOON</div>
+ <div id="e-black"></div>
+</div>
+<script>
+(function(){
+const tl=gsap.timeline({paused:true});
+tl.fromTo('#e-bg',{scale:1.0,y:-70},{scale:1.07,y:-120,duration:4.5,ease:'none'},0);
+tl.fromTo('#e-black',{opacity:1},{opacity:0,duration:.35,ease:'power2.out'},0);
+tl.fromTo('#e-word',{opacity:0,filter:'blur(8px)',scale:1.08},{opacity:1,filter:'blur(0px)',scale:1,duration:.9,ease:'expo.out'},.35);
+tl.fromTo('#e-tag',{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:.2,ease:'power4.out'},1.1);
+tl.fromTo('#e-url',{opacity:0},{opacity:1,duration:.3},1.6);
+tl.to('#e-black',{opacity:1,duration:.45,ease:'power2.in'},4.0);
+window.__timelines["endcard"]=tl;
+})();
+</script>
+</template>

@@ -1,0 +1,45 @@
+<template>
+<style>#root{position:absolute;inset:0;overflow:hidden;color:#F4EDE0;font-family:'Outfit',sans-serif;background:radial-gradient(ellipse 70% 60% at 50% 46%,#271c33 0%,#120e18 55%,#09080c 100%)}
+.kicker{position:absolute;font:500 28px 'IBM Plex Mono';letter-spacing:.14em;text-transform:uppercase;color:#E8B04B}
+.super{position:absolute;font:600 76px 'Cormorant Garamond',serif;line-height:1.02;letter-spacing:.005em}
+.super b{color:#E8B04B;font-weight:600}
+.w{display:inline-block}
+.col{position:absolute;top:262px;width:316px;height:520px;border-radius:18px;background:#120e18;border:2px solid #2a2336;overflow:hidden}
+.ch{height:52px;background:var(--c);color:#0b0a0f;font:600 28px 'Outfit';display:flex;align-items:center;gap:12px;padding:0 18px}
+.ch .g{width:22px;height:22px;border-radius:6px;background:#0b0a0f;opacity:.75}
+.fn{font:500 28px 'IBM Plex Mono';color:#F4EDE0;padding:16px 18px 8px;display:flex;justify-content:space-between}
+.fn .v{color:#E8567C}
+.ln{font:400 17px 'IBM Plex Mono';color:#cfc8dc;padding:4px 18px;white-space:nowrap}
+.tok{position:absolute;left:0;right:0;bottom:0;height:58px;border-top:2px solid #2a2336;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font:500 28px 'IBM Plex Mono';color:#A79FB5}
+.tok b{color:#E8567C;font-weight:500}
+#b-meter{position:absolute;left:118px;right:118px;top:832px;height:30px;border-radius:15px;background:#221b2d;overflow:hidden}
+#b-fill{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:15px;background:#3FD6A3}
+#b-ml{position:absolute;left:118px;top:878px;font:500 28px 'IBM Plex Mono';letter-spacing:.12em;color:#A79FB5}
+#b-mv{position:absolute;right:118px;top:872px;font:500 34px 'IBM Plex Mono';color:#F4EDE0}
+</style>
+<div id="root" data-composition-id="rewrite" data-width="1920" data-height="1080">
+ <div class="kicker" id="b-k" style="left:118px;top:118px">Every session</div>
+ <div class="super" id="b-h" style="left:114px;top:150px"><span class="w">Same</span> <span class="w">skill.</span> <b class="w">Rewritten</b> <b class="w">5×.</b></div>
+ <div class="col" id="b-c0" style="left:118px;--c:#2F5BEA"><div class="ch"><span class="g"></span>agent 1</div><div class="fn">skill_gmail.md <span class="v" id="b-v0">v1</span></div><div class="ln" data-layout-ignore id="b-l0-0">## Skill: gmail.send</div><div class="ln" data-layout-ignore id="b-l0-1">POST /v1/messages/send</div><div class="ln" data-layout-ignore id="b-l0-2">auth: Bearer ••••••••</div><div class="ln" data-layout-ignore id="b-l0-3">body: { to, subject, html }</div><div class="ln" data-layout-ignore id="b-l0-4">retry on 429 with backoff</div><div class="ln" data-layout-ignore id="b-l0-5">## Skill: gmail.search</div><div class="ln" data-layout-ignore id="b-l0-6">GET /v1/messages?q=</div><div class="ln" data-layout-ignore id="b-l0-7">confirm recipient first</div><div class="tok"><span>tokens</span><b id="b-t0">0</b></div></div><div class="col" id="b-c1" style="left:462px;--c:#E8567C"><div class="ch"><span class="g"></span>agent 2</div><div class="fn">skill_gmail.md <span class="v" id="b-v1">v1</span></div><div class="ln" data-layout-ignore id="b-l1-0">## Skill: gmail.send</div><div class="ln" data-layout-ignore id="b-l1-1">POST /v1/messages/send</div><div class="ln" data-layout-ignore id="b-l1-2">auth: Bearer ••••••••</div><div class="ln" data-layout-ignore id="b-l1-3">body: { to, subject, html }</div><div class="ln" data-layout-ignore id="b-l1-4">retry on 429 with backoff</div><div class="ln" data-layout-ignore id="b-l1-5">## Skill: gmail.search</div><div class="ln" data-layout-ignore id="b-l1-6">GET /v1/messages?q=</div><div class="ln" data-layout-ignore id="b-l1-7">confirm recipient first</div><div class="tok"><span>tokens</span><b id="b-t1">0</b></div></div><div class="col" id="b-c2" style="left:806px;--c:#3FD6A3"><div class="ch"><span class="g"></span>agent 3</div><div class="fn">skill_gmail.md <span class="v" id="b-v2">v1</span></div><div class="ln" data-layout-ignore id="b-l2-0">## Skill: gmail.send</div><div class="ln" data-layout-ignore id="b-l2-1">POST /v1/messages/send</div><div class="ln" data-layout-ignore id="b-l2-2">auth: Bearer ••••••••</div><div class="ln" data-layout-ignore id="b-l2-3">body: { to, subject, html }</div><div class="ln" data-layout-ignore id="b-l2-4">retry on 429 with backoff</div><div class="ln" data-layout-ignore id="b-l2-5">## Skill: gmail.search</div><div class="ln" data-layout-ignore id="b-l2-6">GET /v1/messages?q=</div><div class="ln" data-layout-ignore id="b-l2-7">confirm recipient first</div><div class="tok"><span>tokens</span><b id="b-t2">0</b></div></div><div class="col" id="b-c3" style="left:1150px;--c:#B5651D"><div class="ch"><span class="g"></span>agent 4</div><div class="fn">skill_gmail.md <span class="v" id="b-v3">v1</span></div><div class="ln" data-layout-ignore id="b-l3-0">## Skill: gmail.send</div><div class="ln" data-layout-ignore id="b-l3-1">POST /v1/messages/send</div><div class="ln" data-layout-ignore id="b-l3-2">auth: Bearer ••••••••</div><div class="ln" data-layout-ignore id="b-l3-3">body: { to, subject, html }</div><div class="ln" data-layout-ignore id="b-l3-4">retry on 429 with backoff</div><div class="ln" data-layout-ignore id="b-l3-5">## Skill: gmail.search</div><div class="ln" data-layout-ignore id="b-l3-6">GET /v1/messages?q=</div><div class="ln" data-layout-ignore id="b-l3-7">confirm recipient first</div><div class="tok"><span>tokens</span><b id="b-t3">0</b></div></div><div class="col" id="b-c4" style="left:1494px;--c:#E8B04B"><div class="ch"><span class="g"></span>agent 5</div><div class="fn">skill_gmail.md <span class="v" id="b-v4">v1</span></div><div class="ln" data-layout-ignore id="b-l4-0">## Skill: gmail.send</div><div class="ln" data-layout-ignore id="b-l4-1">POST /v1/messages/send</div><div class="ln" data-layout-ignore id="b-l4-2">auth: Bearer ••••••••</div><div class="ln" data-layout-ignore id="b-l4-3">body: { to, subject, html }</div><div class="ln" data-layout-ignore id="b-l4-4">retry on 429 with backoff</div><div class="ln" data-layout-ignore id="b-l4-5">## Skill: gmail.search</div><div class="ln" data-layout-ignore id="b-l4-6">GET /v1/messages?q=</div><div class="ln" data-layout-ignore id="b-l4-7">confirm recipient first</div><div class="tok"><span>tokens</span><b id="b-t4">0</b></div></div>
+ <div id="b-meter"><div id="b-fill"></div></div>
+ <div id="b-ml">TOKENS LEFT TODAY</div><div id="b-mv"><span id="b-mn">200k</span></div>
+</div>
+<script>
+(function(){
+const tl=gsap.timeline({paused:true});
+tl.fromTo('#b-k',{opacity:0},{opacity:1,duration:.2},.1);
+gsap.utils.toArray('#b-h .w').forEach((w,i)=>tl.fromTo(w,{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:.13,ease:'power4.out'},.15+i*.08));
+for(let i=0;i<5;i++){
+  tl.fromTo('#b-c'+i,{y:60,opacity:0},{y:0,opacity:1,duration:.55,ease:'expo.out'},.2+i*.06);
+  for(let j=0;j<8;j++) tl.fromTo('#b-l'+i+'-'+j,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.22,ease:'none'},.75+j*.27+i*.05);
+  const v=document.querySelector('#b-v'+i),o={n:1};
+  tl.fromTo(o,{n:1},{n:5,duration:3.2,ease:'none',onUpdate:()=>{v.textContent='v'+Math.floor(o.n)}},1.0);
+  const t=document.querySelector('#b-t'+i),q={n:0};
+  tl.fromTo(q,{n:0},{n:38000+i*1700,duration:3.6,ease:'power1.in',onUpdate:()=>{t.textContent=Math.round(q.n).toLocaleString('en-US')}},.8);
+}
+const m={v:1},mn=document.querySelector('#b-mn'),fill=document.querySelector('#b-fill');
+tl.fromTo(m,{v:1},{v:.06,duration:3.8,ease:'power2.in',onUpdate:()=>{mn.textContent=Math.round(m.v*200)+'k';fill.style.width=(m.v*100)+'%';fill.style.background=m.v>.5?'#3FD6A3':m.v>.22?'#E8B04B':'#E8567C'}},.8);
+window.__timelines["rewrite"]=tl;
+})();
+</script>
+</template>

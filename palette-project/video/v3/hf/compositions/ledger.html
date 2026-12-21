@@ -1,0 +1,38 @@
+<template>
+<style>#root{position:absolute;inset:0;overflow:hidden;color:#F4EDE0;font-family:'Outfit',sans-serif;background:radial-gradient(ellipse 70% 60% at 50% 46%,#271c33 0%,#120e18 55%,#09080c 100%)}
+.kicker{position:absolute;font:500 28px 'IBM Plex Mono';letter-spacing:.14em;text-transform:uppercase;color:#E8B04B}
+.super{position:absolute;font:600 76px 'Cormorant Garamond',serif;line-height:1.02;letter-spacing:.005em}
+.super b{color:#E8B04B;font-weight:600}
+.w{display:inline-block}
+#d-led{position:absolute;left:128px;top:270px;width:960px;border-radius:20px;background:#120e18;border:2px solid #2a2336;padding:14px 0}
+.row{display:grid;grid-template-columns:270px 130px 220px 1fr;align-items:center;padding:16px 34px;border-bottom:1px solid #221b2d;font:500 30px 'IBM Plex Mono'}
+.row .n{font-family:'Outfit';font-weight:500} .row .pr{color:#F4EDE0} .row .u{color:#A79FB5;font-size:28px}
+.pl{justify-self:end;font:500 28px 'IBM Plex Mono';padding:6px 18px;border-radius:999px}
+#d-bud{position:absolute;left:1160px;top:270px;width:632px;border-radius:20px;background:#120e18;border:2px solid #2a2336;padding:26px 30px}
+#d-bud h4{font:500 28px 'IBM Plex Mono';letter-spacing:.12em;color:#A79FB5;margin-bottom:18px}
+.bt{margin:18px 0} .bn{font:500 28px 'IBM Plex Mono';color:#F4EDE0}
+.tk{position:relative;height:20px;border-radius:10px;background:#221b2d;margin-top:8px}
+.fl{position:absolute;left:0;top:0;bottom:0;border-radius:10px;width:0}
+.cap{position:absolute;top:-6px;bottom:-6px;width:4px;border-radius:2px;background:#F4EDE0}
+</style>
+<div id="root" data-composition-id="ledger" data-width="1920" data-height="1080">
+ <div class="kicker" id="d-k" style="left:128px;top:120px">Ledger · Budget</div>
+ <div class="super" id="d-h" style="left:124px;top:152px"><span class="w">Every</span> <span class="w">bill.</span> <b class="w">Every</b> <b class="w">token.</b></div>
+ <div id="d-led"><div class="row" id="d-r0"><span class="n">Ledgerly</span><span class="pr">$49</span><span class="u">412 calls</span><span class="pl" id="d-p0" style="background:#12372c;color:#3FD6A3">keep</span></div><div class="row" id="d-r1"><span class="n">Pixelwright</span><span class="pr">$36</span><span class="u">57 calls</span><span class="pl" id="d-p1" style="background:#12372c;color:#3FD6A3">keep</span></div><div class="row" id="d-r2"><span class="n">Queuebot</span><span class="pr">$79</span><span class="u">3 calls</span><span class="pl" id="d-p2" style="background:#3d2d10;color:#E8B04B">review</span></div><div class="row" id="d-r3"><span class="n">Heatmap</span><span class="pr">$99</span><span class="u">0 calls</span><span class="pl" id="d-p3" style="background:#3d1522;color:#E8567C">cancel?</span></div><div class="row" id="d-r4"><span class="n">Notewell</span><span class="pr">$12</span><span class="u">188 calls</span><span class="pl" id="d-p4" style="background:#12372c;color:#3FD6A3">keep</span></div><div class="row" id="d-r5"><span class="n">Signoff</span><span class="pr">$59</span><span class="u">0 calls</span><span class="pl" id="d-p5" style="background:#3d1522;color:#E8567C">cancel?</span></div></div>
+ <div id="d-bud"><h4>TOKEN BUDGET · TODAY</h4><div class="bt" id="d-b0"><span class="bn">agent 1</span><div class="tk"><div class="fl" id="d-f0" style="background:#2F5BEA"></div><div class="cap" style="left:70%"></div></div></div><div class="bt" id="d-b1"><span class="bn">agent 2</span><div class="tk"><div class="fl" id="d-f1" style="background:#E8567C"></div><div class="cap" style="left:62%"></div></div></div><div class="bt" id="d-b2"><span class="bn">agent 3</span><div class="tk"><div class="fl" id="d-f2" style="background:#3FD6A3"></div><div class="cap" style="left:55%"></div></div></div><div class="bt" id="d-b3"><span class="bn">agent 4</span><div class="tk"><div class="fl" id="d-f3" style="background:#B5651D"></div><div class="cap" style="left:48%"></div></div></div><div class="bt" id="d-b4"><span class="bn">agent 5</span><div class="tk"><div class="fl" id="d-f4" style="background:#E8B04B"></div><div class="cap" style="left:40%"></div></div></div></div>
+</div>
+<script>
+(function(){
+const tl=gsap.timeline({paused:true});
+tl.fromTo('#d-k',{opacity:0},{opacity:1,duration:.2},.05);
+gsap.utils.toArray('#d-h .w').forEach((w,i)=>tl.fromTo(w,{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0px)',duration:.13,ease:'power4.out'},.1+i*.08));
+tl.fromTo('#d-led',{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:'expo.out'},.15);
+tl.fromTo('#d-bud',{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:'expo.out'},.25);
+for(let i=0;i<6;i++){ tl.fromTo('#d-r'+i,{opacity:0,x:-24},{opacity:1,x:0,duration:.3,ease:'power4.out'},.4+i*.07);
+  tl.fromTo('#d-p'+i,{scale:.4,opacity:0},{scale:1,opacity:1,duration:.3,ease:'back.out(2.2)'},1.0+i*.12); }
+const W=[58,49,44,31,22];
+for(let i=0;i<5;i++) tl.fromTo('#d-f'+i,{width:'0%'},{width:W[i]+'%',duration:1.1,ease:'power3.out'},.6+i*.08);
+window.__timelines["ledger"]=tl;
+})();
+</script>
+</template>
