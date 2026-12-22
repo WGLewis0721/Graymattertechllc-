@@ -33,8 +33,8 @@ Ask these before quoting. Record the answers in the intake notes.
 Tier maps to a price-book item. Default is Business.
 
 - Essential (`website-essential`): up to 3 pages, mobile-friendly design, contact form, social links, basic search setup. 1 revision round.
-- Business (`website-business`, default): up to 5 customized pages, online booking or appointment requests, inquiry and quote form, services and pricing, photo gallery, search and analytics setup, Google Business Profile setup, business email setup. 2 revision rounds.
-- Growth (`website-growth`): up to 8 pages, booking and payments, one core follow-up automation, lead capture, analytics and conversion tracking. Revisions unlimited during build.
+- Business (`website-business`, default): up to 5 customized pages, online booking or appointment requests, inquiry and quote form, services and pricing, photo gallery, search and analytics setup. 2 revision rounds.
+- Growth (`website-growth`): up to 8 pages, booking and payments, one core follow-up automation, lead capture, analytics and conversion tracking. 3 revision rounds.
 - Every tier: a written scope, a gated preview link, a launch, and a walkthrough at handoff.
 
 ## Scope excluded

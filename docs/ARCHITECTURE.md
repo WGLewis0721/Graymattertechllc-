@@ -46,8 +46,9 @@ The mental models it borrows from, in order:
 
 ### Two buyer paths, kept apart
 
-* **Small business menu funnel** — homepage, service pages, pricing.
-  Plain language only.
+* **Small business websites, then the menu funnel** — homepage, service
+  pages, pricing. Websites lead; the funnel is the path for every other
+  service. Plain language only.
 * **Cloud consulting** — `cloud-consulting.html`. AWS, infrastructure,
   Terraform, DevOps, and contract language lives here and nowhere else.
 
@@ -59,22 +60,44 @@ Never mix the vocabularies.
 
 | Page | Role |
 |------|------|
-| `index.html` | Home. Hosts the guided menu funnel (`#build-my-plan`) — the primary selection experience. |
+| `index.html` | Home. Leads with small business websites (hero, `#websites` packages, `#website-work` proof), then hosts the guided menu funnel (`#build-my-plan`) for every other service. |
+| `services/business-websites.html` | The website sales page. Fixed reading order: offer and action, who it is for, optional configurator, packages, approved work, process, ownership and support, buying questions, final action. |
 | `services.html` | Full service detail catalog. SEO, inclusions, exclusions. Secondary path. |
 | `services/*.html` | Ten detailed service pages: FAQs, process, what's included, what isn't. |
-| `industries.html`, `industries/*.html` | Nine audience pages. |
+| `services/apps-and-ai.html` | Custom apps and AI tools in one page: what gets built, how AI is used, app proof, process, buying questions. Lands the "apps" and "AI solutions" visitors from the homepage headline. |
+| `industries.html`, `industries/*.html` | Nine business audience pages, plus two organization pages: `churches-nonprofits.html` (churches and community groups) and `government.html` (agencies, prime contractors, and public offices). |
 | `pricing.html` | The only page that sets website package prices and add-on prices. |
 | `process.html` | The ten-stage "Tech Fit to Completion" roadmap. |
 | `about.html` | Founder credentials, how the work runs, the two buyer paths, contact. |
 | `cloud-consulting.html` | The separate technical buyer path. |
-| `contact.html` | The inquiry form. Receives plans built in the funnel. |
-| `agreement.html` | Client agreement. Linked from the plan drawer. |
+| `contact.html` | The inquiry form. Receives plans built in the funnel. `?service=` preselects a matching option, including `custom-apps-ai` and `government`. |
+| `agreement.html` | Client service agreement in plain language: a short summary, then thirteen numbered sections. Linked from the plan drawer. |
 | `sops.html`, `portfolio.html` | Internal-process reference, and the Work page with its case studies and project showcase. |
 
-Primary navigation: **Solutions · How It Works · Cloud Consulting · About ·
-Build My Plan**, which opens the guided funnel. Phone and email are in the header, the mobile menu, the footer, and the closing banner where a page has one. The sticky mobile bar offers Call and Build My Plan. Service-page and pricing CTAs open the matching starting point in the funnel. `cloud-consulting.html` keeps its own contract CTAs, because that buyer path is separate. Pricing stays reachable from the Solutions menu
-footer, the mobile menu, the funnel, and the site footer. The site footer
-keeps links to every individual service page for SEO and direct navigation.
+Primary navigation: **Websites · Work · Pricing · Other Services · About ·
+Start a Project**. Other Services is the mega menu (`#solutions-menu`) with
+four columns: Build & Automate (custom apps and AI, workflow automation,
+process and documentation), Protect Your Business, Technology Support, and
+Find Customers. Its footer links Build My Plan, All Services, Who We Help,
+How It Works, Cloud Consulting, and Government. Client Payments lives in the
+footer and the mobile menu. Phone and email are in the header, the mobile
+menu, the footer, and the closing banner where a page has one.
+
+Website CTAs go straight to the short form:
+`contact.html?service=business-websites&goal=get-more-customers`, plus
+`&package=starter|business|growth` from a package card, which prefills the
+description with that package. Label: **Request a Website Plan**. The
+homepage and website-page mobile bars use the same action. Other service
+pages and their mobile bars still open the matching starting point in the
+funnel. `cloud-consulting.html` keeps its own contract CTAs, because that
+buyer path is separate. Pricing stays reachable from the main navigation,
+the mobile menu, the funnel, and the site footer. The site footer keeps
+links to every individual service page for SEO and direct navigation.
+
+Website proof uses one format: client need → what was built → what customers
+can do now → verified status or limitation. Show only work the owner has
+approved, label previews and concepts as such, and never state a result that
+has not been verified.
 
 Detailed service content stays on service pages. The funnel links out to
 them ("Full details on …") but never absorbs them.
@@ -222,7 +245,7 @@ as universally included.
 
 ## 5. Checkout and payment
 
-The site is static, on GitHub Pages. There is no payment processing in the
+The site is static, served by Cloudflare Workers static assets. There is no payment processing in the
 repository and no fake checkout anywhere.
 
 `GM_FUNNEL.checkout.links` in `js/funnel-data.js` is the **only** place a

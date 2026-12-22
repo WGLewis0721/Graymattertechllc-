@@ -63,13 +63,13 @@ Provide each item below. Items from the [AI Command Center SOP](../SOPs/workflow
 
 ## 7. Ownership defaults
 
-These follow [agreement.html](../../agreement.html) (intellectual property section). Confirm them for each engagement.
+These follow [agreement.html](../../agreement.html) (section 6, Ownership). Confirm them for each engagement.
 
 | Item | Default |
 |---|---|
 | Final design and custom assets | Client after final payment |
 | Client accounts (hosting, domain, booking, payments) | Client |
-| Gray Matter build tools and templates | Not addressed in agreement.html; confirm per engagement |
+| Gray Matter build tools and templates | Gray Matter keeps them; the client gets a permanent license to use them in the delivered project ([agreement §6](../../agreement.html#ownership)) |
 | Portfolio display of completed work | Gray Matter, unless the client requests otherwise in writing |
 
 ## 8. Post-project support offer

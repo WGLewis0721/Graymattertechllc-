@@ -39,5 +39,7 @@ Run this in the account's Analytics Engine SQL API or compatible query tool.
 
 For a comparison, query the preceding 28 days separately. The profile-visit
 event counts tagged first-touch browser tabs with storage available. A phone
-or email tap is intent. An accepted form is a submission. Use an authorized
+or email tap is intent. An accepted form is a submission. website_plan_click
+counts taps on Request a Website Plan; website_inquiry_success counts accepted
+forms whose service is Business Websites. Use an authorized
 business record separately to count qualified inquiries or booked calls.

@@ -44,7 +44,7 @@ Anything not listed above is out of scope. We handle it as a written change requ
 
 Payment methods: bank transfer, PayPal, Venmo, Cash App, or another method we agree on in writing.
 
-For builds valued at $800 or more, a three-payment schedule (40% to start, 30% at design approval, 30% at launch) can be arranged by written agreement.
+For projects valued above $3,000, a three-payment schedule (40% to start, 30% at design approval, 30% at launch) can be arranged by written agreement.
 
 ## Timeline
 

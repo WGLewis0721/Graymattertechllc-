@@ -5,6 +5,8 @@ const events = new Set([
   'inquiry_submit_attempt',
   'inquiry_submit_success',
   'inquiry_submit_error',
+  'website_plan_click',
+  'website_inquiry_success',
   'release_check',
 ]);
 const sources = new Set(['business_profile', 'other']);
