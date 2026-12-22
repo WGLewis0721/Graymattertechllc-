@@ -8,7 +8,7 @@
 |---|---|---|---|
 | Service catalog (10 services) | REUSED | [services.html](../../services.html), [services/](../../services/) | Link to these; do not duplicate definitions |
 | Published prices and packages | REUSED | [pricing.html](../../pricing.html); [ARCHITECTURE.md §4](../ARCHITECTURE.md) | Only source for public prices |
-| Client service agreement | REUSED | [agreement.html](../../agreement.html) | Website-design scope; payment terms: 50% deposit, 50% completion, optional 40/30/30 for Premium / Full Platform builds of $800 or more |
+| Client service agreement | REUSED | [agreement.html](../../agreement.html) | Website-design scope; payment terms: 50% deposit, 50% completion, optional 40/30/30 for projects valued above $3,000 |
 | Client intake (websites) | REUSED | [websites/docs/INTAKE.md](../../websites/docs/INTAKE.md) | Website-specific; used after the brief is approved |
 | Discovery questions (AI tools) | INCOMPLETE | [AI Command Center SOP §5](../SOPs/workflow%20automations/AI-COMMAND-CENTER-SOP.md) | Covers AI tooling only, not general agency discovery |
 | Website templates (9 verticals) | REUSED | [websites/](../../websites/README.md) | Includes a hospitality and cleaning vertical |

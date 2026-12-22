@@ -24,7 +24,7 @@ file map.
   zero npm dependencies
 - **Google Fonts** — Manrope (headings) + Inter (body) via CDN
 - **Font Awesome 6** — icons via CDN
-- Fully static; GitHub Pages, `main` branch, `/` root
+- Fully static; Cloudflare Workers static assets (`wrangler.jsonc`), deployed by Workers Builds
 
 ## File structure
 
@@ -173,8 +173,10 @@ python3 -m http.server 8080
 
 ## Deployment
 
-GitHub Pages (branch `main`, root `/`). `.nojekyll` prevents Jekyll
-processing. Merging to `main` redeploys. No CI pipeline.
+Cloudflare Workers static assets, connected to GitHub through Workers
+Builds. A push to `main` runs `wrangler deploy` (production); other branches
+run `wrangler versions upload` (preview only). `.github/workflows/site-validation.yml`
+runs the SEO checks and site tests on site changes.
 
 ## Separate app-development reference library
 

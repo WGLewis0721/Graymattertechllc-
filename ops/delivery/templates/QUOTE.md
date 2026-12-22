@@ -32,7 +32,7 @@ This is a binding quote once accepted in writing below. It is governed by the Cl
 
 - **Deposit:** {{deposit}} (50%), non-refundable, due before any work begins.
 - **Balance:** {{balance}}, due on completion and before final files or live launch.
-- **Optional three-payment schedule** (builds valued at $800 or more): 40% to start, 30% at design approval, 30% at launch. Available only by written agreement.
+- **Optional three-payment schedule** (projects valued above $3,000): 40% to start, 30% at design approval, 30% at launch. Available only by written agreement.
 - **Methods:** bank transfer, PayPal, Venmo, Cash App, or another method agreed in writing.
 - **Late payments:** see Section 02 of the Client Service Agreement.
 

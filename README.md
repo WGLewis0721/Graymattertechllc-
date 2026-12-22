@@ -9,9 +9,11 @@ https://graymatterdigitalsolutions.com/
 > **Tell us what needs to change. We figure out the technology.**
 > Grow. Save. Protect. Get it handled.
 
-The homepage is a **guided menu funnel**: choose the result you want, see
-only the starting points that fit it, toggle compatible options, and review
-one plan before anything begins. `docs/ARCHITECTURE.md` is the full
+The homepage leads with **small business websites** — packages, approved
+work, and a short prefilled request form. Below that, a **guided menu funnel**
+covers every other service: choose the result you want, see only the starting
+points that fit it, toggle compatible options, and review one plan before
+anything begins. `docs/ARCHITECTURE.md` is the full
 description of that direction, the state model, and the rules — read it
 before changing the funnel.
 
@@ -19,15 +21,17 @@ before changing the funnel.
 
 | File | Description |
 |------|-------------|
-| `index.html` | Home — hero, the guided menu funnel (`#build-my-plan`), recognition callouts, before/after, compact solution index, process preview, founder credibility, audiences, CTA |
+| `index.html` | Home — websites hero, website packages (`#websites`), website work (`#website-work`), founder credibility, the guided menu funnel (`#build-my-plan`) for other services, process preview, audiences, CTA |
+| `services/business-websites.html` | The website sales page — offer, packages, approved work, process, ownership, buying questions |
+| `services/apps-and-ai.html` | Custom apps and AI tools — what gets built, how AI is used, app proof, process, buying questions |
 | `services.html` | Full service detail catalog — the ten productized services as problem → outcome cards |
-| `industries.html` · `industries/*.html` | Who We Help index plus nine industry pages |
+| `industries.html` · `industries/*.html` | Who We Help index, nine industry pages, and two organization pages (churches and community groups; government and public sector) |
 | `process.html` | How We Work — the ten-stage "Tech Fit to Completion" roadmap |
 | `about.html` | Founder credentials, how the work runs, the two buyer paths, contact details |
 | `cloud-consulting.html` | Cloud infrastructure, cloud security, DevOps, and contract consulting — the separate technical buyer path |
 | `pricing.html` | Website package pricing, add-on pricing, comparison matrix, FAQ |
 | `contact.html` | Goal-first inquiry form; receives plans built in the funnel |
-| `agreement.html` | Client agreement — full service terms |
+| `agreement.html` | Client service agreement — plain-language summary plus thirteen numbered sections |
 | `portfolio.html` | Work page: two approved case studies (`GM_DATA.caseStudies`, pre-rendered for crawlers and re-rendered by `js/main.js`), plus the founder's products, films and systems |
 | `sops.html` | Documented client-journey standard operating procedures |
 
@@ -36,7 +40,7 @@ before changing the funnel.
 - **HTML5, CSS3, vanilla JavaScript** — no frameworks, no build tools, no npm dependencies
 - **Google Fonts** — Manrope (headings) + Inter (body) via CDN
 - **Font Awesome 6** — icons via CDN
-- Fully static; hosted on GitHub Pages
+- Static files served by Cloudflare Workers static assets, plus one small Worker route for conversion events
 
 ## File structure
 
@@ -46,8 +50,8 @@ before changing the funnel.
 ├── services.html  process.html  about.html  cloud-consulting.html
 ├── pricing.html   contact.html  agreement.html  portfolio.html  sops.html
 ├── industries.html
-├── industries/             # nine industry pages
-├── services/               # ten service detail pages
+├── industries/             # eleven audience pages
+├── services/               # eleven service detail pages
 ├── css/
 │   ├── style.css           # site styles and design tokens
 │   └── funnel.css          # funnel styles (index.html and contact.html only)
@@ -152,8 +156,21 @@ npx http-server -p 8080 -c-1
 
 ## Deployment
 
-GitHub Pages, `main` branch, `/` root. `.nojekyll` keeps Pages from running
-Jekyll. Merging to `main` redeploys; there is no CI pipeline.
+Cloudflare Workers with static assets (`wrangler.jsonc`, Worker name
+`graymattertechllc`), connected to this GitHub repository through Workers
+Builds:
+
+- A push to `main` runs `wrangler deploy` and updates production.
+- A push to any other branch runs `wrangler versions upload`, which creates a
+  preview version without touching production.
+
+The Worker (`worker/site-events.mjs`) runs only for `/api/site-events`; every
+other request is served as a static file. `.assetsignore` keeps git metadata,
+the Worker source and `ops/site_seo/` out of the uploaded assets.
+
+GitHub Actions (`.github/workflows/site-validation.yml`) runs the SEO
+validator and the site tests on changes to site files. After a release, run
+`python ops/site_seo/check.py --deployed` (see `ops/site_seo/README.md`).
 
 ## Open items
 

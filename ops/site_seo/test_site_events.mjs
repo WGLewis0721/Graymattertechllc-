@@ -24,6 +24,17 @@ test('records only the event and source', () => {
   assert.deepEqual(points, [{ blobs: ['phone_click', 'business_profile'], indexes: ['phone_click'] }]);
 });
 
+test('records the website plan events', () => {
+  const points = [];
+  for (const event of ['website_plan_click', 'website_inquiry_success']) {
+    const response = worker.fetch(post({ 'X-GM-Event': event, 'X-GM-Source': 'other' }), {
+      SITE_EVENTS: { writeDataPoint: point => points.push(point) },
+    });
+    assert.equal(response.status, 204);
+  }
+  assert.deepEqual(points.map(point => point.blobs[0]), ['website_plan_click', 'website_inquiry_success']);
+});
+
 test('accepts an empty request stream from the edge runtime', () => {
   const request = new Request(post(), { body: new Uint8Array(), duplex: 'half' });
   const response = worker.fetch(request, { SITE_EVENTS: { writeDataPoint() {} } });

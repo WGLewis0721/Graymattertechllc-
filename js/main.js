@@ -65,7 +65,7 @@
 
 // === FAQ ACCORDION ===
 (function() {
-  const faqItems = document.querySelectorAll('.faq-item');
+  const faqItems = document.querySelectorAll('div.faq-item');
   if (!faqItems.length) return;
 
   faqItems.forEach(item => {
@@ -76,6 +76,87 @@
       if (!isOpen) item.classList.add('open');
     });
   });
+})();
+
+// === HERO FLIP WORDS ===
+(function() {
+  const title = document.querySelector('[data-flip-title]');
+  if (!title || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const slots = [...title.querySelectorAll('.flip[data-flip]')].map(slot => {
+    const words = [slot.textContent.trim(), ...slot.dataset.flip.split('|')];
+    slot.textContent = '';
+    const items = words.map((word, i) => {
+      const item = document.createElement('span');
+      item.className = 'flip-word' + (i === 0 ? ' is-active' : '');
+      item.textContent = word;
+      slot.appendChild(item);
+      return item;
+    });
+    return { words, items };
+  });
+  if (!slots.length) return;
+
+  // Screen readers get one stable sentence; the rotating copy is visual only.
+  const list = words => (window.Intl && Intl.ListFormat)
+    ? new Intl.ListFormat('en', { type: 'conjunction' }).format(words)
+    : words.join(', ');
+  const visual = document.createElement('span');
+  visual.setAttribute('aria-hidden', 'true');
+  while (title.firstChild) visual.appendChild(title.firstChild);
+  const spoken = document.createElement('span');
+  spoken.className = 'visually-hidden';
+  spoken.textContent = 'I build ' + list(slots[0].words) + ' for ' + list(slots[1] ? slots[1].words : []) + ' in Montgomery.';
+  title.append(spoken, visual);
+
+  // Different intervals keep the two slots out of step, so every pairing turns up.
+  const intervals = [2600, 3700];
+  let running = false;
+  let paused = false;
+  let onScreen = true;
+
+  slots.forEach((slot, n) => {
+    slot.index = 0;
+    slot.timer = null;
+    slot.every = intervals[n % intervals.length];
+  });
+
+  const step = slot => {
+    const out = slot.items[slot.index];
+    slot.index = (slot.index + 1) % slot.items.length;
+    const next = slot.items[slot.index];
+    out.classList.remove('is-active');
+    out.classList.add('is-out');
+    next.classList.remove('is-out');
+    next.classList.add('is-active');
+    setTimeout(() => out.classList.remove('is-out'), 650);
+  };
+  const sync = () => {
+    const run = !paused && onScreen && !document.hidden;
+    if (run === running) return;
+    running = run;
+    slots.forEach(slot => {
+      if (run) slot.timer = setInterval(() => step(slot), slot.every);
+      else { clearInterval(slot.timer); slot.timer = null; }
+    });
+  };
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'flip-toggle';
+  const label = () => {
+    toggle.setAttribute('aria-label', paused ? 'Play the rotating headline' : 'Pause the rotating headline');
+    toggle.innerHTML = '<i class="fa-solid ' + (paused ? 'fa-play' : 'fa-pause') + '" aria-hidden="true"></i>';
+  };
+  label();
+  toggle.addEventListener('click', () => { paused = !paused; label(); sync(); });
+  title.insertAdjacentElement('afterend', toggle);
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => { onScreen = entries[0].isIntersecting; sync(); }).observe(title);
+  }
+  document.addEventListener('visibilitychange', sync);
+  sync();
 })();
 
 // This site records coarse funnel events without contact details or URL strings.
@@ -114,6 +195,7 @@ const trackSiteEvent = (() => {
     const href = event.target.closest?.('a[href]')?.getAttribute('href') ?? '';
     if (href.startsWith('tel:')) track('phone_click');
     if (href.startsWith('mailto:')) track('email_click');
+    if (event.target.closest?.('[data-track="website-plan"]')) track('website_plan_click');
   });
   if (firstVisit && profileVisit) track('business_profile_visit');
   return track;
@@ -206,6 +288,7 @@ const trackSiteEvent = (() => {
     }
 
     trackSiteEvent('inquiry_submit_success');
+    if (serviceField?.value === 'business-websites') trackSiteEvent('website_inquiry_success');
     form.reset();
     form.style.display = 'none';
     successMsg.classList.add('show');
@@ -425,9 +508,9 @@ function gmEscape(str) {
 
   const scenes = [
     { goal: '“I need more bookings.”', solution: 'Website + Booking + Reminders', result: '“Customers book themselves.”' },
-    { goal: '“I’m buried in admin work.”', solution: 'Workflow Automation', result: '“The busywork runs itself.”' },
-    { goal: '“Everything is on one laptop.”', solution: 'Backup + Remote Access', result: '“My files are safe and reachable.”' },
-    { goal: '“Nobody can find my business.”', solution: 'Website + Google Setup', result: '“Customers find me first.”' }
+    { goal: '“I answer the same price question all day.”', solution: 'Website + Services & Pricing', result: '“Customers know before they call.”' },
+    { goal: '“Customers can’t tell what I offer.”', solution: 'Website + Quote Request Form', result: '“Customers ask for a quote online.”' },
+    { goal: '“I take orders in my DMs.”', solution: 'Website + Online Payments', result: '“Customers pay without messaging me.”' }
   ];
 
   let i = 0;
@@ -623,8 +706,13 @@ function gmEscape(str) {
 
   // Configurator selections arrive as ?wants=book,quote — turn them back into
   // a sentence the visitor can edit rather than a code they'd have to decode.
-  const wants = params.get('wants');
   const description = form.querySelector('#description');
+  const pkg = (D.packages || []).find(x => x.id === params.get('package'));
+  if (pkg && description && !description.value) {
+    description.value = 'From the website: I\u2019m interested in the ' + pkg.name + ' (' + pkg.price.toLowerCase() + ').\n\n';
+  }
+
+  const wants = params.get('wants');
   if (wants && description && !description.value) {
     const labels = [];
     ['websiteActions', 'automationTasks', 'opportunityTargets', 'opportunityAreas',

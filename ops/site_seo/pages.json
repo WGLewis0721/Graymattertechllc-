@@ -7,6 +7,7 @@
     "cloud-consulting.html",
     "services/business-technology-checkup.html",
     "services/business-websites.html",
+    "services/apps-and-ai.html",
     "services/workflow-automation.html",
     "services/process-documentation.html",
     "services/backup-recovery.html",
@@ -27,6 +28,8 @@
     "industries/entrepreneurs.html",
     "industries/food-trucks.html",
     "industries/cleaning-services.html",
+    "industries/churches-nonprofits.html",
+    "industries/government.html",
     "agreement.html",
     "portfolio.html"
   ],

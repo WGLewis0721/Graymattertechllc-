@@ -9,7 +9,7 @@ Use this to send one friendly estimate, get written approval, and invoice correc
 1. **Never invent a price.** Every fee is `[Approved price]` until the owner approves it. Published prices come only from [pricing.html](../../pricing.html) and must match it exactly.
 2. **Estimate ≠ invoice.** An estimate is a proposal, not yet agreed. An invoice is a request for payment for approved work or a due milestone.
 3. **A sent estimate is a request, not a signature.** Link to [agreement.html](../../agreement.html) for the full terms. Do not present a checkbox as an electronic signature.
-4. **Payment terms come from the agreement.** Do not change them in a quote. Current terms in [agreement.html](../../agreement.html): a 50% non-refundable deposit before work starts and a 50% balance due at completion, before final files or launch. Premium or Full Platform builds valued at $800 or more may use a written 40/30/30 three-payment structure.
+4. **Payment terms come from the agreement.** Do not change them in a quote. Current terms in [agreement.html](../../agreement.html): a 50% non-refundable deposit before work starts and a 50% balance due at completion, before final files or launch. Projects valued above $3,000 may use a written 40/30/30 three-payment structure.
 5. **No payment links on the live site from this work.** [pay.html](../../pay.html) and [js/payment-config.js](../../js/payment-config.js) are out of scope.
 
 ## Engagement types
