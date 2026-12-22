@@ -2,7 +2,7 @@
 
 **Date:** 21 December 2026
 **Branch:** `seo/website-sales-path`, cut from `main` at `f672dcc`
-**State at writing:** 43 files changed and 1 new image. Nothing committed, pushed or deployed.
+**State:** merged to `main` through [PR #61](https://github.com/WGLewis0721/Graymattertechllc-/pull/61) on 21 December 2026. A version for ChatGPT is in [WEBSITE_SALES_PATH_AAR_CHATGPT.md](WEBSITE_SALES_PATH_AAR_CHATGPT.md).
 
 ## 1. Objective
 
