@@ -425,7 +425,7 @@ body.drawer-open { overflow: hidden; }
    ============================================================= */
 .start-header { padding-bottom: 1.75rem; }
 .start-header h1 { margin-bottom: 0.5rem; }
-.start-header .container > p { max-width: 46rem; margin-left: 0; margin-right: 0; }
+.page-header.start-header p { max-width: 46rem; margin-left: 0; margin-right: 0; }
 .start-contact { display: grid; gap: 0.6rem; margin-top: 1.25rem; }
 .start-contact a {
   display: flex; align-items: center; gap: 0.75rem; min-height: 48px; padding: 0.6rem 1rem;
