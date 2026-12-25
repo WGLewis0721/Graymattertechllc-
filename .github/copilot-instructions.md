@@ -32,7 +32,7 @@ file map.
 /
 ├── index.html              # home
 ├── services.html           # service catalog
-├── start-a-project.html    # contact details, guided funnel (#build-my-plan), send form (#send)
+├── start-a-project.html    # contact details (30%), guided funnel (70%, #build-my-plan)
 ├── articles/  service-area.html
 ├── process.html  about.html  cloud-consulting.html
 ├── pricing.html   agreement.html  portfolio.html  sops.html
@@ -89,15 +89,15 @@ site uses the real founder credentials and neutral icon treatments.
 ## Key behaviours to preserve
 
 - **Guided menu funnel** (`[data-funnel]` on `start-a-project.html`): outcome →
-  starting point → compatible options → plan drawer. State lives in memory,
+  starting point → compatible options → send form. State lives in memory,
   `sessionStorage['gm-funnel-v1']`, and the URL query string. Nothing
   reloads the page. Fast lanes (I Know What I Need, Recommend It for Me, My
   Plan, Start Now) stay available at every step.
 - **Option compatibility**: `GM_FUNNEL.allows(planId, optionId)` is the only
   gate. Website options must never appear while configuring security or
   backup, including via a hand-edited URL.
-- **Plan drawer**: modal — backdrop, `aria-modal`, focus loop, Escape to
-  close. It is the only element allowed to loop focus.
+- **Send step**: the inquiry form is the last step inside the funnel, never a
+  separate section. It is static markup, so it works without JavaScript.
 - **Toggles**: `<button role="switch">` with accurate `aria-checked`; the
   checked state also draws a tick, never colour alone; every change is
   announced through the polite live region.

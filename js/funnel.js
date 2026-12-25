@@ -10,7 +10,7 @@
    State model
    -----------
      step     'outcome' | 'plans' | 'customize' | 'browse'
-              | 'questions' | 'recommendation'
+              | 'questions' | 'recommendation' | 'send'
      goal     outcome id, or null
      plan     starting-point id, or null
      options  array of enabled option ids (always filtered to the
@@ -32,12 +32,13 @@
   const F = window.GM_FUNNEL;
   const stage = root.querySelector('[data-funnel-stage]');
   const bar = root.querySelector('[data-funnel-bar]');
-  const drawer = document.querySelector('[data-plan-drawer]');
+  const sendPanel = root.querySelector('[data-funnel-send]');
   const live = root.querySelector('[data-funnel-live]');
   if (!stage) return;
 
   const STORAGE_KEY = 'gm-funnel-v1';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let next = 'start';
   const siteRoot = (document.body && document.body.dataset.root) || '';
 
   /* --------------------------------------------------------------
@@ -82,11 +83,10 @@
     return state.options.filter(function (id) { return F.allows(state.plan, id); });
   }
 
-  /* The send form lives on this page; js/plan-intake.js listens. */
-  function publish(next) {
+  /* The send step's form listens in js/plan-intake.js. */
+  function publish() {
     F.current = {
-      plan: state.plan, options: enabledOptions(), answers: state.answers, goal: state.goal,
-      next: next || (F.current && F.current.next) || 'start'
+      plan: state.plan, options: enabledOptions(), answers: state.answers, goal: state.goal, next: next
     };
     document.dispatchEvent(new CustomEvent('gm:plan', { detail: F.current }));
   }
@@ -121,7 +121,7 @@
       : [];
     state.answers = (data.answers && typeof data.answers === 'object') ? data.answers : {};
     state.why = typeof data.why === 'string' ? data.why : '';
-    const steps = ['outcome', 'plans', 'customize', 'browse', 'questions', 'recommendation'];
+    const steps = ['outcome', 'plans', 'customize', 'browse', 'questions', 'recommendation', 'send'];
     state.step = steps.indexOf(data.step) > -1 ? data.step : 'outcome';
     if (state.step === 'plans' && !state.goal) state.step = 'outcome';
     if ((state.step === 'customize' || state.step === 'recommendation') && !state.plan) {
@@ -153,7 +153,7 @@
       params.set('ans', answerKeys.map(function (k) { return k + ':' + state.answers[k]; }).join(','));
     }
     const qs = params.toString();
-    return window.location.pathname + (qs ? '?' + qs : '') + '#' + root.id;
+    return window.location.pathname + (qs ? '?' + qs : '');
   }
 
   function readQuery() {
@@ -197,7 +197,7 @@
      Rendering
   ---------------------------------------------------------------- */
   function stepLabel(n) {
-    return '<span class="funnel-step-label">Step ' + n + ' of 3</span>';
+    return '<span class="funnel-step-label">Step ' + n + ' of 4</span>';
   }
 
   function backButton(target, label) {
@@ -225,25 +225,15 @@
       '<div class="funnel-step-head">' +
         stepLabel(1) +
         '<h3 tabindex="-1" data-step-heading>' + esc(F.copy.step1Heading) + '</h3>' +
-        '<p>' + esc(F.copy.step1Sub) + '</p>' +
       '</div>' +
-      railOpen('goals') +
+      '<div class="goal-grid" role="group" aria-label="Goals">' +
         F.outcomes.map(function (o) {
-          return '<article class="menu-card outcome-card">' +
-            '<span class="menu-icon"><i class="fa-solid ' + esc(o.icon) + '" aria-hidden="true"></i></span>' +
-            '<h4>' + esc(o.title) + '</h4>' +
-            '<p>' + esc(o.description) + '</p>' +
-            '<button type="button" class="btn btn-primary menu-action" data-goal="' + esc(o.id) + '">' +
-              esc(o.cta) + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>' +
-          '</article>';
+          return '<button type="button" class="goal-tile" data-goal="' + esc(o.id) + '">' +
+            '<i class="fa-solid ' + esc(o.icon) + '" aria-hidden="true"></i>' +
+            '<strong>' + esc(o.title) + '</strong>' +
+            '<span>' + esc(o.description) + '</span>' +
+          '</button>';
         }).join('') +
-      railClose('goals') +
-      '<div class="funnel-alt">' +
-        '<div>' +
-          '<h4>Not sure what will help most?</h4>' +
-          '<p>Answer three quick questions. We’ll recommend the best place to start.</p>' +
-        '</div>' +
-        '<button type="button" class="btn btn-outline" data-go="questions">Recommend It for Me</button>' +
       '</div>' +
     '</div>';
   }
@@ -291,7 +281,7 @@
         backButton('outcome', 'Choose a different goal') +
         stepLabel(2) +
         '<h3 tabindex="-1" data-step-heading>Where We’d Start: ' + esc(outcome.title) + '</h3>' +
-        '<p>Pick the one that sounds like your business. You can start now or customize first.</p>' +
+        '<p>Pick the one that sounds like your business.</p>' +
       '</div>' +
       railOpen('starting points') +
         list.map(function (plan) { return planCard(plan); }).join('') +
@@ -325,7 +315,7 @@
         backButton('plans', 'Back to starting points') +
         stepLabel(3) +
         '<h3 tabindex="-1" data-step-heading>Customize ' + esc(plan.name) + '</h3>' +
-        '<p>Only the options that fit this plan. Turn on what you need — your plan updates as you go.</p>' +
+        '<p>Only the options that fit this plan. Turn on what you need and your plan updates as you go.</p>' +
         (plan.excludes ? '<p class="funnel-bounds"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> ' +
           esc(plan.excludes) + '</p>' : '') +
       '</div>' +
@@ -333,13 +323,12 @@
         '<ul class="switch-list">' +
           (list.length
             ? list.map(function (o) { return toggleRow(o, on.indexOf(o.id) > -1); }).join('')
-            : '<li class="switch-empty">This plan is delivered as one fixed piece of work — there is nothing to add.</li>') +
+            : '<li class="switch-empty">This plan is delivered as one fixed piece of work, so there is nothing to add.</li>') +
         '</ul>' +
         '<aside class="plan-mini" data-plan-mini aria-label="Your plan so far">' + planMini() + '</aside>' +
       '</div>' +
       '<div class="funnel-actions">' +
-        '<button type="button" class="btn btn-primary" data-open-drawer>Start Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>' +
-        '<button type="button" class="btn btn-outline" data-go="plans">Change My Choices</button>' +
+        '<button type="button" class="btn btn-primary" data-go="send">Next: Send It <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>' +
       '</div>' +
     '</div>';
   }
@@ -455,18 +444,33 @@
       '</div>' +
       '<div class="reco-single">' + planCard(plan, { wide: true }) + '</div>' +
       '<div class="funnel-actions">' +
-        '<button type="button" class="btn btn-primary" data-open-drawer>Start With This Plan</button>' +
+        '<button type="button" class="btn btn-primary" data-go="send">Start With This Plan</button>' +
         (F.optionsFor(plan.id).length
           ? '<button type="button" class="btn btn-outline" data-customize="' + esc(plan.id) + '">Adjust the Options</button>'
           : '') +
-        '<a class="btn btn-outline" data-send="review" href="' + esc(inquiryHref('review')) + '">Talk It Through</a>' +
+        '<button type="button" class="btn btn-outline" data-go="send" data-next="review">Talk It Through</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ------------------------------------------- step 4: send it */
+  function renderSend() {
+    const plan = state.plan ? F.getPlan(state.plan) : null;
+    const back = plan ? (F.optionsFor(plan.id).length ? 'customize' : 'plans') : 'outcome';
+    return '<div class="funnel-step" data-step="send">' +
+      '<div class="funnel-step-head">' +
+        backButton(back, plan ? 'Change my plan' : 'Build a plan instead') +
+        (plan ? stepLabel(4) : '') +
+        '<h3 tabindex="-1" data-step-heading>' + (plan ? 'Where Should I Send Your Quote?' : 'Tell Me What You Need') + '</h3>' +
+        '<p>I reply with the scope, price, and timeline in writing. Nothing starts until you approve them.</p>' +
       '</div>' +
     '</div>';
   }
 
   function render() {
     let html;
-    if (state.step === 'plans') html = renderPlans();
+    if (state.step === 'send') html = renderSend();
+    else if (state.step === 'plans') html = renderPlans();
     else if (state.step === 'customize') html = renderCustomize();
     else if (state.step === 'browse') html = renderBrowse();
     else if (state.step === 'questions') html = renderQuestions();
@@ -475,8 +479,8 @@
 
     stage.innerHTML = html;
     stage.querySelectorAll('[data-rail]').forEach(mountRail);
+    if (sendPanel) sendPanel.hidden = state.step !== 'send';
     renderBar();
-    if (drawer && drawer.dataset.open === 'true') renderDrawer();
     return html;
   }
 
@@ -500,183 +504,22 @@
   }
 
   /* --------------------------------------------------------------
-     Persistent action bar
+     Shortcuts under the steps
   ---------------------------------------------------------------- */
   function renderBar() {
     if (!bar) return;
-    const count = enabledOptions().length;
-    const planName = state.plan ? F.getPlan(state.plan).name : '';
-    bar.innerHTML =
-      '<button type="button" class="funnel-bar-btn" data-go="browse">' +
-        '<i class="fa-solid fa-list" aria-hidden="true"></i> I Know What I Need</button>' +
+    const plan = state.plan ? F.getPlan(state.plan) : null;
+    const lanes = ['outcome', 'plans'].indexOf(state.step) > -1;
+    bar.hidden = !lanes;
+    bar.innerHTML = !lanes ? '' :
       '<button type="button" class="funnel-bar-btn" data-go="questions">' +
         '<i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Recommend It for Me</button>' +
-      '<button type="button" class="funnel-bar-btn is-plan" data-open-drawer>' +
-        '<i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> My Plan' +
-        (state.plan ? '<span class="funnel-bar-count">' + (count ? count + ' added' : 'ready') + '</span>' : '') +
-      '</button>' +
-      '<button type="button" class="funnel-bar-btn is-start" data-start-now>' +
-        'Start Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>';
-    if (planName) bar.setAttribute('aria-label', 'Your plan: ' + planName);
-    else bar.setAttribute('aria-label', 'Plan shortcuts');
-    renderMobileBar();
-  }
-
-  /* On phones the section bar scrolls away, so the site's existing sticky
-     bottom bar takes over the two actions that must always be reachable.
-     Untouched until a plan exists, so its default CTA still applies. */
-  const mobileBar = document.querySelector('.mobile-cta-bar');
-  const mobileBarDefault = mobileBar ? mobileBar.innerHTML : '';
-  function renderMobileBar() {
-    if (!mobileBar) return;
-    if (!state.plan) {
-      if (mobileBar.innerHTML !== mobileBarDefault) mobileBar.innerHTML = mobileBarDefault;
-      return;
-    }
-    const count = enabledOptions().length;
-    mobileBar.innerHTML =
-      '<button type="button" class="btn btn-outline" data-open-drawer>' +
-        '<i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> My Plan' +
-        (count ? ' <span class="funnel-bar-count">' + count + '</span>' : '') + '</button>' +
-      '<a class="btn btn-primary" data-send="start" href="#send">' +
-        'Send My Plan <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>';
-  }
-
-  if (mobileBar) {
-    mobileBar.addEventListener('click', function (event) {
-      if (event.target.closest('[data-open-drawer]')) openDrawer();
-    });
-  }
-
-  /* --------------------------------------------------------------
-     Plan drawer / bottom sheet — the full confirmation state
-  ---------------------------------------------------------------- */
-  let lastFocused = null;
-
-  function inquiryHref(nextStep) {
-    const plan = state.plan ? F.getPlan(state.plan) : null;
-    const outcome = plan ? F.getOutcome(plan.goal) : (state.goal ? F.getOutcome(state.goal) : null);
-    const params = new URLSearchParams();
-    if (plan) {
-      params.set('service', plan.service);
-      params.set('plan', plan.id);
-    }
-    if (outcome) params.set('goal', outcome.legacyGoal || outcome.id);
-    const on = enabledOptions();
-    if (on.length) params.set('opts', on.join(','));
-    const answerKeys = Object.keys(state.answers).filter(function (k) { return state.answers[k]; });
-    if (answerKeys.length) {
-      params.set('ans', answerKeys.map(function (k) { return k + ':' + state.answers[k]; }).join(','));
-    }
-    params.set('next', nextStep || 'start');
-    return url('start-a-project.html') + '?' + params.toString() + '#send';
-  }
-
-  function drawerBody() {
-    const plan = state.plan ? F.getPlan(state.plan) : null;
-    if (!plan) {
-      return '<div class="drawer-empty">' +
-        '<h2 id="plan-drawer-title" tabindex="-1">' + esc(F.copy.planTitle) + '</h2>' +
-        '<p>You haven’t chosen anything yet. Pick the result you want first — it takes one tap.</p>' +
-        '<button type="button" class="btn btn-primary" data-go="outcome" data-close-drawer>Choose Your Goal</button>' +
-      '</div>';
-    }
-
-    const outcome = F.getOutcome(plan.goal);
-    const on = enabledOptions();
-    const money = F.pricing(plan.id, on);
-    const action = F.resolveAction(plan.id);
-    const nextStepText = action.kind === 'checkout'
-      ? esc(action.note)
-      : 'You send this plan. We confirm the exact scope, price, and timeline in writing. Nothing starts until you approve it.';
-
-    return '<h2 id="plan-drawer-title" tabindex="-1">' + esc(outcome ? outcome.planTitle : F.copy.planTitle) + '</h2>' +
-      '<p class="drawer-sub">' + esc(F.copy.confirmSub) + '</p>' +
-      '<dl class="drawer-list">' +
-        '<div><dt>Your goal</dt><dd>' + esc(outcome ? outcome.title : '—') + '</dd></div>' +
-        '<div><dt>Your starting plan</dt><dd>' + esc(plan.name) + '</dd></div>' +
-        '<div><dt>What’s included</dt><dd><ul>' +
-          money.includes.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') +
-        '</ul>' +
-        (plan.excludes ? '<span class="drawer-note">' + esc(plan.excludes) + '</span>' : '') +
-        '</dd></div>' +
-        '<div><dt>What you added</dt><dd>' +
-          (on.length
-            ? '<ul>' + on.map(function (id) {
-                const opt = F.getOption(id);
-                return '<li>' + esc(opt.label) +
-                  (opt.priceNote ? ' <span class="drawer-note">' + esc(opt.priceNote) + '</span>' : '') + '</li>';
-              }).join('') + '</ul>'
-            : 'Nothing added — the plan above as it stands.') +
-        '</dd></div>' +
-        '<div><dt>Price</dt><dd' + (money.price.status === 'fit-check' ? ' class="is-soft"' : '') + '>' +
-          esc(money.price.display) +
-          (money.addonNotes.length ? '<span class="drawer-note">Add-ons are priced separately, as listed above.</span>' : '') +
-        '</dd></div>' +
-        '<div><dt>Timeline</dt><dd' + (money.timeline.status === 'fit-check' ? ' class="is-soft"' : '') + '>' +
-          esc(money.timeline.display) + '</dd></div>' +
-        '<div><dt>What happens next</dt><dd class="is-prose">' + nextStepText + '</dd></div>' +
-      '</dl>' +
-      (money.upgradeReason ? '<p class="drawer-upgrade"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> ' +
-        esc(money.upgradeReason) + '</p>' : '') +
-      '<aside class="drawer-reassure">' +
-        '<h3>' + esc(F.copy.reassuranceTitle) + '</h3>' +
-        '<ul>' + F.copy.reassurance.map(function (line) {
-          return '<li><i class="fa-solid fa-check" aria-hidden="true"></i>' + esc(line) + '</li>';
-        }).join('') + '</ul>' +
-      '</aside>' +
-      '<div class="drawer-actions">' +
-        (action.kind === 'checkout'
-          ? '<a class="btn btn-primary" href="' + esc(action.href) + '" target="_blank" rel="noopener">' +
-              esc(action.label) + ' <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>'
-          : '<a class="btn btn-primary" data-send="start" href="' + esc(inquiryHref('start')) + '">' + esc(action.label) +
-              ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>') +
-        '<a class="btn btn-outline" data-send="review" href="' + esc(inquiryHref('review')) + '">Review It With Me</a>' +
-        '<button type="button" class="btn btn-outline" data-change-choices>Change My Choices</button>' +
-      '</div>' +
-      '<p class="drawer-terms">Work is carried out under the ' +
-        '<a href="' + esc(url('agreement.html')) + '">client agreement</a>. Sending a plan is a request, not a signature.</p>';
-  }
-
-  function renderDrawer() {
-    if (!drawer) return;
-    const panel = drawer.querySelector('[data-drawer-body]');
-    if (panel) panel.innerHTML = drawerBody();
-  }
-
-  function openDrawer() {
-    if (!drawer) return;
-    lastFocused = document.activeElement;
-    renderDrawer();
-    drawer.hidden = false;
-    // Force a frame so the transition runs from the closed position.
-    window.requestAnimationFrame(function () { drawer.dataset.open = 'true'; });
-    document.body.classList.add('drawer-open');
-    const title = drawer.querySelector('#plan-drawer-title');
-    if (title) title.focus({ preventScroll: true });
-  }
-
-  function closeDrawer() {
-    if (!drawer || drawer.dataset.open !== 'true') return;
-    drawer.dataset.open = 'false';
-    document.body.classList.remove('drawer-open');
-    const finish = function () { drawer.hidden = true; };
-    if (reduceMotion.matches) finish();
-    else window.setTimeout(finish, 220);
-    if (lastFocused && document.contains(lastFocused)) lastFocused.focus({ preventScroll: true });
-  }
-
-  /* The drawer is modal (it has a backdrop and covers the page), so a
-     focus loop here is the correct behaviour, not a trap to avoid. */
-  function trapFocus(event) {
-    if (!drawer || drawer.dataset.open !== 'true' || event.key !== 'Tab') return;
-    const focusables = drawer.querySelectorAll(
-      'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])');
-    if (!focusables.length) return;
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      '<button type="button" class="funnel-bar-btn" data-go="browse">' +
+        '<i class="fa-solid fa-list" aria-hidden="true"></i> I Know What I Need</button>' +
+      (plan
+        ? '<button type="button" class="funnel-bar-btn is-start" data-go="send">Send My Plan: ' + esc(plan.name) +
+            ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>'
+        : '');
   }
 
   /* --------------------------------------------------------------
@@ -774,7 +617,6 @@
     const mini = stage.querySelector('[data-plan-mini]');
     if (mini) mini.innerHTML = planMini();
     renderBar();
-    if (drawer && drawer.dataset.open === 'true') renderDrawer();
     save();
     syncHistory(false);
 
@@ -786,25 +628,12 @@
       money.price.display + '.');
   }
 
-  /* "Send My Plan" moves to the form below instead of loading a page. */
-  document.addEventListener('click', function (event) {
-    const link = event.target.closest('a[data-send]');
-    const title = document.querySelector('[data-send-title]');
-    if (!link || !title || event.ctrlKey || event.metaKey || event.shiftKey || event.button) return;
-    event.preventDefault();
-    publish(link.dataset.send);
-    lastFocused = null;
-    closeDrawer();
-    document.getElementById('send').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
-    title.focus({ preventScroll: true });
-  });
-
   root.addEventListener('click', function (event) {
     const goalBtn = event.target.closest('[data-goal]');
     if (goalBtn && root.contains(goalBtn)) { chooseGoal(goalBtn.dataset.goal); return; }
 
     const startBtn = event.target.closest('[data-start]');
-    if (startBtn) { choosePlan(startBtn.dataset.start); openDrawer(); return; }
+    if (startBtn) { next = 'start'; choosePlan(startBtn.dataset.start, 'send'); return; }
 
     const customizeBtn = event.target.closest('[data-customize]');
     if (customizeBtn) { choosePlan(customizeBtn.dataset.customize, 'customize'); return; }
@@ -836,16 +665,11 @@
       return;
     }
 
-    if (event.target.closest('[data-start-now]')) {
-      if (state.plan) openDrawer();
-      else goTo(state.goal ? 'plans' : 'outcome');
-      return;
-    }
-
-    if (event.target.closest('[data-open-drawer]')) { openDrawer(); return; }
-
     const goBtn = event.target.closest('[data-go]');
-    if (goBtn) { goTo(goBtn.dataset.go); }
+    if (goBtn) {
+      if (goBtn.dataset.go === 'send') next = goBtn.dataset.next || 'start';
+      goTo(goBtn.dataset.go);
+    }
   });
 
   root.addEventListener('input', function (event) {
@@ -855,27 +679,8 @@
     if (results) results.innerHTML = browseGroups(search.value);
   });
 
-  if (drawer) {
-    drawer.addEventListener('click', function (event) {
-      if (event.target.closest('[data-close-drawer]') || event.target.hasAttribute('data-drawer-backdrop')) {
-        const go = event.target.closest('[data-go]');
-        closeDrawer();
-        if (go) goTo(go.dataset.go);
-        return;
-      }
-      if (event.target.closest('[data-change-choices]')) {
-        closeDrawer();
-        goTo(state.plan && F.optionsFor(state.plan).length ? 'customize' : 'plans');
-      }
-    });
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') closeDrawer();
-      trapFocus(event);
-    });
-  }
-
   window.addEventListener('popstate', function () {
-    // Jumping to #send or #build-my-plan also lands here. Keep the plan.
+    // A jump link on this page also lands here. Keep the plan.
     if (window.location.search === lastSearch) return;
     lastSearch = window.location.search;
     suppressHistory = true;
@@ -896,11 +701,6 @@
   const fromUrl = readQuery();
   if (!fromUrl) restoreFromStorage();
   render();
-  publish(new URLSearchParams(window.location.search).get('next') === 'review' ? 'review' : 'start');
   if (fromUrl) save();
-  // Links from other pages open at the top, where the contact details are.
-  if (fromUrl && window.location.hash === '#' + root.id) syncHistory(false);
-  if (window.location.hash === '#' + root.id && state.step !== 'outcome') {
-    focusStepHeading();
-  }
+  else publish();
 })();

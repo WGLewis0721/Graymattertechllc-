@@ -78,36 +78,24 @@
     </nav>
   </nav>
 
-  <!-- CONTACT DETAILS -->
-  <header class="page-header start-header">
-    <div class="container">
-      <h1>Start a Project</h1>
-      <p class="lede">Build a plan below in a few minutes, or reach me directly.</p>
+  <!-- PART 1: CONTACT DETAILS -->
+  <header class="start-header">
+    <div class="container start-top">
+      <div>
+        <h1>Start a Project</h1>
+        <p class="start-meta">William Lewis, Montgomery, Alabama. Replies within 24 hours, Monday to Friday.</p>
+      </div>
       <ul class="start-contact" role="list" aria-label="Contact William Lewis">
         <li><a href="tel:+13346522601"><i class="fa-solid fa-phone" aria-hidden="true"></i><span><strong>Call</strong> 334-652-2601</span></a></li>
         <li><a href="mailto:graymattertechllc@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span><strong>Email</strong> graymattertechllc@gmail.com</span></a></li>
-        <li><a href="#send"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span><strong>Skip ahead</strong> Send a quick note</span></a></li>
       </ul>
-      <p class="start-meta">William Lewis, Montgomery, Alabama. Local and remote. Replies within 24 hours, Monday to Friday.</p>
     </div>
   </header>
 
-  <!-- GUIDED SOLUTION MENU -->
-  <section class="funnel section-pad" id="build-my-plan" data-funnel>
+  <!-- PART 2: BUILD A PLAN. The last step is the send form. -->
+  <section class="funnel" id="build-my-plan" aria-labelledby="funnel-title" data-funnel>
     <div class="container">
-      <div class="funnel-head">
-        <h2 class="section-title">Build Your Plan</h2>
-        <p class="funnel-support">Pick a goal, choose a starting point, and add what you need. Nothing starts until you approve the scope, price, and timeline.</p>
-      </div>
-
-      <!-- Persistent shortcuts. These are real links first, so a visitor
-           without JavaScript still reaches every path; the funnel replaces
-           them with in-place controls. -->
-      <div class="funnel-bar" data-funnel-bar role="group" aria-label="Plan shortcuts">
-        <a class="funnel-bar-btn" href="services.html"><i class="fa-solid fa-list" aria-hidden="true"></i> I Know What I Need</a>
-        <a class="funnel-bar-btn" href="#build-my-plan"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Recommend It for Me</a>
-        <a class="funnel-bar-btn is-start" href="#build-my-plan">Start Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-      </div>
+      <h2 class="funnel-title" id="funnel-title">Build Your Plan</h2>
 
       <!-- The funnel renders into this container from js/funnel-data.js.
            What follows is the no-JavaScript fallback and the crawlable copy
@@ -157,20 +145,10 @@
         </div>
       </div>
 
-      <p class="visually-hidden" role="status" aria-live="polite" data-funnel-live></p>
-    </div>
-  </section>
-
-  <!-- SEND -->
-  <section class="section-pad section-white" id="send" aria-labelledby="send-title">
-    <div class="container start-send">
-      <div class="contact-form-wrap">
-        <!-- Filled in by js/plan-intake.js whenever a plan is chosen above. -->
-        <div data-plan-intake hidden></div>
-
-        <h2 id="send-title" tabindex="-1" data-send-title>Send It to Me</h2>
-        <p class="start-send-intro">Your name, email, and a sentence about what you need. No plan required.</p>
-
+      <!-- Last step. js/funnel.js shows it when the visitor gets there;
+           without JavaScript it is always visible. -->
+      <div class="funnel-send" data-funnel-send>
+        <div class="funnel-send-form">
           <form id="contact-form" action="https://formsubmit.co/ajax/graymattertechllc@gmail.com" method="POST" novalidate toolname="send_project_inquiry" tooldescription="Send a project inquiry to Gray Matter, a small business website and AI consulting company in Montgomery, Alabama. Needs a name, an email address, and a short description of the need.">
 
             <input type="hidden" name="_subject" value="New Gray Matter website inquiry" />
@@ -289,10 +267,13 @@
             <p>Thanks for reaching out. I'll review your project details and get back to you within 24 hours. Keep an eye on your inbox!</p>
             <p data-confirmation-note hidden>I also emailed you a confirmation. Reply to it if anything needs fixing.</p>
           </div>
-
-
+        </div>
+        <!-- Filled in by js/plan-intake.js whenever a plan is chosen. -->
+        <aside data-plan-intake aria-label="Your plan" hidden></aside>
       </div>
-      <ol class="start-next" aria-label="What happens next"><li><strong>I read it</strong><span>You hear back within 24 hours, Monday to Friday.</span></li><li><strong>We talk</strong><span>A short call or email to settle the details.</span></li><li><strong>You approve</strong><span>Scope, price, and timeline in writing before anything starts.</span></li></ol>
+
+      <div class="funnel-bar" data-funnel-bar role="group" aria-label="Shortcuts" hidden></div>
+      <p class="visually-hidden" role="status" aria-live="polite" data-funnel-live></p>
     </div>
   </section>
 
@@ -344,22 +325,6 @@
     </div>
   </footer>
 
-
-  <div class="mobile-cta-bar" data-visible="false">
-    <a href="tel:+13346522601" class="btn btn-outline"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call</a>
-    <a href="#send" class="btn btn-primary">Send a Note</a>
-  </div>
-
-  <!-- PLAN DRAWER — the full confirmation state, opened deliberately.
-       Right-side drawer on desktop, bottom sheet on phones. -->
-  <div class="plan-drawer" data-plan-drawer data-open="false" role="dialog" aria-modal="true" aria-labelledby="plan-drawer-title" hidden>
-    <button type="button" class="drawer-backdrop" data-drawer-backdrop aria-label="Close your plan"></button>
-    <div class="drawer-panel">
-      <span class="drawer-grip" aria-hidden="true"></span>
-      <button type="button" class="drawer-close" data-close-drawer aria-label="Close your plan"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-      <div data-drawer-body></div>
-    </div>
-  </div>
 
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>

@@ -5,7 +5,7 @@
    turns it into something a human can read and the inquiry email
    can carry:
 
-     * a plain-language "Your Plan" panel above the form
+     * a plain-language "Your Plan" panel beside the form
      * structured hidden fields: goal, starting point, options,
        answers, displayed price, displayed timeline, next step
 
@@ -71,6 +71,7 @@
     const answers = current.answers || {};
     const outcome = F.getOutcome(plan.goal);
     const money = F.pricing(plan.id, optionIds);
+    const action = F.resolveAction(plan.id);
     const optionLabels = optionIds.map(function (id) { return F.getOption(id).label; });
     const answerLines = F.questions.map(function (q) {
       const match = q.options.filter(function (o) { return o.id === answers[q.id]; })[0];
@@ -79,7 +80,7 @@
 
     mount.innerHTML =
       '<div class="plan-intake">' +
-        '<h2>' + esc(outcome ? outcome.planTitle : 'Your Plan') + '</h2>' +
+        '<h3>' + esc(outcome ? outcome.planTitle : 'Your Plan') + '</h3>' +
         '<dl class="plan-intake-list">' +
           '<div><dt>Starting with</dt><dd>' + esc(plan.name) + '</dd></div>' +
           '<div><dt>Included</dt><dd>' + esc(money.includes.join(' · ')) + '</dd></div>' +
@@ -92,7 +93,13 @@
           ? '<p class="plan-intake-upgrade"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> ' +
             esc(money.upgradeReason) + '</p>'
           : '') +
-        '<p class="plan-intake-change"><a href="#build-my-plan">Change my plan</a></p>' +
+        (plan.excludes && !optionLabels.length ? '<p class="plan-intake-note">' + esc(plan.excludes) + '</p>' : '') +
+        (action.kind === 'checkout'
+          ? '<p class="plan-intake-note"><a href="' + esc(action.href) + '" target="_blank" rel="noopener">' +
+              esc(action.label) + '</a> ' + esc(action.note) + '</p>'
+          : '') +
+        '<p class="plan-intake-note">Work is carried out under the <a href="agreement.html">client agreement</a>. ' +
+          'Sending a plan is a request, not a signature.</p>' +
       '</div>';
     mount.hidden = false;
 
