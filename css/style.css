@@ -1178,3 +1178,11 @@ details.faq-item[open] .faq-question i { transform: rotate(45deg); }
 .art-help { margin-top: 2rem; padding: 1.1rem; border-radius: var(--gm-radius-control); background: var(--gm-paper); }
 .area-grid h2 { font-size: 1.15rem; }
 .home-hero + * .section-title, .path-grid h3 { line-height: 1.25; }
+.art-group + .art-group { margin-top: 3.5rem; }
+.art-body blockquote { margin: 0 0 1rem; padding: 0.9rem 1.1rem; border-left: 4px solid var(--gm-blue); background: var(--gm-paper); border-radius: 0 var(--gm-radius-control) var(--gm-radius-control) 0; }
+.art-body blockquote p { margin: 0; }
+.art-body table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; font-size: 0.94rem; }
+.art-body th, .art-body td { text-align: left; vertical-align: top; padding: 0.65rem 0.6rem; border-bottom: 1px solid var(--gm-line); }
+.art-group .art-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.art-body ul { list-style: disc; }
+.art-body ol { list-style: decimal; }

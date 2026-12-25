@@ -25,7 +25,7 @@ before changing the funnel.
 | `services/business-websites.html` | The website sales page — offer, packages, approved work, process, ownership, buying questions |
 | `services/apps-and-ai.html` | Custom apps and AI tools — what gets built, how AI is used, app proof, process, buying questions |
 | `services.html` | The guided plan funnel (`#build-my-plan`) and the full service catalog as problem → outcome cards |
-| `articles/*.html` | Article index and seven starter guides on AI, prompting, automation, and website and app design |
+| `articles/*.html` | Article index and thirteen guides on AI workflows, prompting, AEO, automation, and website and app design |
 | `service-area.html` | One local page covering Montgomery, the River Region, Auburn, and Huntsville |
 | `industries.html` · `industries/*.html` | Who We Help index, nine industry pages, and two organization pages (churches and community groups; government and public sector) |
 | `process.html` | How We Work — the ten-stage "Tech Fit to Completion" roadmap |

@@ -40,7 +40,13 @@
     "articles/codex-prompting-guide.html",
     "articles/grok-prompting-guide.html",
     "articles/business-automation-first-steps.html",
-    "articles/small-business-website-or-app.html"
+    "articles/small-business-website-or-app.html",
+    "articles/aeo-for-small-business-websites.html",
+    "articles/aeo-service-page-rewrite.html",
+    "articles/how-to-use-ai-job-notes-to-estimate.html",
+    "articles/how-to-use-ai-reply-to-google-reviews.html",
+    "articles/ai-labs-becoming-companies.html",
+    "articles/ai-slop-is-a-craft-problem.html"
   ],
   "noindex": [
     "pay.html",
