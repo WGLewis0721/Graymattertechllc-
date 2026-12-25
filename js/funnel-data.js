@@ -41,7 +41,7 @@
      links[planId] — a real external checkout / deposit URL, or ''.
        '' (the shipped default) => the plan's primary action is
        "Send My Plan" and the configured plan is submitted through
-       the form further down start-a-project.html.
+       the last step of the funnel.
        A real https:// URL => the primary action becomes the plan's
        reserve label and opens that URL in a new tab.
 
@@ -414,7 +414,7 @@
       price: { display: 'Starting at $750', status: 'approved' },
       timeline: { display: 'Typically 7–10 business days', status: 'approved' },
       includes: ['Up to 3 pages', 'Mobile-friendly design', 'Contact form'],
-      excludes: 'Online booking, payments, and stores are separate scope — turn one on below and the plan updates.',
+      excludes: 'Online booking, payments, and stores are separate scope. Add one and the plan updates.',
       options: ['web-booking', 'web-copy', 'web-google', 'web-care'],
       checkoutMode: 'deposit',
       reserveLabel: 'Reserve My Project',
@@ -667,8 +667,8 @@
       id: 'mode',
       label: 'Do you want a one-time solution or ongoing help?',
       options: [
-        { id: 'once', label: 'One time — fix it and hand it over' },
-        { id: 'ongoing', label: 'Ongoing — keep it working for me' },
+        { id: 'once', label: 'One time: fix it and hand it over' },
+        { id: 'ongoing', label: 'Ongoing: keep it working for me' },
         { id: 'unsure', label: 'Not sure yet' }
       ]
     }

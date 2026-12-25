@@ -33,7 +33,7 @@ before changing the funnel.
 | `about.html` | Founder credentials, how the work runs, the two buyer paths, contact details |
 | `cloud-consulting.html` | Cloud infrastructure, cloud security, DevOps, and contract consulting — the separate technical buyer path |
 | `pricing.html` | Website package pricing, add-on pricing, comparison matrix, FAQ |
-| `start-a-project.html` | Contact details, the guided plan funnel (`#build-my-plan`), and the send form (`#send`) on one page. `/contact` redirects here |
+| `start-a-project.html` | Two parts: contact details, then the guided plan funnel (`#build-my-plan`), whose last step is the send form. `/contact` redirects here |
 | `agreement.html` | Client service agreement — plain-language summary plus thirteen numbered sections |
 | `portfolio.html` | Work page: two approved case studies (`GM_DATA.caseStudies`, pre-rendered for crawlers and re-rendered by `js/main.js`), plus the founder's products, films and systems |
 | `sops.html` | Documented client-journey standard operating procedures |
