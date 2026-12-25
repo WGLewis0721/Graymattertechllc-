@@ -1140,3 +1140,41 @@ details.faq-item[open] .faq-question i { transform: rotate(45deg); }
 @media (prefers-reduced-motion: reduce) {
   .who-list a, .flip-word, .flip-toggle { transition: none; }
 }
+
+/* === 2026-12 SIMPLIFIED HOME, ARTICLES, SERVICE AREA === */
+.narrow { max-width: 820px; }
+.home-hero { padding: 7.5rem 0 3rem; background: var(--gm-paper); }
+.home-hero-grid, .local-grid { display: grid; gap: 2.5rem; align-items: center; }
+.home-hero h1 { font-size: clamp(2rem, 4.4vw, 3.25rem); line-height: 1.12; margin: 0.75rem 0 1rem; }
+.home-hero-art, .local-grid img, .area-art { width: 100%; height: auto; }
+.area-art { max-width: 640px; margin: 0 auto 2.5rem; }
+@media (min-width: 900px) { .home-hero-grid, .local-grid { grid-template-columns: 1fr 1fr; } }
+.chip-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; list-style: none; margin-top: 2.5rem; }
+.chip-row a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--gm-line); border-radius: var(--gm-radius-pill); background: var(--gm-white); font-size: 0.875rem; color: var(--gm-ink); }
+.chip-row a:hover { border-color: var(--gm-blue); color: var(--gm-blue); }
+.path-grid, .step-grid, .art-grid, .area-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.5rem; list-style: none; margin-top: 2rem; }
+.path-card, .art-card { background: var(--gm-white); border: 1px solid var(--gm-line); border-radius: var(--gm-radius-card); overflow: hidden; }
+.path-card { padding: 1rem 1rem 1.25rem; }
+.path-card img, .step-grid img { width: 100%; height: auto; margin-bottom: 0.9rem; }
+.path-card a { display: inline-flex; gap: 0.4rem; align-items: center; min-height: 44px; font-weight: 600; color: var(--gm-blue); }
+.step-grid { text-align: center; }
+.path-more { margin-top: 1.5rem; }
+.path-more a, .local-grid a, .art-body a:not(.btn), .pkg-note a { color: var(--gm-blue); text-decoration: underline; }
+.local-grid p { margin-top: 0.9rem; }
+.art-card a { display: block; height: 100%; color: var(--gm-ink); }
+.art-card img { width: 100%; height: auto; }
+.art-card h3 { padding: 0.25rem 1.25rem 1.25rem; font-size: 1.05rem; line-height: 1.35; }
+.art-tag { display: inline-block; margin-top: 1rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gm-blue); }
+.art-card .art-tag { margin-left: 1.25rem; }
+.art-body { padding: 7.5rem 0 3rem; background: var(--gm-white); }
+.art-body h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; margin: 0.5rem 0; }
+.art-body h2 { margin: 2.25rem 0 0.75rem; font-size: 1.4rem; }
+.art-body p, .art-body ul, .art-body ol { margin-bottom: 1rem; }
+.art-body ul, .art-body ol { padding-left: 1.25rem; }
+.art-body li { margin-bottom: 0.35rem; }
+.art-body img { width: 100%; height: auto; border-radius: var(--gm-radius-card); margin: 1.25rem 0; }
+.art-body pre { background: var(--gm-ink); color: var(--gm-white); padding: 1.1rem; border-radius: var(--gm-radius-control); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.875rem; margin-bottom: 1rem; }
+.art-meta, .art-sources { font-size: 0.875rem; color: var(--gm-ink-60); }
+.art-help { margin-top: 2rem; padding: 1.1rem; border-radius: var(--gm-radius-control); background: var(--gm-paper); }
+.area-grid h2 { font-size: 1.15rem; }
+.home-hero + * .section-title, .path-grid h3 { line-height: 1.25; }

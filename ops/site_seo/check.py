@@ -142,7 +142,8 @@ def check_source(root, manifest):
     if len(policies) != sum(map(len, manifest.values())):
         errors.append("A page appears in more than one manifest entry")
     actual = {p.relative_to(root).as_posix() for pattern in
-              ("*.html", "services/**/*.html", "industries/**/*.html", "publisher/**/*.html")
+              ("*.html", "services/**/*.html", "industries/**/*.html", "publisher/**/*.html",
+               "articles/**/*.html")
               for p in root.glob(pattern)}
     for source in sorted(actual ^ policies.keys()):
         errors.append(f"Public HTML manifest mismatch: {source}")
