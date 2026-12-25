@@ -666,7 +666,7 @@ function gmEscape(str) {
 
 // === INQUIRY FORM: GOAL CHIPS + INCOMING CONTEXT ===
 // A CTA anywhere on the site can hand the form its context:
-//   contact.html?service=workflow-automation&goal=save-time&wants=book,quote
+//   start-a-project.html?service=workflow-automation&goal=save-time&wants=book,quote
 (function() {
   const form = document.getElementById('contact-form');
   if (!form || !window.GM_DATA) return;

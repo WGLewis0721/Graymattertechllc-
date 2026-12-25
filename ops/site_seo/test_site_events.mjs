@@ -60,3 +60,11 @@ test('delegates unmatched requests to the existing assets handler', () => {
     return response;
   } } }), response);
 });
+
+test('sends the old contact address to the project page', async () => {
+  for (const path of ['/contact', '/contact.html', '/contact/']) {
+    const response = await worker.fetch(new Request(site + path + '?service=ai-consulting'), {});
+    assert.equal(response.status, 301);
+    assert.equal(response.headers.get('Location'), '/start-a-project?service=ai-consulting');
+  }
+});

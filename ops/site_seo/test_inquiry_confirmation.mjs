@@ -83,7 +83,7 @@ test('the site worker routes to it', async () => {
 });
 
 test('knows every service on the contact form', () => {
-  const page = readFileSync(new URL('../../contact.html', import.meta.url), 'utf8');
+  const page = readFileSync(new URL('../../start-a-project.html', import.meta.url), 'utf8');
   const select = page.match(/<select id="service"[\s\S]*?<\/select>/)[0];
   for (const [, value] of select.matchAll(/<option value="([^"]+)"/g)) {
     if (value !== 'not-sure') assert.match(confirmationText('', value), /message about /, value);

@@ -1,6 +1,7 @@
 {
   "index": [
     "index.html",
+    "start-a-project.html",
     "services.html",
     "about.html",
     "process.html",
@@ -18,7 +19,6 @@
     "services/technology-partner.html",
     "services/business-opportunity-finder.html",
     "pricing.html",
-    "contact.html",
     "industries.html",
     "industries/barbers-salons.html",
     "industries/detailers.html",

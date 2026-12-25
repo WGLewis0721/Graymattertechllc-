@@ -17,6 +17,9 @@ const productionOrigin = 'https://graymatterdigitalsolutions.com';
 export default {
   fetch(request, env) {
     const url = new URL(request.url);
+    if (/^\/contact(?:\.html|\/)?$/.test(url.pathname)) {
+      return new Response(null, { status: 301, headers: { Location: '/start-a-project' + url.search } });
+    }
     if (url.pathname === confirmationPath) return sendConfirmation(request, env);
     if (url.pathname !== '/api/site-events') return env.ASSETS.fetch(request);
     if (request.method !== 'POST') {

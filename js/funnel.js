@@ -82,7 +82,17 @@
     return state.options.filter(function (id) { return F.allows(state.plan, id); });
   }
 
+  /* The send form lives on this page; js/plan-intake.js listens. */
+  function publish(next) {
+    F.current = {
+      plan: state.plan, options: enabledOptions(), answers: state.answers, goal: state.goal,
+      next: next || (F.current && F.current.next) || 'start'
+    };
+    document.dispatchEvent(new CustomEvent('gm:plan', { detail: F.current }));
+  }
+
   function save() {
+    publish();
     try {
       window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
         step: state.step, goal: state.goal, plan: state.plan,
@@ -132,7 +142,7 @@
   /* URL <-> state. Kept short and readable: ?goal=&plan=&opts=&step= */
   function toQuery() {
     const params = new URLSearchParams(window.location.search);
-    ['goal', 'plan', 'opts', 'step', 'ans'].forEach(function (k) { params.delete(k); });
+    ['goal', 'plan', 'opts', 'step', 'ans', 'service', 'package', 'next'].forEach(function (k) { params.delete(k); });
     if (state.goal) params.set('goal', state.goal);
     if (state.plan) params.set('plan', state.plan);
     const on = enabledOptions();
@@ -148,7 +158,14 @@
 
   function readQuery() {
     const params = new URLSearchParams(window.location.search);
-    if (!params.get('goal') && !params.get('plan') && !params.get('step')) return false;
+    if (!params.get('plan') && !params.get('step') && !F.getOutcome(params.get('goal'))) {
+      const start = F.arrival(params);
+      if (!start) return false;
+      return applySnapshot({
+        step: start.plan ? 'customize' : 'plans',
+        goal: start.goal, plan: start.plan, options: start.options
+      });
+    }
     const answers = {};
     (params.get('ans') || '').split(',').forEach(function (pair) {
       const bits = pair.split(':');
@@ -165,12 +182,14 @@
   }
 
   let suppressHistory = false;
+  let lastSearch = window.location.search;
   function syncHistory(push) {
     if (suppressHistory || !window.history || !window.history.replaceState) return;
     const next = toQuery();
     try {
       if (push) window.history.pushState({ gmFunnel: true }, '', next);
       else window.history.replaceState({ gmFunnel: true }, '', next);
+      lastSearch = window.location.search;
     } catch (err) { /* file:// and some embedded views disallow this */ }
   }
 
@@ -440,7 +459,7 @@
         (F.optionsFor(plan.id).length
           ? '<button type="button" class="btn btn-outline" data-customize="' + esc(plan.id) + '">Adjust the Options</button>'
           : '') +
-        '<a class="btn btn-outline" href="' + esc(inquiryHref('review')) + '">Talk It Through</a>' +
+        '<a class="btn btn-outline" data-send="review" href="' + esc(inquiryHref('review')) + '">Talk It Through</a>' +
       '</div>' +
     '</div>';
   }
@@ -519,8 +538,8 @@
       '<button type="button" class="btn btn-outline" data-open-drawer>' +
         '<i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> My Plan' +
         (count ? ' <span class="funnel-bar-count">' + count + '</span>' : '') + '</button>' +
-      '<button type="button" class="btn btn-primary" data-open-drawer>' +
-        'Start Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>';
+      '<a class="btn btn-primary" data-send="start" href="#send">' +
+        'Send My Plan <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>';
   }
 
   if (mobileBar) {
@@ -550,7 +569,7 @@
       params.set('ans', answerKeys.map(function (k) { return k + ':' + state.answers[k]; }).join(','));
     }
     params.set('next', nextStep || 'start');
-    return url('contact.html') + '?' + params.toString();
+    return url('start-a-project.html') + '?' + params.toString() + '#send';
   }
 
   function drawerBody() {
@@ -610,9 +629,9 @@
         (action.kind === 'checkout'
           ? '<a class="btn btn-primary" href="' + esc(action.href) + '" target="_blank" rel="noopener">' +
               esc(action.label) + ' <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>'
-          : '<a class="btn btn-primary" href="' + esc(inquiryHref('start')) + '">' + esc(action.label) +
+          : '<a class="btn btn-primary" data-send="start" href="' + esc(inquiryHref('start')) + '">' + esc(action.label) +
               ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>') +
-        '<a class="btn btn-outline" href="' + esc(inquiryHref('review')) + '">Review It With Me</a>' +
+        '<a class="btn btn-outline" data-send="review" href="' + esc(inquiryHref('review')) + '">Review It With Me</a>' +
         '<button type="button" class="btn btn-outline" data-change-choices>Change My Choices</button>' +
       '</div>' +
       '<p class="drawer-terms">Work is carried out under the ' +
@@ -767,6 +786,19 @@
       money.price.display + '.');
   }
 
+  /* "Send My Plan" moves to the form below instead of loading a page. */
+  document.addEventListener('click', function (event) {
+    const link = event.target.closest('a[data-send]');
+    const title = document.querySelector('[data-send-title]');
+    if (!link || !title || event.ctrlKey || event.metaKey || event.shiftKey || event.button) return;
+    event.preventDefault();
+    publish(link.dataset.send);
+    lastFocused = null;
+    closeDrawer();
+    document.getElementById('send').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+    title.focus({ preventScroll: true });
+  });
+
   root.addEventListener('click', function (event) {
     const goalBtn = event.target.closest('[data-goal]');
     if (goalBtn && root.contains(goalBtn)) { chooseGoal(goalBtn.dataset.goal); return; }
@@ -843,6 +875,9 @@
   }
 
   window.addEventListener('popstate', function () {
+    // Jumping to #send or #build-my-plan also lands here. Keep the plan.
+    if (window.location.search === lastSearch) return;
+    lastSearch = window.location.search;
     suppressHistory = true;
     if (!readQuery()) {
       state.step = 'outcome';
@@ -861,7 +896,10 @@
   const fromUrl = readQuery();
   if (!fromUrl) restoreFromStorage();
   render();
-  if (fromUrl) syncHistory(false);
+  publish(new URLSearchParams(window.location.search).get('next') === 'review' ? 'review' : 'start');
+  if (fromUrl) save();
+  // Links from other pages open at the top, where the contact details are.
+  if (fromUrl && window.location.hash === '#' + root.id) syncHistory(false);
   if (window.location.hash === '#' + root.id && state.step !== 'outcome') {
     focusStepHeading();
   }

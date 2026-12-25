@@ -60,9 +60,10 @@ Never mix the vocabularies.
 
 | Page | Role |
 |------|------|
-| `index.html` | Home. Leads with small business websites (hero, `#websites` packages, `#website-work` proof), with three illustrated paths into the other services. Old `/#build-my-plan` links redirect to `services.html`. |
+| `index.html` | Home. Leads with small business websites (hero, `#websites` packages, `#website-work` proof), with three illustrated paths into the other services. Old `/#build-my-plan` links redirect to `start-a-project.html`. |
 | `services/business-websites.html` | The website sales page. Fixed reading order: offer and action, who it is for, optional configurator, packages, approved work, process, ownership and support, buying questions, final action. |
-| `services.html` | Hosts the guided menu funnel (`#build-my-plan`), then the service catalog. |
+| `start-a-project.html` | Where every contact and plan link goes. Contact details first, then the guided menu funnel (`#build-my-plan`), then the send form (`#send`). There is no separate contact page; the Worker redirects `/contact` here and keeps the query. |
+| `services.html` | The service catalog. |
 | `articles/index.html`, `articles/*.html` | Guides for search visitors. Each ends in one contact action. Cite official sources for product claims. |
 | `service-area.html` | The single local page. Do not split it into near-identical city pages; Google treats those as doorway pages. |
 | `services/*.html` | Ten detailed service pages: FAQs, process, what's included, what isn't. |
@@ -73,7 +74,6 @@ Never mix the vocabularies.
 | `process.html` | The ten-stage "Tech Fit to Completion" roadmap. |
 | `about.html` | Founder credentials, how the work runs, the two buyer paths, contact. |
 | `cloud-consulting.html` | The separate technical buyer path. |
-| `contact.html` | The inquiry form. Receives plans built in the funnel. `?service=` preselects a matching option, including `custom-apps-ai` and `government`. |
 | `agreement.html` | Client service agreement in plain language: a short summary, then thirteen numbered sections. Linked from the plan drawer. |
 | `sops.html`, `portfolio.html` | Internal-process reference, and the Work page with its case studies and project showcase. |
 
@@ -83,7 +83,7 @@ service. Client Payments and Agreement live in the footer and the mobile menu.
 Phone is in the header; phone and email are in the mobile menu and footer.
 
 Website CTAs go straight to the short form:
-`contact.html?service=business-websites&goal=get-more-customers`, plus
+`start-a-project.html?service=business-websites&goal=get-more-customers`, plus
 `&package=starter|business|growth` from a package card, which prefills the
 description with that package. Label: **Request a Website Plan**. The
 homepage and website-page mobile bars use the same action. Other service
@@ -112,8 +112,8 @@ them ("Full details on …") but never absorbs them.
 |------|----------------|
 | `js/funnel-data.js` | **Configuration only.** Outcomes, starting points, options, inclusions, displayed prices, displayed timelines, guidance labels, guided-question rules, and checkout URLs. |
 | `js/funnel.js` | **Behaviour only.** State machine, rendering, rails, toggles, drawer, history, storage. Owns no business copy. |
-| `js/plan-intake.js` | Receives a plan on `contact.html`, renders the summary, fills the structured hidden fields. |
-| `css/funnel.css` | Funnel styling. Extends the tokens in `css/style.css`; loaded only by `index.html` and `contact.html`. |
+| `js/plan-intake.js` | Listens for the plan built on the same page, renders the summary, and keeps the hidden fields current. |
+| `css/funnel.css` | Funnel styling. Extends the tokens in `css/style.css`; loaded only by `start-a-project.html`. |
 
 To change a label, a price, an option, a mapping, or a checkout link, edit
 `js/funnel-data.js` and nothing else.
@@ -125,14 +125,14 @@ Step 1  outcome        four swipeable cards: grow · operate · protect · suppo
 Step 2  starting point only the plans for the chosen outcome (2–4 cards)
 Step 3  customize      only the options that plan allows (role="switch" toggles)
         plan drawer    the full confirmation state, opened deliberately
-        contact.html   Send My Plan → inquiry form with structured fields
+        #send          Send My Plan → the form below, already filled in
 ```
 
 Two fast lanes bypass the steps and stay available at every step, in the
 sticky action bar:
 
 * **I Know What I Need** → a compact, grouped, searchable list of all
-  twelve starting points. Each row can go straight to Start Now.
+  fourteen starting points. Each row can go straight to Start Now.
 * **Recommend It for Me** → three plain questions, one primary
   recommendation with one sentence of reasoning, then Start / Adjust /
   Talk It Through. Answers survive going back.
@@ -166,6 +166,10 @@ Three copies of that state are kept in sync:
    Forward moves use `pushState`, so Back returns to the previous step.
    Toggling an option uses `replaceState`, so a customer doesn't have to
    press Back once per switch. `popstate` re-reads the query and re-renders.
+
+A link from another page can also name only `?package=`, `?service=`, or an
+older `?goal=`; `arrivals` in `js/funnel-data.js` maps it to a starting point.
+Cloud and government services are not in the funnel and link to `#send`.
 
 On load the URL wins; if the URL carries nothing, the session snapshot is
 restored. Every restore is re-validated against the configuration, so a
@@ -281,7 +285,7 @@ electronic signature.
 
 ## 6. Inquiry form contract
 
-`contact.html` keeps its existing FormSubmit action, validation, and
+`start-a-project.html` keeps the existing FormSubmit action, validation, and
 success/error behaviour. A failed request never shows success — the submit
 handler requires an explicit `success` confirmation from the service and
 otherwise reveals the error block.

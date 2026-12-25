@@ -31,21 +31,22 @@ file map.
 ```
 /
 ├── index.html              # home
-├── services.html           # hosts the guided menu funnel (#build-my-plan)
+├── services.html           # service catalog
+├── start-a-project.html    # contact details, guided funnel (#build-my-plan), send form (#send)
 ├── articles/  service-area.html
 ├── process.html  about.html  cloud-consulting.html
-├── pricing.html   contact.html  agreement.html  portfolio.html  sops.html
+├── pricing.html   agreement.html  portfolio.html  sops.html
 ├── industries.html  industries/   # nine industry pages
 ├── services/                      # ten service detail pages
 ├── css/
 │   ├── style.css           # site styles and design tokens
-│   └── funnel.css          # funnel styles (services.html and contact.html)
+│   └── funnel.css          # funnel styles (start-a-project.html only)
 ├── js/
 │   ├── data.js             # site content architecture
 │   ├── main.js             # site behaviour
 │   ├── funnel-data.js      # FUNNEL CONFIGURATION — edit the menu here
 │   ├── funnel.js           # funnel behaviour and state machine
-│   └── plan-intake.js      # receives a built plan on contact.html
+│   └── plan-intake.js      # puts the built plan into the send form
 └── docs/                   # ARCHITECTURE.md and screenshots
 ```
 
@@ -87,7 +88,7 @@ site uses the real founder credentials and neutral icon treatments.
 
 ## Key behaviours to preserve
 
-- **Guided menu funnel** (`[data-funnel]` on `index.html`): outcome →
+- **Guided menu funnel** (`[data-funnel]` on `start-a-project.html`): outcome →
   starting point → compatible options → plan drawer. State lives in memory,
   `sessionStorage['gm-funnel-v1']`, and the URL query string. Nothing
   reloads the page. Fast lanes (I Know What I Need, Recommend It for Me, My
