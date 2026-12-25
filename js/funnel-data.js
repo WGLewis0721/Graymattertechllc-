@@ -41,7 +41,7 @@
      links[planId] — a real external checkout / deposit URL, or ''.
        '' (the shipped default) => the plan's primary action is
        "Send My Plan" and the configured plan is submitted through
-       the inquiry form on contact.html.
+       the form further down start-a-project.html.
        A real https:// URL => the primary action becomes the plan's
        reserve label and opens that URL in a new tab.
 
@@ -56,6 +56,8 @@
       'customer-actions': '',
       'opportunity-list': '',
       'workflow-time-saver': '',
+      'ai-consulting': '',
+      'custom-app': '',
       'process-system': '',
       'work-anywhere': '',
       'cost-cleanup': '',
@@ -156,6 +158,40 @@
                 package; rank picks the largest when several are on
   ---------------------------------------------------------------- */
   var options = {
+    /* --- AI consulting options ---------------------------------- */
+    'ai-forms': {
+      label: 'Make My Forms Work for AI Agents',
+      detail: 'Quote, booking, and onboarding forms an AI assistant can finish for your customer.'
+    },
+    'ai-receptionist': {
+      label: 'See If an AI Receptionist Fits',
+      detail: 'We look at your real calls before you pay for a phone tool.',
+      guide: 'Good if you miss calls while working'
+    },
+    'ai-command-center': {
+      label: 'Bring My AI Tools Into One Place',
+      detail: 'The AI tools you already use, organized with a clear role for each.',
+      guide: 'Good for AI-heavy teams'
+    },
+
+    /* --- custom app options ------------------------------------- */
+    'app-booking': {
+      label: 'Booking or Ordering',
+      detail: 'Customers pick a time or build an order and confirm without a call.'
+    },
+    'app-portal': {
+      label: 'A Portal or Internal Tool',
+      detail: 'A private place to check status, or a replacement for the spreadsheet you work around.'
+    },
+    'app-payments': {
+      label: 'Payments or Memberships',
+      detail: 'Paid plans and access that unlock when a payment clears.'
+    },
+    'app-assistant': {
+      label: 'An Assistant That Knows My Business',
+      detail: 'Answers drawn from your own documents and policies.'
+    },
+
     /* --- website options ---------------------------------------- */
     'web-booking': {
       label: 'Let Customers Book Online',
@@ -436,6 +472,37 @@
       checkoutMode: 'fit-check'
     },
     {
+      id: 'ai-consulting',
+      goal: 'operate',
+      name: 'AI Consulting',
+      result: 'Find the right task for AI, set up the tool, and train your team to use it.',
+      icon: 'fa-robot',
+      service: 'ai-consulting',
+      serviceName: 'AI Consulting',
+      detailUrl: 'services/ai-consulting.html',
+      price: FIT_PRICE,
+      timeline: FIT_TIME,
+      includes: ['A short list of tasks worth doing', 'One task set up and tested', 'Training and simple written steps'],
+      excludes: 'Monthly fees for AI tools are separate and listed in your proposal.',
+      options: ['ai-forms', 'ai-receptionist', 'ai-command-center'],
+      checkoutMode: 'fit-check'
+    },
+    {
+      id: 'custom-app',
+      goal: 'operate',
+      name: 'Custom App or AI Tool',
+      result: 'Get a booking app, portal, or assistant built around how your business runs.',
+      icon: 'fa-code',
+      service: 'custom-apps-ai',
+      serviceName: 'Custom Apps & AI',
+      detailUrl: 'services/apps-and-ai.html',
+      price: FIT_PRICE,
+      timeline: FIT_TIME,
+      includes: ['A written scope before work starts', 'Working previews while it is built', 'Yours to keep after final payment'],
+      options: ['app-booking', 'app-portal', 'app-payments', 'app-assistant'],
+      checkoutMode: 'fit-check'
+    },
+    {
       id: 'process-system',
       goal: 'operate',
       name: 'Business Process System',
@@ -588,6 +655,7 @@
       options: [
         { id: 'find-me', label: 'People can’t find me or book me' },
         { id: 'who-to-call', label: 'I don’t know who to call next' },
+        { id: 'ai-start', label: 'I want to use AI but don’t know where to start' },
         { id: 'busywork', label: 'The same work eats my week' },
         { id: 'nothing-written', label: 'Nothing is written down' },
         { id: 'costs', label: 'I’m paying for things nobody uses' },
@@ -609,6 +677,8 @@
   /* First matching rule wins, so the specific ones come first.
      `why` is one plain sentence built from what the customer said. */
   var rules = [
+    { when: { frustration: 'ai-start' }, plan: 'ai-consulting',
+      why: 'you want to use AI, and picking one task worth doing comes before picking a tool.' },
     { when: { result: 'support', mode: 'ongoing' }, plan: 'technology-partner',
       why: 'you want technology handled for you on an ongoing basis, not one job at a time.' },
     { when: { result: 'support' }, plan: 'business-checkup',
@@ -655,6 +725,49 @@
     { when: {}, plan: 'business-checkup',
       why: 'when nothing stands out as the obvious problem, a checkup is the cheapest way to find out what is.' }
   ];
+
+  /* ---------------------------------------------------------------
+     ARRIVALS — where a link from another page opens the funnel.
+     ?package= wins, then ?service=, then an older ?goal= name.
+     Services missing here (cloud, government) go straight to the form.
+  ---------------------------------------------------------------- */
+  var arrivals = {
+    packages: {
+      'starter': { plan: 'online-presence' },
+      'business': { plan: 'customer-actions' },
+      'growth': { plan: 'customer-actions', options: ['web-payments'] }
+    },
+    services: {
+      'business-websites': { goal: 'grow' },
+      'business-opportunity-finder': { plan: 'opportunity-list' },
+      'ai-consulting': { plan: 'ai-consulting' },
+      'custom-apps-ai': { plan: 'custom-app' },
+      'workflow-automation': { plan: 'workflow-time-saver' },
+      'process-documentation': { plan: 'process-system' },
+      'work-from-anywhere': { plan: 'work-anywhere' },
+      'technology-cost-cleanup': { plan: 'cost-cleanup' },
+      'business-security': { plan: 'security-setup' },
+      'backup-recovery': { plan: 'backup-setup' },
+      'business-technology-checkup': { plan: 'business-checkup' },
+      'technology-partner': { plan: 'technology-partner' }
+    },
+    goals: {
+      'get-more-customers': { goal: 'grow' },
+      'save-time': { goal: 'operate' },
+      'save-money': { goal: 'operate' },
+      'organize-my-business': { goal: 'operate' },
+      'work-from-anywhere': { goal: 'operate' },
+      'protect-my-business': { goal: 'protect' },
+      'handle-it-for-me': { goal: 'support' }
+    }
+  };
+
+  function arrival(params) {
+    function pick(map, key) { return Object.prototype.hasOwnProperty.call(map, key) ? map[key] : null; }
+    return pick(arrivals.packages, params.get('package')) ||
+           pick(arrivals.services, params.get('service')) ||
+           pick(arrivals.goals, params.get('goal'));
+  }
 
   /* ---------------------------------------------------------------
      HELPERS
@@ -778,6 +891,7 @@
     allows: allows,
     pricing: pricing,
     recommend: recommend,
-    resolveAction: resolveAction
+    resolveAction: resolveAction,
+    arrival: arrival
   };
 })(window);

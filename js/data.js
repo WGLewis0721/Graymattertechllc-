@@ -835,7 +835,7 @@
   }
 
   /* Deep-link into the shared inquiry form carrying the visitor's
-     context, e.g. contact.html?service=workflow-automation&goal=save-time */
+     context, e.g. start-a-project.html?service=workflow-automation&goal=save-time */
   /** Pick the first matching recommendation rule for a goal + answers. */
   function recommend(goal, answers) {
     goal = GOAL_ALIASES[goal] || goal;
@@ -856,7 +856,7 @@
     var qs = [];
     if (serviceSlug) qs.push('service=' + encodeURIComponent(serviceSlug));
     if (goal) qs.push('goal=' + encodeURIComponent(goal));
-    return url('contact.html') + (qs.length ? '?' + qs.join('&') : '');
+    return url('start-a-project.html') + (qs.length ? '?' + qs.join('&') : '');
   }
 
   global.GM_DATA = {

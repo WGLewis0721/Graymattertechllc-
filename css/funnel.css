@@ -419,3 +419,37 @@ body.drawer-open { overflow: hidden; }
   .menu-card:hover { box-shadow: none; }
   .drawer-panel, .drawer-backdrop { transition: none; }
 }
+
+/* =============================================================
+   START A PROJECT — contact details, funnel, and send form
+   ============================================================= */
+.start-header { padding-bottom: 1.75rem; }
+.start-header h1 { margin-bottom: 0.5rem; }
+.page-header.start-header p { max-width: 46rem; margin-left: 0; margin-right: 0; }
+.start-contact { display: grid; gap: 0.6rem; margin-top: 1.25rem; }
+.start-contact a {
+  display: flex; align-items: center; gap: 0.75rem; min-height: 48px; padding: 0.6rem 1rem;
+  background: var(--gm-white); border: 1px solid var(--gm-line); border-radius: var(--gm-radius-control);
+  color: var(--gm-ink); font-size: 0.95rem; overflow-wrap: anywhere;
+}
+.start-contact a:hover { border-color: var(--gm-blue); }
+.start-contact i { color: var(--gm-blue); }
+.start-contact strong { margin-right: 0.25rem; }
+.start-meta { margin-top: 0.9rem; font-size: 0.875rem; }
+@media (min-width: 820px) { .start-contact { grid-template-columns: repeat(3, auto); justify-content: start; } }
+#build-my-plan.funnel { padding-top: 2.5rem; }
+#build-my-plan, #send { scroll-margin-top: 5rem; }
+.start-send { display: grid; gap: 2rem; }
+.start-send h2 { font-size: 1.5rem; margin-bottom: 0.4rem; }
+.start-send h2:focus { outline: none; }
+.start-send-intro { margin-bottom: 1.5rem; font-size: 0.95rem; }
+.start-next { display: grid; gap: 1rem; counter-reset: next; align-content: start; }
+.start-next li { display: grid; padding-left: 2.5rem; position: relative; counter-increment: next; font-size: 0.92rem; }
+.start-next li::before {
+  content: counter(next); position: absolute; left: 0; top: 0.1rem; width: 1.75rem; height: 1.75rem;
+  display: grid; place-items: center; border-radius: 50%; background: var(--gm-sky); color: var(--gm-blue-dark);
+  font-size: 0.8rem; font-weight: 700;
+}
+.start-next span { color: var(--gm-ink-70); }
+@media (min-width: 960px) { .start-send { grid-template-columns: minmax(0, 1fr) 17rem; gap: 3rem; } }
+@media (max-width: 600px) { .start-send .contact-form-wrap { padding: 1.5rem 1.25rem; } }

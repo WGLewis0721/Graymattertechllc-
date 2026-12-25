@@ -25,7 +25,7 @@ before changing the funnel.
 | `services/business-websites.html` | The website sales page — offer, packages, approved work, process, ownership, buying questions |
 | `services/ai-consulting.html` | AI consulting for small business in Montgomery: what it does, solutions, process, local coverage, questions |
 | `services/apps-and-ai.html` | Custom apps and AI tools — what gets built, how AI is used, app proof, process, buying questions |
-| `services.html` | The guided plan funnel (`#build-my-plan`) and the full service catalog as problem → outcome cards |
+| `services.html` | The full service catalog as problem → outcome cards |
 | `articles/*.html` | Article index and fifteen guides on AI workflows, prompting, AEO, automation, and website and app design |
 | `service-area.html` | One local page covering Montgomery, the River Region, Auburn, and Huntsville |
 | `industries.html` · `industries/*.html` | Who We Help index, nine industry pages, and two organization pages (churches and community groups; government and public sector) |
@@ -33,7 +33,7 @@ before changing the funnel.
 | `about.html` | Founder credentials, how the work runs, the two buyer paths, contact details |
 | `cloud-consulting.html` | Cloud infrastructure, cloud security, DevOps, and contract consulting — the separate technical buyer path |
 | `pricing.html` | Website package pricing, add-on pricing, comparison matrix, FAQ |
-| `contact.html` | Goal-first inquiry form; receives plans built in the funnel |
+| `start-a-project.html` | Contact details, the guided plan funnel (`#build-my-plan`), and the send form (`#send`) on one page. `/contact` redirects here |
 | `agreement.html` | Client service agreement — plain-language summary plus thirteen numbered sections |
 | `portfolio.html` | Work page: two approved case studies (`GM_DATA.caseStudies`, pre-rendered for crawlers and re-rendered by `js/main.js`), plus the founder's products, films and systems |
 | `sops.html` | Documented client-journey standard operating procedures |
@@ -51,19 +51,19 @@ before changing the funnel.
 /
 ├── index.html              # home — hosts the guided menu funnel
 ├── services.html  process.html  about.html  cloud-consulting.html
-├── pricing.html   contact.html  agreement.html  portfolio.html  sops.html
+├── pricing.html   start-a-project.html  agreement.html  portfolio.html  sops.html
 ├── industries.html
 ├── industries/             # eleven audience pages
 ├── services/               # eleven service detail pages
 ├── css/
 │   ├── style.css           # site styles and design tokens
-│   └── funnel.css          # funnel styles (index.html and contact.html only)
+│   └── funnel.css          # funnel styles (start-a-project.html only)
 ├── js/
 │   ├── data.js             # site content architecture (services, industries, packages…)
 │   ├── main.js             # site behaviour (nav, form, accordions, configurators)
 │   ├── funnel-data.js      # FUNNEL CONFIGURATION — the single place to edit the menu
 │   ├── funnel.js           # funnel behaviour and state machine
-│   └── plan-intake.js      # receives a built plan on contact.html
+│   └── plan-intake.js      # puts the built plan into the send form
 ├── docs/
 │   ├── ARCHITECTURE.md     # direction, architecture, and the rules
 │   └── screenshots/        # funnel states, mobile and desktop

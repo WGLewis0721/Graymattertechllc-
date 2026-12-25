@@ -6,7 +6,8 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/site-events"]
+    "run_worker_first": ["/api/site-events", "/api/inquiry-confirmation"]
   },
+  "ratelimits": [{ "name": "CONFIRMATION_LIMIT", "namespace_id": "65201", "simple": { "limit": 3, "period": 60 } }],
   "analytics_engine_datasets": [{ "binding": "SITE_EVENTS", "dataset": "gray_matter_site_events" }]
 }
