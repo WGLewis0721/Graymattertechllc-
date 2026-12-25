@@ -43,3 +43,16 @@ or email tap is intent. An accepted form is a submission. website_plan_click
 counts taps on Request a Website Plan; website_inquiry_success counts accepted
 forms whose service is Business Websites. Use an authorized
 business record separately to count qualified inquiries or booked calls.
+
+## Customer confirmation email
+
+After FormSubmit accepts an inquiry, js/main.js asks /api/inquiry-confirmation
+to email the customer through Resend. It is off until the Worker has a
+RESEND_API_KEY secret, and the sending domain must be verified in Resend. Use a
+key limited to sending. FormSubmit's own auto-reply does not work with
+background submissions or with reCAPTCHA off.
+
+The email repeats only a first name and a known service, so the endpoint cannot
+relay someone else's text. Requests are limited per visitor and per address.
+
+    node --test ops/site_seo/test_inquiry_confirmation.mjs

@@ -289,6 +289,24 @@ const trackSiteEvent = (() => {
 
     trackSiteEvent('inquiry_submit_success');
     if (serviceField?.value === 'business-websites') trackSiteEvent('website_inquiry_success');
+
+    // Ask the site to email the customer a confirmation. The inquiry is already
+    // delivered, so a failure here never changes what the visitor sees.
+    const confirmation = {
+      name: form.querySelector('#name')?.value || '',
+      email: emailField?.value || '',
+      service: serviceField?.value || ''
+    };
+    fetch('/api/inquiry-confirmation', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(confirmation),
+      keepalive: true
+    }).then(response => {
+      const note = successMsg.querySelector('[data-confirmation-note]');
+      if (response.status === 204 && note) note.hidden = false;
+    }).catch(() => {});
+
     form.reset();
     form.style.display = 'none';
     successMsg.classList.add('show');

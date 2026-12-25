@@ -1,3 +1,5 @@
+import { confirmationPath, sendConfirmation } from './inquiry-confirmation.mjs';
+
 const events = new Set([
   'business_profile_visit',
   'phone_click',
@@ -15,6 +17,7 @@ const productionOrigin = 'https://graymatterdigitalsolutions.com';
 export default {
   fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === confirmationPath) return sendConfirmation(request, env);
     if (url.pathname !== '/api/site-events') return env.ASSETS.fetch(request);
     if (request.method !== 'POST') {
       return new Response(null, { status: 405, headers: { Allow: 'POST' } });
