@@ -39,7 +39,7 @@ Anything not listed above is out of scope. We handle it as a written change requ
 | Item | Amount |
 |---|---|
 | Total | {{total}} |
-| Deposit (50%, non-refundable, due before work starts) | {{deposit}} |
+| Deposit (50%, due before work starts, non-refundable once work begins) | {{deposit}} |
 | Balance (due on completion, before final files or live launch) | {{balance}} |
 
 Payment methods: bank transfer, PayPal, Venmo, Cash App, or another method we agree on in writing.
