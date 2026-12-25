@@ -1030,7 +1030,7 @@ textarea:focus-visible,
 .pkg-rung.is-featured .pkg-rung-outcome { color: rgba(255,255,255,0.78); }
 .pkg-rung.is-featured .pkg-rung-name::after { content: ''; display: inline-block; width: 0.5rem; height: 0.5rem; margin-left: 0.55rem; border-radius: 50%; background: var(--gm-gold); vertical-align: middle; }
 .pkg-note { font-size: 0.85rem; color: var(--gm-ink-60); margin-top: 1rem; }
-.pkg-note a, .also-line a, .own-item a, .faq-answer a { color: var(--gm-blue); font-weight: 600; }
+.industry-card p a, .pkg-note a, .also-line a, .own-item a, .faq-answer a { color: var(--gm-blue); font-weight: 600; }
 
 .work-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 2rem; }
 .work-head .section-intro { margin-bottom: 0; }

@@ -66,6 +66,7 @@ Never mix the vocabularies.
 | `articles/index.html`, `articles/*.html` | Guides for search visitors. Each ends in one contact action. Cite official sources for product claims. |
 | `service-area.html` | The single local page. Do not split it into near-identical city pages; Google treats those as doorway pages. |
 | `services/*.html` | Ten detailed service pages: FAQs, process, what's included, what isn't. |
+| `services/ai-consulting.html` | The AI consulting page. Owns searches for an AI consultant, AI consulting, AI services, and AI implementation for small business. `workflow-automation.html` owns AI automation; `apps-and-ai.html` owns custom AI solutions, assistants, and chatbots. Keep each page on its own searches. |
 | `services/apps-and-ai.html` | Custom apps and AI tools in one page: what gets built, how AI is used, app proof, process, buying questions. Lands the "apps" and "AI solutions" visitors from the homepage headline. |
 | `industries.html`, `industries/*.html` | Nine business audience pages, plus two organization pages: `churches-nonprofits.html` (churches and community groups) and `government.html` (agencies, prime contractors, and public offices). |
 | `pricing.html` | The only page that sets website package prices and add-on prices. |
@@ -90,7 +91,8 @@ pages and their mobile bars still open the matching starting point in the
 funnel. `cloud-consulting.html` keeps its own contract CTAs, because that
 buyer path is separate. Pricing stays reachable from the main navigation,
 the mobile menu, the funnel, and the site footer. The site footer links
-to `services.html`, which links to every individual service page.
+to `services.html` and `ai-consulting.html`; `services.html` links to every
+individual service page.
 
 Website proof uses one format: client need → what was built → what customers
 can do now → verified status or limitation. Show only work the owner has
