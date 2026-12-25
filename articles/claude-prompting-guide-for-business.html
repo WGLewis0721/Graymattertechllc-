@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="How to write Claude prompts that hold up on real business work: give context, explain why, show examples, label sections, and put long documents first." />
+  <title>Claude Prompting Guide for Business Owners | Gray Matter</title>
+  <link rel="canonical" href="https://graymatterdigitalsolutions.com/articles/claude-prompting-guide-for-business" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Claude Prompting Guide for Business Owners | Gray Matter" />
+  <meta property="og:description" content="How to write Claude prompts that hold up on real business work: give context, explain why, show examples, label sections, and put long documents first." />
+  <meta property="og:url" content="https://graymatterdigitalsolutions.com/articles/claude-prompting-guide-for-business" />
+  <meta property="og:site_name" content="Gray Matter Digital Solutions" />
+  <meta property="og:image" content="https://graymatterdigitalsolutions.com/assets/gray-matter/social/gm-share-techops-studio-1200x630.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://graymatterdigitalsolutions.com/assets/gray-matter/social/gm-share-techops-studio-1200x630.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/gray-matter-media-package/brand/approved-reference/gm-favicon-approved-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/gray-matter-media-package/brand/approved-reference/gm-icon-approved-192.png" />
+  <link rel="apple-touch-icon" href="../assets/gray-matter-media-package/brand/approved-reference/gm-apple-touch-approved-180.png" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Claude Prompting Guide for Business Owners",
+ "description": "How to write Claude prompts that hold up on real business work: give context, explain why, show examples, label sections, and put long documents first.",
+ "datePublished": "2026-12-25",
+ "dateModified": "2026-12-25",
+ "author": {
+  "@type": "Person",
+  "name": "William G. Lewis",
+  "url": "https://graymatterdigitalsolutions.com/about"
+ },
+ "publisher": {
+  "@id": "https://graymatterdigitalsolutions.com/#organization"
+ },
+ "image": "https://graymatterdigitalsolutions.com/assets/gray-matter/social/gm-share-techops-studio-1200x630.jpg",
+ "mainEntityOfPage": "https://graymatterdigitalsolutions.com/articles/claude-prompting-guide-for-business"
+}
+  </script>
+</head>
+<body data-root="../">
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container nav-container">
+      <a href="../index.html" class="nav-logo"><img src="../assets/gray-matter-media-package/brand/approved-reference/gm-logo-horizontal-approved-400.webp" srcset="../assets/gray-matter-media-package/brand/approved-reference/gm-logo-horizontal-approved-400.webp 400w, ../assets/gray-matter-media-package/brand/approved-reference/gm-logo-horizontal-approved-600.webp 600w" sizes="(max-width: 767px) 168px, 200px" width="1132" height="270" alt="Gray Matter - Digital and Technology Solutions" /></a>
+      <ul class="nav-links" role="list">
+        <li><a href="../services/business-websites.html">Websites</a></li>
+        <li><a href="../portfolio.html">Work</a></li>
+        <li><a href="../pricing.html">Pricing</a></li>
+        <li><a href="../services.html">Services</a></li>
+        <li><a href="../articles/index.html">Articles</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li class="nav-phone-item"><a href="tel:+13346522601" class="nav-phone"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>334-652-2601</span></a></li>
+        <li><a href="../contact.html" class="btn btn-primary btn-sm">Start a Project</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="tel:+13346522601" class="nav-call" aria-label="Call 334-652-2601"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
+        <button class="hamburger" aria-label="Toggle mobile menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mnav-contact">
+        <a href="tel:+13346522601">Call 334-652-2601</a>
+        <a href="mailto:graymattertechllc@gmail.com">graymattertechllc@gmail.com</a>
+      </div>
+      <a href="../index.html">Home</a>
+      <a href="../services/business-websites.html">Websites</a>
+      <a href="../portfolio.html">Work</a>
+      <a href="../pricing.html">Pricing</a>
+      <a href="../services.html">Services</a>
+      <a href="../articles/index.html">Articles</a>
+      <a href="../about.html">About</a>
+      <a href="../pay.html">Client Payments</a>
+      <a href="../agreement.html">Agreement</a>
+      <a href="../contact.html">Start a Project</a>
+    </nav>
+  </nav>
+
+  <article class="art-body">
+    <div class="container narrow">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">/</span> <a href="index.html">Articles</a></nav>
+      <span class="art-tag">Claude prompting</span>
+      <h1>Claude Prompting Guide for Business Owners</h1>
+      <p class="art-meta">By William G. Lewis &middot; <time datetime="2026-12-25">December 25, 2026</time></p>
+      <p class="lede">Claude does better work when you brief it the way you would brief a capable new hire who knows nothing about your business yet.</p>
+      <img src="../assets/gray-matter/illustrations/article-claude.svg" width="1200" height="630" alt="A prompt split into labeled context, instructions, and example blocks" />
+      <h2>Say exactly what you want</h2>
+<p>Name the output, the audience, and what finished looks like. A useful test: hand your prompt to a coworker with no background. If they would have to ask questions, Claude is guessing at the same answers.</p>
+<h2>Explain the reason behind a rule</h2>
+<p>&ldquo;Keep replies short because customers read these on their phones&rdquo; works better than &ldquo;be brief.&rdquo; The reason lets Claude make sensible calls in cases your rule did not cover. State what to do instead of only what to avoid.</p>
+<h2>Label the parts</h2>
+<p>Wrapping each kind of content in its own tag keeps instructions from blurring into source material.</p>
+<pre><code>&lt;context&gt;
+We are a two-chair barbershop in Prattville. Walk-ins are welcome
+on weekdays. Saturdays are by appointment.
+&lt;/context&gt;
+
+&lt;instructions&gt;
+Draft a text reply to the customer message below. Friendly, under
+60 words, and end with one clear next step. Do not promise a time
+that is not listed above.
+&lt;/instructions&gt;
+
+&lt;message&gt;
+y'all open saturday? need a cut before 2
+&lt;/message&gt;</code></pre>
+<h2>Show examples</h2>
+<p>A few real examples of replies you liked teach tone faster than adjectives. Anthropic suggests three to five varied examples, each wrapped in an example tag, so Claude learns the pattern and does not copy one of them.</p>
+<h2>Long documents go first</h2>
+<p>When you paste a contract, price sheet, or long thread, put it at the top and your question at the end. Asking Claude to quote the relevant lines before it answers makes its reasoning easier to check.</p>
+<h2>Check the work</h2>
+<p>Verify prices, dates, names, and anything legal before you send it. A clear prompt improves a draft. It does not remove your review.</p>
+      <p class="art-sources">Sources, checked December 2026. AI products change often: <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener">Anthropic: prompting best practices</a>.</p>
+      <p class="art-help">Want help applying this in your business? <a href="../contact.html">Tell me what you are working on</a>.</p>
+    </div>
+  </article>
+  <section class="section-pad section-paper"><div class="container"><h2 class="section-title">Keep reading</h2><ul class="art-grid" role="list"><li class="art-card"><a href="../articles/chatgpt-prompts-for-small-business.html"><img src="../assets/gray-matter/illustrations/article-chatgpt.svg" width="1200" height="630" alt="A conversation that refines an answer with follow-up messages" loading="lazy" /><span class="art-tag">ChatGPT prompting</span><h3>ChatGPT Prompts for Small Business: A Template You Can Reuse</h3></a></li><li class="art-card"><a href="../articles/codex-prompting-guide.html"><img src="../assets/gray-matter/illustrations/article-codex.svg" width="1200" height="630" alt="A coding task brief with goal, context, constraints, and done when" loading="lazy" /><span class="art-tag">Codex prompting</span><h3>Codex Prompting: How to Brief a Coding Agent</h3></a></li><li class="art-card"><a href="../articles/grok-prompting-guide.html"><img src="../assets/gray-matter/illustrations/article-grok.svg" width="1200" height="630" alt="A search question returning three sourced results" loading="lazy" /><span class="art-tag">Grok prompting</span><h3>Grok Prompting for Market Research: Ask for Sources</h3></a></li></ul></div></section>
+  <section class="cta-banner final-cta">
+    <div class="container text-center">
+      <h2>Tell me what you want customers to do</h2>
+      <p>A few details is enough. You get a written scope, price, and timeline to approve before any work starts.</p>
+      <div class="hero-actions" style="justify-content:center;">
+        <a href="../contact.html?service=business-websites&amp;goal=get-more-customers" class="btn btn-primary btn-lg" data-track="website-plan">Request a Website Plan <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a href="tel:+13346522601" class="btn btn-outline btn-lg">Call 334-652-2601</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="nav-logo"><img src="../assets/gray-matter-media-package/brand/approved-reference/gm-logo-horizontal-approved-400.webp" srcset="../assets/gray-matter-media-package/brand/approved-reference/gm-logo-horizontal-approved-400.webp 400w, ../assets/gray-matter-media-package/brand/approved-reference/gm-logo-horizontal-approved-600.webp 600w" sizes="(max-width: 767px) 168px, 200px" width="1132" height="270" alt="Gray Matter - Digital and Technology Solutions" loading="lazy" /></a>
+          <p>Websites, automation, and technology support for small businesses in Montgomery and across Alabama.</p>
+          <p class="footer-locale">Gray Matter LLC &middot; Montgomery, Alabama</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Explore</p>
+          <ul role="list">
+            <li><a href="../services/business-websites.html">Websites</a></li>
+            <li><a href="../portfolio.html">Work</a></li>
+            <li><a href="../pricing.html">Pricing</a></li>
+            <li><a href="../services.html">All Services</a></li>
+            <li><a href="../industries.html">Who We Help</a></li>
+            <li><a href="../process.html">How It Works</a></li>
+            <li><a href="../articles/index.html">Articles</a></li>
+            <li><a href="../service-area.html">Service Area</a></li>
+            <li><a href="../about.html">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Clients</p>
+          <ul role="list">
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../pay.html">Client Payments</a></li>
+            <li><a href="../agreement.html">Agreement</a></li>
+            <li><a href="../cloud-consulting.html">Cloud Consulting</a></li>
+            <li><a href="../industries/government.html">Government</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Contact</p>
+          <ul role="list">
+            <li><a href="tel:+13346522601">334-652-2601</a></li>
+            <li><a href="mailto:graymattertechllc@gmail.com">graymattertechllc@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Gray Matter LLC. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-cta-bar" data-visible="false">
+    <a href="tel:+13346522601" class="btn btn-outline"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call</a>
+    <a href="../contact.html?service=business-websites&amp;goal=get-more-customers" class="btn btn-primary" data-track="website-plan">Request a Website Plan</a>
+  </div>
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

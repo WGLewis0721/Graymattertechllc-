@@ -25,7 +25,7 @@
       "price": 3000,
       "price_type": "from",
       "timeline": "4-6 weeks",
-      "revision_rounds": "unlimited during build phase"
+      "revision_rounds": 3
     },
     "addon-email-marketing": {
       "name": "Email Marketing Setup",

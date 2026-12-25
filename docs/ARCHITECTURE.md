@@ -60,9 +60,11 @@ Never mix the vocabularies.
 
 | Page | Role |
 |------|------|
-| `index.html` | Home. Leads with small business websites (hero, `#websites` packages, `#website-work` proof), then hosts the guided menu funnel (`#build-my-plan`) for every other service. |
+| `index.html` | Home. Leads with small business websites (hero, `#websites` packages, `#website-work` proof), with three illustrated paths into the other services. Old `/#build-my-plan` links redirect to `services.html`. |
 | `services/business-websites.html` | The website sales page. Fixed reading order: offer and action, who it is for, optional configurator, packages, approved work, process, ownership and support, buying questions, final action. |
-| `services.html` | Full service detail catalog. SEO, inclusions, exclusions. Secondary path. |
+| `services.html` | Hosts the guided menu funnel (`#build-my-plan`), then the service catalog. |
+| `articles/index.html`, `articles/*.html` | Guides for search visitors. Each ends in one contact action. Cite official sources for product claims. |
+| `service-area.html` | The single local page. Do not split it into near-identical city pages; Google treats those as doorway pages. |
 | `services/*.html` | Ten detailed service pages: FAQs, process, what's included, what isn't. |
 | `services/apps-and-ai.html` | Custom apps and AI tools in one page: what gets built, how AI is used, app proof, process, buying questions. Lands the "apps" and "AI solutions" visitors from the homepage headline. |
 | `industries.html`, `industries/*.html` | Nine business audience pages, plus two organization pages: `churches-nonprofits.html` (churches and community groups) and `government.html` (agencies, prime contractors, and public offices). |
@@ -74,14 +76,10 @@ Never mix the vocabularies.
 | `agreement.html` | Client service agreement in plain language: a short summary, then thirteen numbered sections. Linked from the plan drawer. |
 | `sops.html`, `portfolio.html` | Internal-process reference, and the Work page with its case studies and project showcase. |
 
-Primary navigation: **Websites · Work · Pricing · Other Services · About ·
-Start a Project**. Other Services is the mega menu (`#solutions-menu`) with
-four columns: Build & Automate (custom apps and AI, workflow automation,
-process and documentation), Protect Your Business, Technology Support, and
-Find Customers. Its footer links Build My Plan, All Services, Who We Help,
-How It Works, Cloud Consulting, and Government. Client Payments lives in the
-footer and the mobile menu. Phone and email are in the header, the mobile
-menu, the footer, and the closing banner where a page has one.
+Primary navigation: **Websites · Work · Pricing · Services · Articles · About ·
+Start a Project**. There is no mega menu; `services.html` is the hub for every
+service. Client Payments and Agreement live in the footer and the mobile menu.
+Phone is in the header; phone and email are in the mobile menu and footer.
 
 Website CTAs go straight to the short form:
 `contact.html?service=business-websites&goal=get-more-customers`, plus
@@ -91,8 +89,8 @@ homepage and website-page mobile bars use the same action. Other service
 pages and their mobile bars still open the matching starting point in the
 funnel. `cloud-consulting.html` keeps its own contract CTAs, because that
 buyer path is separate. Pricing stays reachable from the main navigation,
-the mobile menu, the funnel, and the site footer. The site footer keeps
-links to every individual service page for SEO and direct navigation.
+the mobile menu, the funnel, and the site footer. The site footer links
+to `services.html`, which links to every individual service page.
 
 Website proof uses one format: client need → what was built → what customers
 can do now → verified status or limitation. Show only work the owner has

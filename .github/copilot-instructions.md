@@ -30,14 +30,16 @@ file map.
 
 ```
 /
-├── index.html              # home — hosts the guided menu funnel (#build-my-plan)
-├── services.html  process.html  about.html  cloud-consulting.html
+├── index.html              # home
+├── services.html           # hosts the guided menu funnel (#build-my-plan)
+├── articles/  service-area.html
+├── process.html  about.html  cloud-consulting.html
 ├── pricing.html   contact.html  agreement.html  portfolio.html  sops.html
 ├── industries.html  industries/   # nine industry pages
 ├── services/                      # ten service detail pages
 ├── css/
 │   ├── style.css           # site styles and design tokens
-│   └── funnel.css          # funnel styles (index.html and contact.html only)
+│   └── funnel.css          # funnel styles (services.html and contact.html)
 ├── js/
 │   ├── data.js             # site content architecture
 │   ├── main.js             # site behaviour
@@ -160,7 +162,7 @@ python3 -m http.server 8080
 ```
 
 1. Every internal link and anchor still resolves.
-2. Mobile navigation, the Solutions mega menu, and the contact form work.
+2. Mobile navigation and the contact form work.
 3. A failed form request shows the error block, never success.
 4. Each outcome leads to the correct starting points, and each starting
    point exposes only compatible options.

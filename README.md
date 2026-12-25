@@ -21,10 +21,12 @@ before changing the funnel.
 
 | File | Description |
 |------|-------------|
-| `index.html` | Home — websites hero, website packages (`#websites`), website work (`#website-work`), founder credibility, the guided menu funnel (`#build-my-plan`) for other services, process preview, audiences, CTA |
+| `index.html` | Home — websites hero, website packages (`#websites`), website work (`#website-work`), three illustrated paths, a three-step process, service area, latest articles, CTA |
 | `services/business-websites.html` | The website sales page — offer, packages, approved work, process, ownership, buying questions |
 | `services/apps-and-ai.html` | Custom apps and AI tools — what gets built, how AI is used, app proof, process, buying questions |
-| `services.html` | Full service detail catalog — the ten productized services as problem → outcome cards |
+| `services.html` | The guided plan funnel (`#build-my-plan`) and the full service catalog as problem → outcome cards |
+| `articles/*.html` | Article index and thirteen guides on AI workflows, prompting, AEO, automation, and website and app design |
+| `service-area.html` | One local page covering Montgomery, the River Region, Auburn, and Huntsville |
 | `industries.html` · `industries/*.html` | Who We Help index, nine industry pages, and two organization pages (churches and community groups; government and public sector) |
 | `process.html` | How We Work — the ten-stage "Tech Fit to Completion" roadmap |
 | `about.html` | Founder credentials, how the work runs, the two buyer paths, contact details |
