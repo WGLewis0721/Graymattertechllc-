@@ -64,6 +64,7 @@
       'security-setup': '',
       'backup-setup': '',
       'complete-protection': '',
+      'pc-performance-protection': '',
       'business-checkup': '',
       'technology-partner': ''
     },
@@ -600,6 +601,22 @@
 
     /* ---------------- HANDLE MY TECHNOLOGY --------------------- */
     {
+      id: 'pc-performance-protection',
+      goal: 'support',
+      name: 'PC Performance Protection',
+      result: 'Keep your most important Windows apps responsive with a tailored background performance setup.',
+      icon: 'fa-gauge-high',
+      service: 'pc-performance-protection',
+      serviceName: 'PC Performance Protection',
+      detailUrl: 'services/pc-performance-protection.html',
+      price: FIT_PRICE,
+      timeline: FIT_TIME,
+      includes: ['Review your PC and choose up to six priority apps', 'Set up compatible background performance protection', 'Test your normal workflow and explain how to review or undo adjustments'],
+      excludes: 'Not a guarantee against freezes or a replacement for hardware repairs or upgrades.',
+      options: [],
+      checkoutMode: 'fit-check'
+    },
+    {
       id: 'business-checkup',
       goal: 'support',
       name: 'Business Technology Checkup',
@@ -748,6 +765,7 @@
       'technology-cost-cleanup': { plan: 'cost-cleanup' },
       'business-security': { plan: 'security-setup' },
       'backup-recovery': { plan: 'backup-setup' },
+      'pc-performance-protection': { plan: 'pc-performance-protection' },
       'business-technology-checkup': { plan: 'business-checkup' },
       'technology-partner': { plan: 'technology-partner' }
     },
