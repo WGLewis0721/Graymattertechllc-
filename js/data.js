@@ -25,6 +25,19 @@
   ---------------------------------------------------------------- */
   var services = [
     {
+      slug: 'pc-performance-protection',
+      name: 'PC Performance Protection',
+      short: 'PC Protection',
+      icon: 'fa-gauge-high',
+      art: 'assets/gray-matter/illustrations/pc-performance-protection.svg',
+      problem: 'My computer slows down when I need it most.',
+      outcome: 'Keep your most important Windows apps responsive with a tailored background performance setup.',
+      helps: ['Prioritize up to six apps', 'Reduce avoidable interruptions', 'Review performance adjustments'],
+      cta: 'Protect My PC',
+      url: 'services/pc-performance-protection.html',
+      interest: 'pc-performance-protection'
+    },
+    {
       slug: 'business-technology-checkup',
       name: 'Business Technology Checkup',
       short: 'Technology Checkup',

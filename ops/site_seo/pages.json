@@ -6,6 +6,7 @@
     "about.html",
     "process.html",
     "cloud-consulting.html",
+    "services/pc-performance-protection.html",
     "services/business-technology-checkup.html",
     "services/business-websites.html",
     "services/ai-consulting.html",
@@ -35,6 +36,7 @@
     "portfolio.html",
     "service-area.html",
     "articles/index.html",
+    "articles/why-your-computer-freezes.html",
     "articles/ai-for-small-business-where-to-start.html",
     "articles/ai-receptionist-for-small-business.html",
     "articles/ai-agent-ready-website-forms.html",
@@ -49,7 +51,9 @@
     "articles/how-to-use-ai-job-notes-to-estimate.html",
     "articles/how-to-use-ai-reply-to-google-reviews.html",
     "articles/ai-labs-becoming-companies.html",
-    "articles/ai-slop-is-a-craft-problem.html"
+    "articles/ai-slop-is-a-craft-problem.html",
+    "articles/claude-users-wish-they-knew.html",
+    "articles/laptop-models-catching-frontier-ai-labs.html"
   ],
   "noindex": [
     "pay.html",
