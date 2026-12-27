@@ -55,5 +55,6 @@ For the upcoming AI console wars article, use `ai-hardware ai-industry ai-agents
 ## Publication checklist
 
 - Article page, accurate metadata, canonical, schema, useful image alt text, and source attribution.
-- Article index card with matching topic tags, sitemap entry, and natural related-reading links.
+- Article index card with matching topic tags and natural related-reading links.
+- Add the canonical route to `ops/site_seo/pages.json`, regenerate `sitemap.xml` with `python3 ops/site_seo/check.py --write-sitemap`, and run the validator before publishing.
 - Preserve existing navigation, branding, and deployment flow; test mobile, desktop and links.
