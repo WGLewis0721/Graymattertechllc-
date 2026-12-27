@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Twenty AI concepts in plain English: tokens, embeddings, RAG, agents, MCP, evals, and the rest, with what each one means for your money and your workflow." />
+  <title>20 AI Concepts Every Business Owner Should Know | Gray Matter</title>
+  <link rel="canonical" href="https://graymatterdigitalsolutions.com/articles/20-ai-concepts-every-business-owner-should-know" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="20 AI Concepts Every Business Owner Should Know | Gray Matter" />
+  <meta property="og:description" content="Twenty AI concepts in plain English: tokens, embeddings, RAG, agents, MCP, evals, and the rest, with what each one means for your money and your workflow." />
+  <meta property="og:url" content="https://graymatterdigitalsolutions.com/articles/20-ai-concepts-every-business-owner-should-know" />
+  <meta property="og:site_name" content="Gray Matter Digital Solutions" />
+  <meta property="og:image" content="https://graymatterdigitalsolutions.com/assets/gray-matter/social/gm-share-techops-studio-1200x630.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://graymatterdigitalsolutions.com/assets/gray-matter/social/gm-share-techops-studio-1200x630.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/gray-matter-media-package/brand/approved-reference/gm-favicon-approved-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/gray-matter-media-package/brand/approved-reference/gm-icon-approved-192.png" />
+  <link rel="apple-touch-icon" href="../assets/gray-matter-media-package/brand/approved-reference/gm-apple-touch-approved-180.png" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "20 AI Concepts Every Business Owner Should Know",
+ "description": "Twenty AI concepts in plain English: tokens, embeddings, RAG, agents, MCP, evals, and the rest, with what each one means for your money and your workflow.",
+ "datePublished": "2026-12-27",
+ "dateModified": "2026-12-27",
+ "author": {
+  "@type": "Person",
+  "name": "William G. Lewis",
+  "url": "https://graymatterdigitalsolutions.com/about"
+ },
+ "publisher": {
+  "@id": "https://graymatterdigitalsolutions.com/#organization"
+ },
+ "image": "https://graymatterdigitalsolutions.com/assets/gray-matter/social/gm-share-techops-studio-1200x630.jpg",
+ "mainEntityOfPage": "https://graymatterdigitalsolutions.com/articles/20-ai-concepts-every-business-owner-should-know"
+}
+  </script>
+<style>
+.concept-card{background:#fff;border:1px solid #dfe6f2;border-left:5px solid #2f64d6;border-radius:12px;padding:22px 24px;margin:0 0 22px}
+.concept-card h2{margin:2px 0 12px;font-size:1.55rem}
+.concept-card h3{margin:16px 0 8px;font-size:1.02rem;text-transform:uppercase;letter-spacing:.04em;color:#2f64d6}
+.concept-card p{font-size:1.05rem;line-height:1.6;margin:0 0 12px}
+.concept-card ul{margin:0 0 12px;padding-left:22px}
+.concept-card li{font-size:1.03rem;line-height:1.55;margin-bottom:7px}
+.concept-num{color:#2f64d6;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin:0}
+.concept-job{background:#f7f4ed;border-radius:8px;padding:12px 14px}
+.concept-res{font-size:.93rem;color:#5a6a82;margin:0}
+.art-body h2{margin-top:38px}
+</style>
+</head>
+<body data-root="../">
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container nav-container">
+      <a href="../index.html" class="nav-logo"><img src="../assets/gray-matter-media-package/brand/approved-reference/gm-logo-horizontal-approved-400.webp" srcset="../assets/gray-matter-media-package/brand/approved-reference/gm-logo-horizontal-approved-400.webp 400w, ../assets/gray-matter-media-package/brand/approved-reference/gm-logo-horizontal-approved-600.webp 600w" sizes="(max-width: 767px) 168px, 200px" width="1132" height="270" alt="Gray Matter - Digital and Technology Solutions" /></a>
+      <ul class="nav-links" role="list">
+        <li><a href="../services/business-websites.html">Websites</a></li>
+        <li><a href="../portfolio.html">Work</a></li>
+        <li><a href="../pricing.html">Pricing</a></li>
+        <li><a href="../services.html">Services</a></li>
+        <li><a href="../articles/index.html">Articles</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li class="nav-phone-item"><a href="tel:+13346522601" class="nav-phone"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>334-652-2601</span></a></li>
+        <li><a href="../start-a-project.html" class="btn btn-primary btn-sm">Start a Project</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="tel:+13346522601" class="nav-call" aria-label="Call 334-652-2601"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
+        <button class="hamburger" aria-label="Toggle mobile menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mnav-contact">
+        <a href="tel:+13346522601">Call 334-652-2601</a>
+        <a href="mailto:graymattertechllc@gmail.com">graymattertechllc@gmail.com</a>
+      </div>
+      <a href="../index.html">Home</a>
+      <a href="../services/business-websites.html">Websites</a>
+      <a href="../portfolio.html">Work</a>
+      <a href="../pricing.html">Pricing</a>
+      <a href="../services.html">Services</a>
+      <a href="../articles/index.html">Articles</a>
+      <a href="../about.html">About</a>
+      <a href="../pay.html">Client Payments</a>
+      <a href="../agreement.html">Agreement</a>
+      <a href="../start-a-project.html">Start a Project</a>
+    </nav>
+  </nav>
+
+  <article class="art-body">
+    <div class="container narrow">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">/</span> <a href="index.html">Articles</a></nav>
+      <span class="art-tag">AI concepts</span>
+      <h1>20 AI Concepts Every Business Owner Should Know</h1>
+      <p class="art-meta">By William G. Lewis &middot; <time datetime="2026-12-27">December 27, 2026</time></p>
+      <p class="lede">A set of AI concept cards made the rounds this week, seventeen ideas worth learning. Good list. It stopped short. I expanded it to twenty, rewrote every card in plain English, and added the part the cards leave out: what each concept means when it is your money, your records, and your name on the work.</p>
+<img src="../assets/gray-matter/illustrations/article-20-ai-concepts.svg" width="1200" height="630" alt="Twenty numbered concept tiles in navy, cobalt, and mint" />
+<p>Read it top to bottom once. After that, use it as a reference. When a vendor starts ripping and running through jargon in a sales call, you will know which of these twenty they are actually talking about, and what to ask next.</p>
+<p>The three I added are inference, sampling and temperature, and structured outputs. The original list explained how models are built. Those three explain how they behave on your invoice, in your workflow, and inside your systems. A business reader needs both halves.</p>
+<section class="concept-card" id="concept-1">
+<p class="concept-num">Concept 1 of 20</p>
+<h2>1. Tokenization</h2>
+<svg viewBox="0 0 660 165" role="img" aria-label="A word split into tokens" style="width:100%;height:auto;display:block;margin:6px 0 14px"><rect width="660" height="165" rx="12" fill="#F7F4ED"/><rect x="40" y="55" width="130" height="54" rx="10" fill="#2F64D6"/><text x="105" y="88" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" font-weight="600" fill="#fff">un</text><rect x="190" y="55" width="130" height="54" rx="10" fill="#B8E1D0"/><text x="255" y="88" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" font-weight="600" fill="#152238">believ</text><rect x="340" y="55" width="130" height="54" rx="10" fill="#152238"/><text x="405" y="88" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" font-weight="600" fill="#fff">able</text><rect x="490" y="55" width="130" height="54" rx="10" fill="#B8E1D0"/><text x="555" y="88" text-anchor="middle" font-family="Inter,sans-serif" font-size="19" font-weight="600" fill="#152238">!</text><text x="330" y="140" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" fill="#152238">one word, four tokens, four meter ticks</text></svg><p>A model does not read words the way you do. Your text gets chopped into tokens first: whole words, word pieces, sometimes single characters. The model only ever sees those pieces, and it answers one token at a time.</p>
+<h3>What to know</h3>
+<ul><li>Tokens are the meter. API prices and context limits count tokens, roughly three quarters of an English word each.</li><li>Numbers, code, and other languages often split into more tokens, so they cost more and behave stranger.</li><li>When a model fumbles counting letters or spelling, tokenization is usually why.</li></ul>
+<p class="concept-job"><strong>On the job:</strong> When a vendor quotes you per million tokens, you can now sanity check the bill against your actual document volume.</p>
+<p class="concept-res">Free resources: <a href="https://www.youtube.com/watch?v=zduSFxRajkE" target="_blank" rel="noopener">Andrej Karpathy, Let's build the GPT Tokenizer</a> &middot; <a href="https://tiktokenizer.vercel.app/" target="_blank" rel="noopener">Tiktokenizer, interactive tokenizer</a></p>
+</section><section class="concept-card" id="concept-2">
+<p class="concept-num">Concept 2 of 20</p>
+<h2>2. Embeddings</h2>
+<p>An embedding turns a piece of text into a list of numbers, a vector. Texts with similar meaning land near each other in that number space, even when they share no words at all.</p>
+<h3>What to know</h3>
+<ul><li>Meaning becomes distance. Car and automobile sit close together. Invoice and banana do not.</li><li>Embeddings power search and RAG. Your question gets embedded, then matched against your documents.</li><li>Use the same embedding model for questions and documents. Vectors from different models cannot be compared.</li></ul>
+<p class="concept-job"><strong>On the job:</strong> This is how a file cabinet with a brain finds the right contract clause when your clerk asks in plain English.</p>
+<p class="concept-res">Free resources: <a href="https://jalammar.github.io/illustrated-word2vec/" target="_blank" rel="noopener">Jay Alammar, The Illustrated Word2vec</a> &middot; <a href="https://developers.google.com/machine-learning/crash-course/embeddings" target="_blank" rel="noopener">Google ML Crash Course, embeddings</a></p>
+</section><section class="concept-card" id="concept-3">
+<p class="concept-num">Concept 3 of 20</p>
+<h2>3. RAG</h2>
+<svg viewBox="0 0 660 190" role="img" aria-label="Question searches documents, chunks feed the model, answer cites sources" style="width:100%;height:auto;display:block;margin:6px 0 14px"><rect width="660" height="190" rx="12" fill="#F7F4ED"/><rect x="30" y="65" width="150" height="60" rx="10" fill="#152238"/><text x="105" y="100" text-anchor="middle" font-family="Inter,sans-serif" font-size="17" font-weight="600" fill="#fff">Question</text><rect x="255" y="30" width="150" height="60" rx="10" fill="#2F64D6"/><text x="330" y="65" text-anchor="middle" font-family="Inter,sans-serif" font-size="17" font-weight="600" fill="#fff">Your documents</text><rect x="255" y="110" width="150" height="50" rx="10" fill="#B8E1D0"/><text x="330" y="141" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="600" fill="#152238">Best chunks</text><rect x="480" y="65" width="150" height="60" rx="10" fill="#152238"/><text x="555" y="92" text-anchor="middle" font-family="Inter,sans-serif" font-size="17" font-weight="600" fill="#fff">Answer</text><text x="555" y="114" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" fill="#B8E1D0">with citations</text><path d="M180 85 L250 65 M180 105 L250 130 M405 60 L475 85 M405 130 L475 108" stroke="#2F64D6" stroke-width="3" fill="none"/></svg><p>Retrieval-augmented generation. Before the model answers, the system searches your documents, pulls the relevant chunks, and puts them in the prompt. The answer gets grounded in your data instead of the model's memory.</p>
+<h3>What to know</h3>
+<ul><li>Retrieval quality decides answer quality. If the right chunk never gets found, the model cannot use it.</li><li>Updating knowledge means re-indexing documents. No retraining, no waiting on a vendor release.</li><li>Chunk size, overlap, and hybrid keyword plus vector search usually matter more than which LLM you picked.</li></ul>
+<p class="concept-job"><strong>On the job:</strong> Basic RAG is three year old architecture. Modern setups add reranking, hybrid search, and an agent that searches again when the first pass comes up thin. That gap is where installs succeed or embarrass you.</p>
+<p class="concept-res">Free resources: <a href="https://www.pinecone.io/learn/retrieval-augmented-generation/" target="_blank" rel="noopener">Pinecone, Retrieval Augmented Generation guide</a></p>
+</section><section class="concept-card" id="concept-4">
+<p class="concept-num">Concept 4 of 20</p>
+<h2>4. Context Windows</h2>
+<p>The context window is the maximum number of tokens a model can hold at once. Your instructions, the chat history, retrieved documents, and the reply all share that space, coming and going through the same door.</p>
+<h3>What to know</h3>
+<ul><li>Longer context does not mean perfect recall. Facts buried in the middle get missed.</li><li>Everything counts toward the limit, including the system prompt you never see.</li><li>Put key instructions at the start or the end. Models follow the edges better than the middle.</li></ul>
+<p class="concept-job"><strong>On the job:</strong> When a long thread starts forgetting your rules, that is the window filling up. Start fresh with a summary instead of hooting and hollering at the model.</p>
+<p class="concept-res">Free resources: <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">Anthropic, context windows</a> &middot; <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/long-context-tips" target="_blank" rel="noopener">Anthropic, prompting long context</a></p>
+</section><section class="concept-card" id="concept-5">
+<p class="concept-num">Concept 5 of 20</p>
+<h2>5. Attention</h2>
+<p>Attention lets every token look at the other tokens and decide which ones matter. That is how the model works out what a word like it refers to, and how it keeps a long sentence straight.</p>
+<h3>What to know</h3>
+<ul><li>Each token asks a question, offers a label, and shares its content. Queries, keys, and values, in the jargon.</li><li>Every token can see every other token. That is what lets transformers capture links across text.</li><li>Cost grows fast with length. Comparing everything to everything gets expensive as context grows.</li></ul>
+<p class="concept-job"><strong>On the job:</strong> You will never tune attention yourself. Knowing it exists explains why these models handle messy, real world language better than the keyword systems before them.</p>
+<p class="concept-res">Free resources: <a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" rel="noopener">Jay Alammar, The Illustrated Transformer</a> &middot; <a href="https://www.youtube.com/watch?v=kCc8FmEb1nY" target="_blank" rel="noopener">Andrej Karpathy, Let's build GPT from scratch</a></p>
+</section><section class="concept-card" id="concept-6">
+<p class="concept-num">Concept 6 of 20</p>
+<h2>6. Fine-Tuning</h2>
+<p>Fine-tuning takes a pretrained model and trains it a bit more on your own examples. It keeps what it already knows and picks up your task, your style, or your format.</p>
+<h3>What to know</h3>
+<ul><li>Great for style and format. It teaches how to respond better than it teaches new facts.</li><li>Data quality beats data size. A few hundred clean examples beat thousands of messy ones.</li><li>Try prompting and RAG first. Fine-tuning costs time and money, so it comes after simpler options fall short.</li></ul>
+<p class="concept-job"><strong>On the job:</strong> Teach behavior with fine-tuning, teach facts with your documents. Mixing those two up is how businesses burn a quarter and a budget.</p>
+<p class="concept-res">Free resources: <a href="https://huggingface.co/docs/transformers/training" target="_blank" rel="noopener">Hugging Face, fine-tuning guide</a> &middot; <a href="https://huggingface.co/learn/llm-course" target="_blank" rel="noopener">Hugging Face LLM Course</a></p>
+</section><section class="concept-card" id="concept-7">
+<p class="concept-num">Concept 7 of 20</p>
+<h2>7. Reinforcement Learning</h2>
+<p>Reinforcement learning trains a model by trial and error. It tries actions, gets a reward or a penalty, and adjusts to earn more reward over time.</p>
+<h3>What to know</h3>
+<ul><li>The reward shapes the behavior. Reward the wrong thing and you teach bad habits at scale.</li><li>RLHF learns from human preferences. People rank answers, the model learns the rankings.</li><li>Verifiable rewards power reasoning models. Math and code can be checked automatically, which gives a clean signal.</li></ul>
+<p class="concept-job"><strong>On the job:</strong> This is why today's models reason through problems instead of blurting the first plausible answer. Somebody rewarded the checking.</p>
+<p class="concept-res">Free resources: <a href="https://huggingface.co/blog/rlhf" target="_blank" rel="noopener">Hugging Face, RLHF illustrated</a> &middot; <a href="https://spinningup.openai.com/en/latest/" target="_blank" rel="noopener">OpenAI Spinning Up, deep RL</a></p>
+</section><section class="concept-card" id="concept-8">
+<p class="concept-num">Concept 8 of 20</p>
+<h2>8. AI Evals</h2>
+<p>Evals are tests that measure how well an AI system does its job. You run a set of inputs, score the outputs, and compare before and after every change.</p>
+<h3>What to know</h3>
+<ul><li>If you cannot measure it, you cannot improve it. Without evals, prompt tweaks are guesswork.</li><li>Build evals from real failures. Every time the system embarrasses you, that case becomes a test.</li><li>Mix automatic checks for clear answers with human grading for open ended ones.</li></ul>
+<p class="concept-job"><strong>On the job:</strong> Twenty real questions with known right answers, run after every change. That one habit separates a maintained system from a demo.</p>
+<p class="concept-res">Free resources: <a href="https://hamel.dev/blog/posts/evals/" target="_blank" rel="noopener">Hamel Husain, Your AI Product Needs Evals</a> &middot; <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Anthropic, demystifying evals for AI agents</a></p>
+</section><section class="concept-card" id="concept-9">
+<p class="concept-num">Concept 9 of 20</p>
+<h2>9. AI Agents</h2>
+<svg viewBox="0 0 660 190" role="img" aria-label="Agent loop: decide, use tool, observe, repeat" style="width:100%;height:auto;display:block;margin:6px 0 14px"><rect width="660" height="190" rx="12" fill="#F7F4ED"/><circle cx="330" cy="95" r="52" fill="#152238"/><text x="330" y="102" text-anchor="middle" font-family="Inter,sans-serif" font-size="18" font-weight="700" fill="#fff">Model</text><rect x="60" y="30" width="140" height="48" rx="10" fill="#2F64D6"/><text x="130" y="60" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="600" fill="#fff">Decide</text><rect x="460" y="30" width="140" height="48" rx="10" fill="#B8E1D0"/><text x="530" y="60" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="600" fill="#152238">Use a tool</text><rect x="260" y="150" width="140" height="34" rx="10" fill="#2F64D6"/><text x="330" y="172" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="#fff">Check result</text><path d="M200 55 L275 75 M385 75 L455 55 M470 78 L400 150 M260 160 L200 80" stroke="#2F64D6" stroke-width="3" fill="none"/></svg><p>An agent is a model working in a loop. It decides the next step, uses a tool, looks at the result, and repeats until the task is done. Ripping and running, but with a checklist.</p>
+<h3>What to know</h3>
+<ul><li>Start with the simplest workflow. Add autonomy only when fixed steps cannot handle the task.</li><li>Tools and feedback make the agent. It needs ways to act and ways to see what happened.</li><li>Mistakes compound over steps. Give agents step limits, checks, and a clear stopping condition.</li></ul>
+<p class="concept-job"><strong>On the job:</strong> An agent wheeling and dealing across your calendar, inbox, and files is powerful. It is also why permissions and logs come before autonomy in any install I do.</p>
+<p class="concept-res">Free resources: <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic, Building effective agents</a> &middot; <a href="https://huggingface.co/learn/agents-course" target="_blank" rel="noopener">Hugging Face Agents Course</a></p>
+</section><section class="concept-card" id="concept-10">
+<p class="concept-num">Concept 10 of 20</p>
+<h2>10. MCP</h2>
+<p>The Model Context Protocol is an open standard for connecting AI apps to tools and data. Build one MCP server for a tool, and any MCP client can use it. One standard plug instead of a custom cable for every pair.</p>
+<h3>What to know</h3>
+<ul><li>Often called USB for AI apps, and for once the analogy holds up.</li><li>The app is the client. Each server exposes tools, resources, and prompts.</li><li>Vet the servers you connect. A server can act on your behalf, so only add ones you trust.</li></ul>
+<p class="concept-job"><strong>On the job:</strong> MCP is how a model reaches your Drive, your database, or your booking system without a bespoke integration every time. This and that, that and this, all through one plug.</p>
+<p class="concept-res">Free resources: <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol docs</a> &middot; <a href="https://www.anthropic.com/news/model-context-protocol" target="_blank" rel="noopener">Anthropic, Introducing MCP</a></p>
+</section><section class="concept-card" id="concept-11">
+<p class="concept-num">Concept 11 of 20</p>
+<h2>11. Tool Calling</h2>
+<p>Tool calling lets a model ask your code to do something: search the web, check an order, book the appointment. The model picks the tool and the inputs. Your code runs it and sends the result back.</p>
+<h3>What to know</h3>
+<ul><li>The model asks, your code acts. The model never runs anything itself.</li><li>Descriptions are the interface. Clear names and parameter descriptions help the model choose correctly.</li><li>Validate before you run. Check arguments and permissions, especially for tools that change data.</li></ul>
+<p class="concept-job"><strong>On the job:</strong> This is the difference between a model that talks about your schedule and one that actually books the job.</p>
+<p class="concept-res">Free resources: <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" target="_blank" rel="noopener">Anthropic, tool use with Claude</a> &middot; <a href="https://platform.openai.com/docs/guides/function-calling" target="_blank" rel="noopener">OpenAI, function calling guide</a></p>
+</section><section class="concept-card" id="concept-12">
+<p class="concept-num">Concept 12 of 20</p>
+<h2>12. KV Cache</h2>
+<p>Models write one token at a time. The KV cache stores the keys and values already computed for earlier tokens, so each new token does not redo that work.</p>
+<h3>What to know</h3>
+<ul><li>It makes generation much faster. Without it, every token would recompute attention over the whole sequence.</li><li>It eats memory. The cache grows with context length and user count, which limits how many people fit on one box.</li><li>Prompt caching reuses the cache for a shared prefix, like a fixed system prompt. Same work, paid once.</li></ul>
+<p class="concept-job"><strong>On the job:</strong> On a local install, cache behavior is part of why the second question feels faster than the first. Turning and burning once it warms up.</p>
+<p class="concept-res">Free resources: <a href="https://huggingface.co/docs/transformers/en/kv_cache" target="_blank" rel="noopener">Hugging Face Transformers, KV cache</a></p>
+</section><section class="concept-card" id="concept-13">
+<p class="concept-num">Concept 13 of 20</p>
+<h2>13. Quantization</h2>
+<p>Quantization stores a model's weights with fewer bits, say 16-bit down to 8-bit or 4-bit. The model gets smaller and often faster, with some loss of precision.</p>
+<h3>What to know</h3>
+<ul><li>Less memory, lower cost. Smaller weights mean big models run on cheaper hardware, even laptops.</li><li>Lower bits, more quality risk. Check quality with evals after quantizing, especially at 4-bit and below.</li><li>QLoRA fine-tunes small adapters on top of a frozen 4-bit base model. Training gets cheap too.</li></ul>
+<p class="concept-job"><strong>On the job:</strong> Quantization is a big reason a serious model now fits on a Mac mini in a law office instead of a rack in a data center.</p>
+<p class="concept-res">Free resources: <a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-quantization" target="_blank" rel="noopener">Maarten Grootendorst, Visual Guide to Quantization</a> &middot; <a href="https://huggingface.co/docs/transformers/quantization/overview" target="_blank" rel="noopener">Hugging Face, quantization overview</a></p>
+</section><section class="concept-card" id="concept-14">
+<p class="concept-num">Concept 14 of 20</p>
+<h2>14. Mixture of Experts</h2>
+<svg viewBox="0 0 660 180" role="img" aria-label="Router sends each token to a few experts" style="width:100%;height:auto;display:block;margin:6px 0 14px"><rect width="660" height="180" rx="12" fill="#F7F4ED"/><rect x="35" y="62" width="130" height="56" rx="10" fill="#152238"/><text x="100" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="17" font-weight="600" fill="#fff">Router</text><rect x="230" y="25" width="52" height="38" rx="8" fill="#B8E1D0" opacity="0.55"/><rect x="292" y="25" width="52" height="38" rx="8" fill="#2F64D6" opacity="1"/><rect x="354" y="25" width="52" height="38" rx="8" fill="#B8E1D0" opacity="0.55"/><rect x="416" y="25" width="52" height="38" rx="8" fill="#B8E1D0" opacity="0.55"/><rect x="478" y="25" width="52" height="38" rx="8" fill="#B8E1D0" opacity="0.55"/><rect x="540" y="25" width="52" height="38" rx="8" fill="#B8E1D0" opacity="0.55"/><rect x="230" y="73" width="52" height="38" rx="8" fill="#B8E1D0" opacity="0.55"/><rect x="292" y="73" width="52" height="38" rx="8" fill="#B8E1D0" opacity="0.55"/><rect x="354" y="73" width="52" height="38" rx="8" fill="#B8E1D0" opacity="0.55"/><rect x="416" y="73" width="52" height="38" rx="8" fill="#B8E1D0" opacity="0.55"/><rect x="478" y="73" width="52" height="38" rx="8" fill="#2F64D6" opacity="1"/><rect x="540" y="73" width="52" height="38" rx="8" fill="#B8E1D0" opacity="0.55"/><rect x="230" y="121" width="52" height="38" rx="8" fill="#B8E1D0" opacity="0.55"/><rect x="292" y="121" width="52" height="38" rx="8" fill="#B8E1D0" opacity="0.55"/><rect x="354" y="121" width="52" height="38" rx="8" fill="#2F64D6" opacity="1"/><rect x="416" y="121" width="52" height="38" rx="8" fill="#B8E1D0" opacity="0.55"/><rect x="478" y="121" width="52" height="38" rx="8" fill="#B8E1D0" opacity="0.55"/><rect x="540" y="121" width="52" height="38" rx="8" fill="#B8E1D0" opacity="0.55"/><text x="415" y="172" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" fill="#152238">18 experts loaded, 3 working per token</text></svg><p>A mixture of experts model holds many smaller sub-networks called experts. For each token, a router sends the work to only a few of them. The model can be huge without using all of itself every time.</p>
+<h3>What to know</h3>
+<ul><li>Total parameters impress. Active parameters decide speed and cost.</li><li>Experts still need memory. MoE saves compute, but every expert's weights must sit loaded somewhere.</li><li>The router learns who does what. Experts specialize during training, and load balancing keeps them evenly used.</li></ul>
+<p class="concept-job"><strong>On the job:</strong> When a local model punches above its speed class, MoE is usually why. Big brain, small appetite per question.</p>
+<p class="concept-res">Free resources: <a href="https://huggingface.co/blog/moe" target="_blank" rel="noopener">Hugging Face, Mixture of Experts explained</a> &middot; <a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-mixture-of-experts" target="_blank" rel="noopener">Maarten Grootendorst, Visual Guide to MoE</a></p>
+</section><section class="concept-card" id="concept-15">
+<p class="concept-num">Concept 15 of 20</p>
+<h2>15. Distillation</h2>
+<p>Distillation trains a small student model to copy a big teacher model. The student learns from the teacher's outputs and keeps much of the ability at a fraction of the size.</p>
+<h3>What to know</h3>
+<ul><li>Smaller, faster, cheaper models. Distillation is how many lightweight models get their ability.</li><li>The teacher's full probability spread teaches more than labels. It shows which wrong answers were close.</li><li>Check the teacher's terms. Some providers restrict using their outputs to train competing models.</li></ul>
+<p class="concept-job"><strong>On the job:</strong> Every year the small models inherit last year's frontier tricks. That conveyor belt is why local hardware keeps getting more capable.</p>
+<p class="concept-res">Free resources: <a href="https://www.ibm.com/think/topics/knowledge-distillation" target="_blank" rel="noopener">IBM, what is knowledge distillation</a> &middot; <a href="https://developers.google.com/machine-learning/crash-course/llm/training" target="_blank" rel="noopener">Google ML Crash Course, distillation</a></p>
+</section><section class="concept-card" id="concept-16">
+<p class="concept-num">Concept 16 of 20</p>
+<h2>16. Hallucination</h2>
+<p>A hallucination is when a model states something false as if it were true. Models predict likely next tokens. They do not look facts up unless you give them a way to.</p>
+<h3>What to know</h3>
+<ul><li>Confident does not mean correct. Made-up citations, names, and numbers can sound completely fluent.</li><li>Ground answers in sources. RAG and search give the model real text to rely on.</li><li>Give the model permission to say it does not know, and verify claims that carry money or liability.</li></ul>
+<p class="concept-job"><strong>On the job:</strong> No hooting and hollering about AI lying to you. It is a prediction engine. Your job is building the rails: sources, citations, and a human sign-off.</p>
+<p class="concept-res">Free resources: <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" target="_blank" rel="noopener">Anthropic, reduce hallucinations</a> &middot; <a href="https://www.ibm.com/think/topics/ai-hallucinations" target="_blank" rel="noopener">IBM, what are AI hallucinations</a></p>
+</section><section class="concept-card" id="concept-17">
+<p class="concept-num">Concept 17 of 20</p>
+<h2>17. Prompt Injection</h2>
+<p>Prompt injection is when text from outside, a web page, an email, a document, carries instructions that trick the model into ignoring its original task.</p>
+<h3>What to know</h3>
+<ul><li>Treat all external content as untrusted. Anything the model reads could carry hidden instructions.</li><li>Models do not cleanly separate data from instructions. Text in context can get followed like a command.</li><li>Limit what the model can do. Least-privilege tools and human approval for risky actions cap the damage.</li></ul>
+<p class="concept-job"><strong>On the job:</strong> The moment your agent reads email or web pages, injection is on the table. Permissions first, autonomy second.</p>
+<p class="concept-res">Free resources: <a href="https://simonwillison.net/tags/prompt-injection/" target="_blank" rel="noopener">Simon Willison, prompt injection series</a> &middot; <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP GenAI Security Project</a></p>
+</section><section class="concept-card" id="concept-18">
+<p class="concept-num">Concept 18 of 20</p>
+<h2>18. Inference</h2>
+<p>Inference is the model doing its day job: taking your input and generating output, one token at a time. Training builds the model once. Inference is every question after that, forever.</p>
+<h3>What to know</h3>
+<ul><li>Inference is where the recurring cost lives. Training is the factory, inference is the electric bill.</li><li>Speed has two parts: how fast it starts answering, and how fast tokens stream after that.</li><li>Where inference runs decides who sees your data. Their cloud, or your building. That choice is the whole privacy conversation.</li></ul>
+<p class="concept-job"><strong>On the job:</strong> Every pricing page, every hardware decision, every privacy argument comes back to inference. Know where yours runs.</p>
+<p class="concept-res">Free resources: <a href="https://huggingface.co/docs/transformers/llm_tutorial" target="_blank" rel="noopener">Hugging Face, inference overview</a></p>
+</section><section class="concept-card" id="concept-19">
+<p class="concept-num">Concept 19 of 20</p>
+<h2>19. Sampling and Temperature</h2>
+<p>A model does not pick the next token with certainty. It scores the options, then samples one. Temperature controls how adventurous that pick gets.</p>
+<h3>What to know</h3>
+<ul><li>Low temperature: focused, repeatable, boring in a good way. Right for extraction, forms, and figures.</li><li>High temperature: varied and creative, with more ways to be wrong. Right for brainstorming, wrong for invoices.</li><li>Same prompt, different answer is usually sampling, not the model changing its mind.</li></ul>
+<p class="concept-job"><strong>On the job:</strong> If a workflow touches money or records, pin the temperature down and test it. Creativity is a setting, not a personality trait.</p>
+<p class="concept-res">Free resources: <a href="https://platform.claude.com/docs/en/api/messages" target="_blank" rel="noopener">Anthropic, temperature parameter</a></p>
+</section><section class="concept-card" id="concept-20">
+<p class="concept-num">Concept 20 of 20</p>
+<h2>20. Structured Outputs</h2>
+<p>Structured outputs force the model to answer in a fixed shape, usually JSON matching a schema you define. Fields, types, and required values, every time.</p>
+<h3>What to know</h3>
+<ul><li>Free text is for people. Structured output is for systems that have to act on the answer.</li><li>A schema turns model output into something your booking system, spreadsheet, or database can consume safely.</li><li>Validate anyway. Shape being right does not make the contents true.</li></ul>
+<p class="concept-job"><strong>On the job:</strong> This is the quiet concept that makes automation reliable. The model fills the form. Your system does the rest, coming and going without a human retyping anything.</p>
+<p class="concept-res">Free resources: <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs" target="_blank" rel="noopener">Anthropic, structured outputs</a> &middot; <a href="https://platform.openai.com/docs/guides/structured-outputs" target="_blank" rel="noopener">OpenAI, structured outputs guide</a></p>
+</section>
+<h2>The pattern</h2>
+<p>None of these twenty require you to become an engineer. They require you to stop nodding along.</p>
+<p>Tokens and context windows explain your bill and your thread going forgetful. Embeddings and RAG explain how a system finds your documents. Agents, MCP, and tool calling explain how it acts. Evals explain how you know it works. Hallucination and prompt injection explain how it fails, and what rails to build before it does.</p>
+<p>That is the whole map. Everything a vendor pitches you this year is some combination of these twenty, dressed up in a product name. Learn the concepts and the pitches get a lot shorter.</p>
+<style>.share-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:28px 0 8px;padding:16px;background:#f7f4ed;border-radius:10px}.share-bar span{font-weight:700;margin-right:4px}.share-bar a,.share-bar button{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#152238;color:#fff;text-decoration:none;border:0;cursor:pointer}.share-bar a:hover,.share-bar button:hover{background:#2f64d6}</style><div class="share-bar"><span>Share</span><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fgraymatterdigitalsolutions.com%2Farticles%2F20-ai-concepts-every-business-owner-should-know" target="_blank" rel="noopener" aria-label="Share on Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fgraymatterdigitalsolutions.com%2Farticles%2F20-ai-concepts-every-business-owner-should-know&text=20%20AI%20Concepts%20Every%20Business%20Owner%20Should%20Know" target="_blank" rel="noopener" aria-label="Share on X" title="X"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3l-6.6 7.6L22 21h-6.1l-4.8-6.3L5.6 21h-3l7.1-8.1L2.2 3h6.3l4.3 5.7L17.8 3zm-1.1 16.1h1.7L7.6 4.8H5.8l10.9 14.3z"/></svg></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgraymatterdigitalsolutions.com%2Farticles%2F20-ai-concepts-every-business-owner-should-know" target="_blank" rel="noopener" aria-label="Share on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6.9 8.6H3.6V21h3.3V8.6zM5.2 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM21 13.4c0-3.2-1.7-4.7-4-4.7-1.8 0-2.7 1-3.1 1.7V8.6H10.6V21h3.3v-6.6c0-1.4.6-2.2 1.9-2.2 1.2 0 1.9.8 1.9 2.2V21H21v-7.6z"/></svg></a><a href="https://wa.me/?text=20%20AI%20Concepts%20Every%20Business%20Owner%20Should%20Know%20https%3A%2F%2Fgraymatterdigitalsolutions.com%2Farticles%2F20-ai-concepts-every-business-owner-should-know" target="_blank" rel="noopener" aria-label="Share on WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></a><button type="button" aria-label="Copy link" title="Copy link" onclick="navigator.clipboard.writeText('https://graymatterdigitalsolutions.com/articles/20-ai-concepts-every-business-owner-should-know');this.title='Link copied'"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg></button></div><p class="art-sources">Expanded from a concept card set shared in the Claude AI Community group, December 26, 2026. Rewritten and extended by Gray Matter Digital Technology Solutions. Resource links go to the original authors.</p>
+      <p class="art-help">Want help applying this in your business? <a href="../start-a-project.html">Tell me what you are working on</a>.</p>
+    </div>
+  </article>
+  <section class="section-pad section-paper"><div class="container"><h2 class="section-title">Keep reading</h2><ul class="art-grid" role="list"><li class="art-card"><a href="../articles/claude-users-wish-they-knew.html"><img src="../assets/gray-matter/illustrations/article-claude.svg" width="1200" height="630" alt="A prompt split into labeled context, instructions, and example blocks" loading="lazy" /><span class="art-tag">Claude tips</span><h3>What Claude Users Wish They Knew Months Ago</h3></a></li><li class="art-card"><a href="../articles/codex-prompting-guide.html"><img src="../assets/gray-matter/illustrations/article-codex.svg" width="1200" height="630" alt="A coding task brief with goal, context, constraints, and done when" loading="lazy" /><span class="art-tag">Codex prompting</span><h3>Codex Prompting: How to Brief a Coding Agent</h3></a></li><li class="art-card"><a href="../articles/grok-prompting-guide.html"><img src="../assets/gray-matter/illustrations/article-grok.svg" width="1200" height="630" alt="A search question returning three sourced results" loading="lazy" /><span class="art-tag">Grok prompting</span><h3>Grok Prompting for Market Research: Ask for Sources</h3></a></li></ul></div></section>
+  <section class="cta-banner final-cta">
+    <div class="container text-center">
+      <h2>Tell me what you want customers to do</h2>
+      <p>A few details is enough. You get a written scope, price, and timeline to approve before any work starts.</p>
+      <div class="hero-actions" style="justify-content:center;">
+        <a href="../start-a-project.html?service=business-websites&amp;goal=get-more-customers" class="btn btn-primary btn-lg" data-track="website-plan">Request a Website Plan <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a href="tel:+13346522601" class="btn btn-outline btn-lg">Call 334-652-2601</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="nav-logo"><img src="../assets/gray-matter-media-package/brand/approved-reference/gm-logo-horizontal-approved-400.webp" srcset="../assets/gray-matter-media-package/brand/approved-reference/gm-logo-horizontal-approved-400.webp 400w, ../assets/gray-matter-media-package/brand/approved-reference/gm-logo-horizontal-approved-600.webp 600w" sizes="(max-width: 767px) 168px, 200px" width="1132" height="270" alt="Gray Matter - Digital and Technology Solutions" loading="lazy" /></a>
+          <p>Websites, automation, and technology support for small businesses in Montgomery and across Alabama.</p>
+          <p class="footer-locale">Gray Matter LLC &middot; Montgomery, Alabama</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Explore</p>
+          <ul role="list">
+            <li><a href="../services/business-websites.html">Websites</a></li>
+            <li><a href="../services/ai-consulting.html">AI Consulting</a></li>
+            <li><a href="../portfolio.html">Work</a></li>
+            <li><a href="../pricing.html">Pricing</a></li>
+            <li><a href="../services.html">All Services</a></li>
+            <li><a href="../industries.html">Who We Help</a></li>
+            <li><a href="../process.html">How It Works</a></li>
+            <li><a href="../articles/index.html">Articles</a></li>
+            <li><a href="../service-area.html">Service Area</a></li>
+            <li><a href="../about.html">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Clients</p>
+          <ul role="list">
+            <li><a href="../start-a-project.html">Start a Project</a></li>
+            <li><a href="../pay.html">Client Payments</a></li>
+            <li><a href="../agreement.html">Agreement</a></li>
+            <li><a href="../cloud-consulting.html">Cloud Consulting</a></li>
+            <li><a href="../industries/government.html">Government</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Contact</p>
+          <ul role="list">
+            <li><a href="tel:+13346522601">334-652-2601</a></li>
+            <li><a href="mailto:graymattertechllc@gmail.com">graymattertechllc@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Gray Matter LLC. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-cta-bar" data-visible="false">
+    <a href="tel:+13346522601" class="btn btn-outline"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call</a>
+    <a href="../start-a-project.html?service=business-websites&amp;goal=get-more-customers" class="btn btn-primary" data-track="website-plan">Request a Website Plan</a>
+  </div>
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
