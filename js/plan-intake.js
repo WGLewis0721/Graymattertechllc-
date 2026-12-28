@@ -98,7 +98,7 @@
           ? '<p class="plan-intake-note"><a href="' + esc(action.href) + '" target="_blank" rel="noopener">' +
               esc(action.label) + '</a> ' + esc(action.note) + '</p>'
           : '') +
-        '<p class="plan-intake-note">Work is carried out under the <a href="agreement.html">client agreement</a>. ' +
+        '<p class="plan-intake-note">Work is carried out under the <a href="/agreement">client agreement</a>. ' +
           'Sending a plan is a request, not a signature.</p>' +
       '</div>';
     mount.hidden = false;

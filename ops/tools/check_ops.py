@@ -29,7 +29,7 @@ def sections(text):
 
 def check_kits(problems):
     book = json.loads((OPS / "delivery" / "price-book.json").read_text())["items"]
-    services = set(re.findall(r"url: 'services/([a-z0-9-]+)\.html'", (ROOT / "js" / "data.js").read_text()))
+    services = set(re.findall(r"url: 'services/([a-z0-9-]+)(?:\.html)?'", (ROOT / "js" / "data.js").read_text()))
     found = {p.parent.name for p in (OPS / "delivery" / "starter-kits").glob("*/kit.json")}
     for kit_id in REQUIRED_KITS:
         if kit_id not in found:

@@ -10,6 +10,8 @@ sitemap membership. The noindex group stays crawlable and carries a noindex
 directive. outside_sitemap pages are publisher support pages whose existing
 indexing policy is preserved.
 
+Use root-relative canonical routes in internal links, including `/` and `/articles/` for index pages. Keep legacy `.html` redirects for established URLs, but do not generate new links to them. The source validator rejects noncanonical internal page links.
+
 After changing the index group, regenerate sitemap.xml.
 
     python ops/site_seo/check.py --write-sitemap

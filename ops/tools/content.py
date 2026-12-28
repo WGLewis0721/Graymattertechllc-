@@ -55,8 +55,8 @@ def load_json(name):
 
 def service_slugs():
     js = (ROOT / "js" / "data.js").read_text(encoding="utf-8")
-    services = set(re.findall(r"url: 'services/([a-z0-9-]+)\.html'", js))
-    industries = set(re.findall(r"url: 'industries/([a-z0-9-]+)\.html'", js))
+    services = set(re.findall(r"url: 'services/([a-z0-9-]+)(?:\.html)?'", js))
+    industries = set(re.findall(r"url: 'industries/([a-z0-9-]+)(?:\.html)?'", js))
     return services, industries
 
 
@@ -288,7 +288,7 @@ def search(args):
 def caption(meta, body, ctas):
     """Facebook and Instagram text for one post. Order: body, question, CTA, hashtags."""
     cta = ctas["ctas"][meta["cta"]]
-    cta = cta.replace("{service_url}", f"{ctas['site']}/services/{meta['service']}.html")
+    cta = cta.replace("{service_url}", f"{ctas['site']}/services/{meta['service']}")
     question = meta.get("question", "")
     ig_cta = ctas["instagram_ctas"].get(meta["cta"], ctas["instagram_ctas"]["_default"])
     tags = meta["hashtags"].split()

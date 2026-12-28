@@ -14,8 +14,8 @@ Each article uses two to four relevant tags from the shared taxonomy, not arbitr
 ```html
 <link rel="stylesheet" href="../css/article-topics.css" />
 <nav class="article-topics" aria-label="Article topics">
-  <a class="article-topic" href="index.html?tag=ai-hardware">AI Hardware</a>
-  <a class="article-topic" href="index.html?tag=opinion">Opinion</a>
+  <a class="article-topic" href="/articles/?tag=ai-hardware">AI Hardware</a>
+  <a class="article-topic" href="/articles/?tag=opinion">Opinion</a>
 </nav>
 ```
 
@@ -23,10 +23,10 @@ Article index card pattern, inside the appropriate existing group:
 
 ```html
 <li class="art-card article-topic-card" data-article-tags="ai-hardware opinion">
-  <a href="../articles/example.html"><img src="..." alt="..." loading="lazy" /><span class="art-tag">Opinion</span><h3>Article title</h3></a>
+  <a href="/articles/example"><img src="..." alt="..." loading="lazy" /><span class="art-tag">Opinion</span><h3>Article title</h3></a>
   <div class="article-topics">
-    <a class="article-topic" href="index.html?tag=ai-hardware">AI Hardware</a>
-    <a class="article-topic" href="index.html?tag=opinion">Opinion</a>
+    <a class="article-topic" href="/articles/?tag=ai-hardware">AI Hardware</a>
+    <a class="article-topic" href="/articles/?tag=opinion">Opinion</a>
   </div>
 </li>
 ```
@@ -53,6 +53,8 @@ Add a new topic only when it is meaningfully different and will support multiple
 For the upcoming AI console wars article, use `ai-hardware ai-industry ai-agents opinion`. This is a tagging recommendation, not an instruction to publish before the render is finished.
 
 ## Publication checklist
+
+- Link to the extensionless canonical routes (e.g. `/services/business-websites`, `/articles/example`, `/articles/`). Preserve topic query parameters and fragments; never link to redirecting `.html` addresses.
 
 - Article page, accurate metadata, canonical, schema, useful image alt text, and source attribution.
 - Article index card with matching topic tags and natural related-reading links.
