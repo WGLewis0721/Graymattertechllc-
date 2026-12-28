@@ -59,7 +59,16 @@ Title rewrites: 58 initial rewrites plus portfolio/start-a-project; descriptions
 
 ## Tracking and measurement
 Cloudflare analytics beacon present on live sample. Custom /api/site-events instrumentation exists: phone_click, inquiry_submit_attempt, inquiry_submit_error, inquiry_submit_success, website_inquiry_success. Validate actual event storage with a real controlled owner inquiry; do not submit unsolicited test leads. Search Console verification, submitted sitemap status, index coverage and GBP performance require owner access. Check https://search.google.com/search-console and submit https://graymatterdigitalsolutions.com/sitemap.xml if not already submitted.
-Core Web Vitals: obtain homepage and core service mobile/desktop results from https://pagespeed.web.dev/; record field LCP, INP, CLS where available, otherwise distinguish lab data and insufficient field data. No measured baseline claimed in this audit.
+Core Web Vitals baseline from Google PageSpeed Insights (Dec 28, 2026, Lighthouse lab tests; no real-user field data for any of these pages, so no field INP or CWV pass claim):
+
+| Page | Mobile score | Mobile LCP / CLS | Desktop score | Desktop LCP / CLS |
+| --- | ---: | --- | ---: | --- |
+| Homepage | 99 | 1.7 s / 0.001 | 83 | 0.4 s / 0.351 |
+| Website design | 99 | 1.7 s / 0.041 | 93 | 0.4 s / 0.171 |
+| AI consulting | 99 | 1.7 s / 0.007 | 100 | 0.4 s / 0.017 |
+| Workflow automation | 99 | 1.7 s / 0.042 | 100 | 0.4 s / 0.029 |
+
+Total blocking time 0 ms in all runs. Homepage [report](https://pagespeed.web.dev/analysis/https-graymatterdigitalsolutions-com/nx3tm0z325nfbt9xj2ba31?form_factor=desktop). Highest-impact fixes: desktop homepage hero illustration layout shift (0.351), reserve stable responsive grid dimensions and verify font/image loading; next desktop website-design CLS 0.171; then mobile render-blocking requests (estimated 880 ms homepage), image delivery (121 KiB estimated), unused CSS (35 KiB); add main content landmark. AI consulting Lighthouse SEO 92 due to generic `more` link to industries; changed to descriptive text in follow-up. Do not claim the layout shift was fixed until retested.
 Ranking baseline: public discovery did not return the owner listing for the four target terms; owner profile link subsequently confirmed the live listing with zero reviews. This is not a measured Google Maps rank. In the same location, device and grid, record actual map-pack positions for website designer Montgomery AL, AI consultant Montgomery AL, IT support Montgomery AL, workflow automation Montgomery. Record top 3, ranking URL, review counts and date; do not substitute ordinary web search for local pack rankings.
 AI baseline: run both questions ("who builds small business websites in Montgomery AL", "AI consultant Montgomery AL") separately in fresh ChatGPT, Claude and Perplexity sessions; also check Google AI Overviews/AI Mode if available. Record date, answer, cited domains, whether the business is named and link. External model responses were not independently available; no fabricated outcomes.
 Monthly report columns: month | GSC impressions | clicks | average position | organic leads | phone_click | inquiry_submit_success | GBP views | GBP website clicks | GBP calls | new reviews | total reviews | map rank by term and location | AI mentions/cited sources | next action.
