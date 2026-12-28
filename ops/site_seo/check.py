@@ -106,13 +106,16 @@ def check_page(page, expected, policy):
 def check_links(root, source, page, routes, pages):
     errors = []
     for raw in sorted(page.links):
-        variants = {urljoin(ORIGIN + "/" + source, raw), urljoin(ORIGIN + page_route(source), raw)}
+        canonical_resolved = urljoin(ORIGIN + page_route(source), raw)
+        variants = {urljoin(ORIGIN + "/" + source, raw), canonical_resolved}
         for resolved in sorted(variants):
             url = urlsplit(resolved)
             if url.netloc != urlsplit(ORIGIN).netloc or url.scheme not in ("http", "https"):
                 continue
             path = unquote(url.path)
             target = routes.get(path, path.lstrip("/"))
+            if resolved == canonical_resolved and target in pages and path != page_route(target):
+                errors.append(f"Noncanonical internal link {raw} -> {page_route(target)}")
             candidate = root / target
             if candidate.is_dir():
                 candidate /= "index.html"

@@ -1,6 +1,8 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
-from check import Page, check_page, page_route, render_sitemap
+from check import Page, check_links, check_page, page_route, render_sitemap
 
 
 class SiteSeoTest(unittest.TestCase):
@@ -20,3 +22,18 @@ class SiteSeoTest(unittest.TestCase):
         errors = check_page(page, "https://graymatterdigitalsolutions.com/services", "index")
         self.assertEqual(len(errors), 5)
         self.assertTrue(any("Invalid JSON-LD" in error for error in errors))
+
+    def test_internal_links_use_canonical_routes(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "services.html").touch()
+            (root / "index.html").touch()
+            target = Page('<h1 id="offer">Services</h1>')
+            routes = {"/services": "services.html", "/": "index.html"}
+            pages = {"services.html": target, "index.html": Page('<h1 id="top">Home</h1>')}
+            clean = Page('<a href="/services?goal=grow#offer">Offer</a><a href="/">Home</a><a href="#top">Top</a>')
+            self.assertEqual(check_links(root, "index.html", clean, routes, pages), [])
+            legacy = Page('<a href="services.html?goal=grow#offer">Offer</a><a href="index.html">Home</a>')
+            errors = check_links(root, "index.html", legacy, routes, pages)
+            self.assertEqual(len(errors), 2)
+            self.assertTrue(all("Noncanonical internal link" in error for error in errors))
