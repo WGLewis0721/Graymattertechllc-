@@ -69,6 +69,12 @@ class ContentEngine(unittest.TestCase):
     def post(self, pid, hook, body=BODY, question=""):
         (content.POSTS / f"{pid}.md").write_text(GOOD_POST.format(id=pid, hook=hook, body=body, question=question))
 
+    def test_catalog_slugs_and_ctas_use_clean_routes(self):
+        services, industries = content.service_slugs()
+        self.assertIn("business-websites", services)
+        self.assertIn("contractors", industries)
+        self.assertNotIn(".html", json.dumps(content.load_json("ctas.json")["ctas"]))
+
     def test_good_post_passes(self):
         self.post("gm-fb-9001", "The office laptop holds every estimate you have ever sent.")
         self.assertEqual(content.validate(quiet=True), [])
