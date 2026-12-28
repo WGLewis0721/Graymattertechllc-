@@ -1,5 +1,5 @@
 /* =============================================================
-   GRAY MATTER — CONTENT ARCHITECTURE
+   GRAY MATTER - CONTENT ARCHITECTURE
    =============================================================
    Single source of truth for the business information that is
    reused across pages: services, customer outcomes, industries,
@@ -179,7 +179,7 @@
       title: 'Get More Customers',
       icon: 'fa-arrow-trend-up',
       description: 'Make it easier for people to find, contact, book, or buy from you.',
-      lead: 'Here’s how Gray Matter helps you win more customers',
+      lead: 'Here’s how Gray Matter Digital Technology Solutions helps you win more customers',
       services: ['business-websites', 'workflow-automation', 'business-opportunity-finder'],
       cta: 'Help Me Get More Customers'
     },
@@ -188,7 +188,7 @@
       title: 'Save Time',
       icon: 'fa-clock',
       description: 'Stop repeating the same manual work every single week.',
-      lead: 'Here are the ways Gray Matter can help you save time',
+      lead: 'Here are the ways Gray Matter Digital Technology Solutions can help you save time',
       services: ['workflow-automation', 'process-documentation', 'business-websites'],
       cta: 'Help Me Save Time'
     },
@@ -197,7 +197,7 @@
       title: 'Organize My Business',
       icon: 'fa-folder-tree',
       description: 'Get what\u2019s in your head into a system other people can run.',
-      lead: 'Here\u2019s how Gray Matter gets it out of your head',
+      lead: 'Here\u2019s how Gray Matter Digital Technology Solutions gets it out of your head',
       services: ['process-documentation', 'workflow-automation', 'technology-partner'],
       cta: 'Organize My Business'
     },
@@ -206,7 +206,7 @@
       title: 'Protect My Business',
       icon: 'fa-shield-halved',
       description: 'Guard your accounts, devices, files, and customer information.',
-      lead: 'Here’s how Gray Matter helps you protect the business',
+      lead: 'Here’s how Gray Matter Digital Technology Solutions helps you protect the business',
       services: ['business-security', 'backup-recovery'],
       cta: 'Protect My Business'
     },
@@ -215,7 +215,7 @@
       title: 'Work From Anywhere',
       icon: 'fa-tower-broadcast',
       description: 'Run the business from the shop, the house, or the road.',
-      lead: 'Here’s how Gray Matter unties you from one computer',
+      lead: 'Here’s how Gray Matter Digital Technology Solutions unties you from one computer',
       services: ['work-from-anywhere', 'backup-recovery'],
       cta: 'Help Me Work From Anywhere'
     },
@@ -224,7 +224,7 @@
       title: 'Save Money',
       icon: 'fa-piggy-bank',
       description: 'Stop paying for software, accounts, and licenses nobody uses.',
-      lead: 'Here’s how Gray Matter helps you cut technology waste',
+      lead: 'Here’s how Gray Matter Digital Technology Solutions helps you cut technology waste',
       services: ['technology-cost-cleanup', 'workflow-automation'],
       cta: 'Help Me Cut Costs'
     },
@@ -243,14 +243,14 @@
       title: 'Not Sure What I Need',
       icon: 'fa-circle-question',
       description: 'Describe the problem in your own words. We’ll sort out the technology.',
-      lead: 'Start here — no technical answers required',
+      lead: 'Start here - no technical answers required',
       services: ['business-technology-checkup', 'technology-partner'],
       cta: 'Help Me Figure It Out'
     }
   ];
 
   /* --- WEBSITE CONFIGURATOR OPTIONS -----------------------------
-     "What should customers be able to do?" — each option maps to a
+     "What should customers be able to do?" - each option maps to a
      plain-language summary line and the add-ons it implies.
   ---------------------------------------------------------------- */
   var websiteActions = [
@@ -313,7 +313,7 @@
      Part 2 standard: every service page lets the visitor say which
      part of the problem is theirs, and carries that into the inquiry
      form. Same chip + summary components as the website and automation
-     configurators — one interaction model across the whole site.
+     configurators - one interaction model across the whole site.
   ---------------------------------------------------------------- */
   var checkupConcerns = [
     { id: 'website', label: 'My website', icon: 'fa-desktop', summary: 'Whether your website is doing its job' },
@@ -503,7 +503,7 @@
 
     { goal: 'save-time', when: { written: 'no' }, service: 'process-documentation',
       addons: ['Workflow Automation once the steps are clear'],
-      why: 'The steps live in your head right now, and automating something undefined just makes the mess run faster — so we write it down first, simplify it, then automate the right parts.' },
+      why: 'The steps live in your head right now, and automating something undefined just makes the mess run faster - so we write it down first, simplify it, then automate the right parts.' },
     { goal: 'save-time', service: 'workflow-automation',
       addons: ['Forms and notifications', 'Follow-up automation'],
       why: 'The repetitive parts of the job are already well defined, which makes them the easiest thing to hand to a system.' },
@@ -513,7 +513,7 @@
       why: 'Nothing can be delegated while it only exists in someone’s memory, so the first job is getting it out and into a form other people can follow.' },
     { goal: 'organize-my-business', service: 'process-documentation',
       addons: ['Document cleanup', 'One current version of everything'],
-      why: 'You have the material already — it just needs to become one organized, current system instead of scattered files.' },
+      why: 'You have the material already - it just needs to become one organized, current system instead of scattered files.' },
 
     { goal: 'protect-my-business', when: { worry: 'files' }, service: 'backup-recovery',
       addons: ['Tested restores', 'Business Security review'],
@@ -652,7 +652,7 @@
     { n: 2, title: 'Fit Check', text: 'We confirm we’re the right people for it.' },
     { n: 3, title: 'Recommend', text: 'You get a plain-language recommendation.' },
     { n: 4, title: 'Build', text: 'We scope it, build it, and test it.' },
-    { n: 5, title: 'Launch', text: 'It goes live — and we’re still here.' }
+    { n: 5, title: 'Launch', text: 'It goes live - and we’re still here.' }
   ];
 
   /* --- INDUSTRIES ------------------------------------------------ */
@@ -749,7 +749,7 @@
       slug: 'mirror-finish-mobile-detailing',
       client: 'Mirror Finish Mobile Detailing',
       industry: 'Mobile detailing · Founder-owned',
-      label: 'Gray Matter founder\u2019s own business',
+      label: 'Gray Matter Digital Technology Solutions founder\u2019s own business',
       problem: 'The only website was a one-page Square template still showing a San Francisco address, a 555 phone number and placeholder hours, so customers could not tell where the business worked or what anything cost.',
       goal: 'Let a car owner in the River Region see their price and book a mobile detail without calling.',
       before: ['Square template page with placeholder address, phone and hours', 'Prices only inside the booking widget or on social posts', 'No service-area information'],
@@ -773,7 +773,7 @@
       before: ['Booking by phone or walk-in only'],
       built: ['Landing page with services, prices, barbers and hours', 'Online booking app with an admin dashboard', 'Accessible, mobile-first layout'],
       after: ['Customers pick a service and a time online', 'The owner sees and manages bookings in one place'],
-      result: 'A working demonstration Gray Matter uses to show barbershops the booking flow. Photos are licensed stock images.',
+      result: 'A working demonstration Gray Matter Digital Technology Solutions uses to show barbershops the booking flow. Photos are licensed stock images.',
       services: ['business-websites', 'workflow-automation'],
       image: 'assets/gray-matter/portfolio/gm-case-barbershop-concept.jpg',
       imageAlt: 'Barbershop concept homepage with a barber trimming a beard and Book Appointment button',
