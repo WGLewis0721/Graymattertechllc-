@@ -1,11 +1,11 @@
 /* =============================================================
-   GRAY MATTER — GUIDED MENU FUNNEL CONFIGURATION
+   GRAY MATTER - GUIDED MENU FUNNEL CONFIGURATION
    =============================================================
    Single source of truth for the guided funnel:
 
      outcome  →  starting point  →  compatible options  →  plan
 
-   Everything the funnel shows a customer is declared here —
+   Everything the funnel shows a customer is declared here - 
    labels, mappings, inclusions, displayed prices, displayed
    timelines, guidance labels, and checkout URLs. js/funnel.js
    renders it and owns no business copy of its own.
@@ -22,12 +22,12 @@
    * No popularity, performance, or testimonial claims.
 
    -------------------------------------------------------------
-   PAYMENT LINKS — READ BEFORE EDITING
+   PAYMENT LINKS - READ BEFORE EDITING
    -------------------------------------------------------------
    CHECKOUT.links below is the ONLY place a real payment or
    deposit URL belongs. Every value ships empty on purpose. While
    a value is empty the plan's primary action stays "Send My Plan"
-   and submits through the existing inquiry form — no fake
+   and submits through the existing inquiry form - no fake
    checkout is ever shown. Paste a real, verified URL (for
    example a Stripe Payment Link) to switch that one plan to a
    real payment handoff.
@@ -38,7 +38,7 @@
   /* ---------------------------------------------------------------
      CHECKOUT CONFIGURATION
      ---------------------------------------------------------------
-     links[planId] — a real external checkout / deposit URL, or ''.
+     links[planId] - a real external checkout / deposit URL, or ''.
        '' (the shipped default) => the plan's primary action is
        "Send My Plan" and the configured plan is submitted through
        the last step of the funnel.
@@ -47,7 +47,7 @@
 
      Only plans with checkoutMode 'deposit' may ever use a link.
      Plans with checkoutMode 'fit-check' need technical validation
-     first, so they never take a payment — a link set on one of
+     first, so they never take a payment - a link set on one of
      them is ignored by design (see resolveAction below).
   ---------------------------------------------------------------- */
   var CHECKOUT = {
@@ -99,7 +99,7 @@
   var FIT_TIME = { display: COPY.timelineFallback, status: 'fit-check' };
 
   /* ---------------------------------------------------------------
-     STEP 1 — OUTCOMES
+     STEP 1 - OUTCOMES
   ---------------------------------------------------------------- */
   var outcomes = [
     {
@@ -151,11 +151,11 @@
      labour, or another system. Nothing that a plan already
      includes is offered as an option.
 
-     label    — what the customer gains, in their words
-     detail   — one short sentence of explanation
-     guide    — restrained guidance label, or omitted
-     priceNote— an add-on price already published on pricing.html
-     upgrade  — this option moves the build to a larger published
+     label - what the customer gains, in their words
+     detail - one short sentence of explanation
+     guide - restrained guidance label, or omitted
+     priceNote - an add-on price already published on pricing.html
+     upgrade - this option moves the build to a larger published
                 package; rank picks the largest when several are on
   ---------------------------------------------------------------- */
   var options = {
@@ -393,12 +393,12 @@
   };
 
   /* ---------------------------------------------------------------
-     STEP 2 — STARTING POINTS
+     STEP 2 - STARTING POINTS
      ---------------------------------------------------------------
      checkoutMode:
-       'deposit'   — a defined, published package. May use a real
+       'deposit' - a defined, published package. May use a real
                      checkout link when one is configured.
-       'fit-check' — needs technical validation before any money
+       'fit-check' - needs technical validation before any money
                      changes hands. Never takes a payment.
   ---------------------------------------------------------------- */
   var plans = [
@@ -653,7 +653,7 @@
   ];
 
   /* ---------------------------------------------------------------
-     GUIDED RECOMMENDATION — three questions, one answer
+     GUIDED RECOMMENDATION - three questions, one answer
   ---------------------------------------------------------------- */
   var questions = [
     {
@@ -744,7 +744,7 @@
   ];
 
   /* ---------------------------------------------------------------
-     ARRIVALS — where a link from another page opens the funnel.
+     ARRIVALS - where a link from another page opens the funnel.
      ?package= wins, then ?service=, then an older ?goal= name.
      Services missing here (cloud, government) go straight to the form.
   ---------------------------------------------------------------- */
@@ -826,7 +826,7 @@
 
   /**
    * Displayed price and timeline for a plan plus its enabled options.
-   * Add-on prices are never summed — they are listed individually.
+   * Add-on prices are never summed - they are listed individually.
    */
   function pricing(planId, enabled) {
     var plan = getPlan(planId);
