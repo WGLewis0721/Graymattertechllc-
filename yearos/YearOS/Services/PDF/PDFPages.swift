@@ -494,6 +494,7 @@ struct PDFFunding: View {
 }
 
 struct PDFReviews: View {
+    @Environment(\.theme) private var theme
     var reviews: [Review]
 
     var body: some View {

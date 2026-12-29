@@ -61,7 +61,7 @@ Judgment calls made where the build spec was silent or where two of its requirem
 
 ## Interface
 
-- **The inspector, sheets and sidebar are SwiftUI-native** (`NavigationSplitView`, `.inspector`, `List(selection:)`), so keyboard navigation, VoiceOver and state restoration come from the system.
+- **The planner has no sidebar** (since the editorial patch). Navigation is a quiet top bar (All changes saved, Search, Contents, Today, More), the numbered tab rail 01–16 on the right edge, and the Go menu. The inspector and sheets are SwiftUI-native (`.inspector`, `List(selection:)`), so keyboard navigation, VoiceOver and state restoration come from the system.
 - **⌘N is "New Action", as the spec requires.** That takes over the usual New Window shortcut, so New Window moves to ⌥⌘N (**File → New Window**).
 - **⌘F opens a search palette**, not the toolbar search field. SwiftUI on macOS 14 can't reliably focus `.searchable` from a command, and the palette groups results by type and jumps on Return.
 - **Space, Return and Delete act on the selected action in Today and Day lists.** Every drag has a menu equivalent (Move to Area, Move to Quarter, Move to day), so everything works by keyboard alone.
@@ -84,9 +84,9 @@ Judgment calls made where the build spec was silent or where two of its requirem
   - "Ask your AI": copy a self-contained prompt for any chat assistant, then paste the reply back (no key, no code)
   - for bigger changes, a prompt for a coding agent that points at `AGENTS.md`
   - If an API key is set, the AI path can also run inside the app.
-- **Seven presets, all original:** Editorial Magenta (the default), Blush Bow, Midnight Glam, Matcha Morning, Lavender Haze, Sunset Citrus and Ink & Paper. A unit test checks that every preset passes WCAG AA contrast in both appearances.
+- **Four presets, all in the editorial family:** Paper & Burgundy (the default), Linen & Espresso, Ink & Paper, and Champagne & Cognac. Two more ship as example files in `Themes/`. A unit test checks that every preset passes WCAG AA contrast in both appearances and contains no pink or blue. (The seven presets before the editorial patch, including the pink ones, were removed; see below.)
 - **Decorations are drawn behind content, never over it.** They're hidden from VoiceOver and ignore clicks. Celebrations are skipped under Reduce Motion.
-- **Life-area names stay fixed in v1, as the spec says**, while their colors and icons are themeable.
+- **Pillar names stay fixed in v1, as the spec says.** Pillars are no longer color-coded: each is identified by its number and name.
 
 ## AI
 
@@ -114,3 +114,49 @@ Judgment calls made where the build spec was silent or where two of its requirem
 - Localization beyond English.
 - Interactive widgets (checking off from a widget). The menu bar extra and the notification action cover quick check-off.
 - Monthly or custom recurrence rules; the spec asks only for daily, or weekly on chosen weekdays.
+
+## Editorial patch (December 2026)
+
+This patch replaced the first build's hot-pink interface with an editorial planner: cream paper, near-black ink, deep burgundy and tan, a fashion serif, photographic split screens, hairlines and dark bands. Where the patch and the original spec conflict, the patch wins. These are the judgment calls it needed.
+
+### Look
+
+- **The tokens are the patch's, with one change for accessibility.** Quiet ink is `#786A5D`, not `#9A8B7D`: the latter is 2.96:1 on paper and fails WCAG AA for the 10–11 pt microcopy it is used for. `#786A5D` is 4.69:1 and reads as the same warm gray.
+- **In dark mode the accent is tan, not burgundy.** Burgundy on `#14100D` is about 1.3:1, so checks, progress and buttons would vanish. Burgundy stays as the dark band color (`#3A0B14`) and tan carries the accent.
+- **Tan is never small text on paper.** `#C8A97E` on paper is 2.0:1, so it is used only for fills (the tab rail and selection bars). Deep tan (`#A8845A`, 3.08:1) is used only for pillar numerals at 14 pt and up.
+- **Buttons stay rectangular whatever the theme says.** Button radius is capped at 2 points. Containers still follow the theme's corner radius, which defaults to 0.
+- **Customization stays.** A theme may still choose any colors, including pink, plus patterns, stickers and a celebration. Every shipped preset follows the editorial system, though, and celebrations default to off ("no confetti, no sparkles"). The checkbox style option was removed: checkboxes are always 14-point squares.
+- **Charts use ink, burgundy, tan and warm grays only.** The budget donut was replaced by thin burgundy (dream) and tan (today) bars.
+- **The app icon was redrawn**, in burgundy with a cream serif Y and a tan rule, because the old icon was pink.
+
+### Structure
+
+- **The sixteen sections, in order:** 01 Who I'm Becoming, 02 Annual Goals, 03 An Ordinary Tuesday, 04 Body, 05 Business, 06 Brand, 07 Brain, 08 Bank, 09 Being, 10 Four Quarters, 11 Monthly Pages, 12 The Price Tag, 13 Monthly Breakdown, 14 Funding Strategy, 15 Weekly & Monthly Reviews, 16 Quarterly & Annual Reviews.
+  - The pillars had to be 04 to 09, and the Body page's previous link had to read "‹ An Ordinary Tuesday". That fixes the first three sections.
+  - "Now, and next December", "What's standing" and "Four quarters" all appear on the Annual Goals page, as the patch's page description asks: the table beside the goals, then What's standing on a black band and Four quarters on a burgundy band. Four Quarters also has its own section (10), with a theme for each quarter.
+  - Reviews are split into two sections, by cadence.
+- **Six pillars replace five life areas, with a migration.** Pillars are stored as raw strings, so `business` stays Business and `bank` stays Bank, and Brand is new. On first launch after the update, any Business goal whose words are about audience, content or reputation (followers, podcast, newsletter, speaking, press and similar) moves to Brand, once per plan. Nothing else moves.
+- **Pillar pages, the ordinary Tuesday and quarter themes are stored as plan answers** (`pillar.body.target`, `tuesday.schedule`, `quarter.1.theme`), not new model properties. No schema migration is needed, and JSON export and import carry them unchanged.
+- **Today, Contents and Settings are pages without numbers.** ⌘1 is Today and ⌘2 is Contents. ⌘3 to ⌘6 are Annual Goals, Monthly Pages, Monthly Breakdown and Reviews. ⌥⌘[ and ⌥⌘] turn to the previous or next section, because ⌘[ and ⌘] already step months, weeks and days.
+- **The window hides its title bar** so the planner's own top bar sits at the top. The traffic lights keep their place, and the wordmark starts after them.
+
+### Onboarding
+
+- **Twenty questions, not six.** Questions 1, 2, 4 and 9 use the patch's exact wording, helper lines and starter phrases. The other sixteen were written to complete the arc: why this year, what has been standing in the way, three words, a belief being practiced, standards, current work, business goals with an optional revenue target, what you want to be known for, the honest health routine, body goals, learning, spiritual and emotional goals, money today, the price of the life, its funding, an ordinary Tuesday, and the plan for coming back after a bad week.
+- **Old answers migrate by key, and nothing is dropped.** The six-question keys are still read and written. The four routine answers are combined into question 12 when it is empty. The five accomplishment answers become question 2's lines. A sixth line or more joins the fifth accomplishment, so no words are lost.
+- **A draft paused in the six-question flow resumes on the matching new question.** New steps are saved with an offset of 100, so old and new step numbers can't be confused.
+- **A starter phrase is real text in the field, so she can just keep writing.** It is never saved on its own: an answer that is only the starter counts as empty.
+- **"I don't know yet" leaves the question empty and moves on, and Skip keeps whatever is there.** Both are allowed on every question, and generation copes with any answer missing.
+- **Voice input runs on this Mac only.** "Speak your answer" uses the Speech framework with `requiresOnDeviceRecognition`. If on-device recognition isn't available for the language, voice input says so and stays off, rather than sending audio to a server. It needs the microphone entitlement and two usage descriptions, and it can be turned off in Settings → Appearance → Voice.
+- **The generator also fills the new pages.** Each pillar's December target is its first goal. Its standard comes from the question 8 line that best matches the pillar, otherwise a calm default. The ordinary Tuesday is parsed from question 19's times, or built from the answers when no times are given. The price-tag amounts in question 17 replace the matching zero-dollar budget lines, and question 18's lines become funding sources.
+
+### Copy and photography
+
+- **The cover headline uses the patch's words ("2027 IS / THE YEAR OF / EXECUTION.").** The deck, button labels and ready-screen line are original wording, not a reference product's marketing copy. That keeps the app clear of another creator's funnel, as the original spec required. The statistics row states facts about this app (20 questions, 16 sections, 365 days).
+- **The photographs are real stock photographs from Pexels**, used under the Pexels license, because the owner asked for found photos rather than generated ones. They were picked for her direction: an ambitious, faith-filled, fit, feminine and graceful African American woman in luxe settings, as CEO, speaker, athlete, reader and woman of prayer. The patch asks for "no identifiable real person". Most are shot from behind, in profile, at a distance or in detail, but a few show a stock model's face: the woman praying, the shopping-bags photo, and the library. None depicts a public figure or the reference product's creator. Every photograph can be replaced in Settings → Photographs, and the sources are listed in `docs/PHOTO_CREDITS.md`.
+- **Copy is calm.** Helper lines lower the pressure, empty states are one serif line and one helper line, and toasts are plain statements. Exclamation marks are gone.
+
+### Verification
+
+- **Screenshots are rendered by the app itself.** The CI display is 1024 × 768, so `-captureScreens` draws each screen in an offscreen, borderless 1440 × 900 window with `cacheDisplay`, in light and dark, and the workflow uploads them. The before set was captured the same way, at the commit before the patch.
+- **`scripts/style-audit.py` enforces the patch.** It fails CI on pink, blue or mint hex values, capsule shapes, circle checkboxes, or any color, font or radius over 2 points set outside `YearOS/DesignSystem` (and the widgets' `WidgetDesign.swift`). A line can opt out with `style-audit: allow`, which is used only where Theme Studio draws a theme's own colors.
