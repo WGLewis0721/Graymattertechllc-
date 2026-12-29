@@ -123,7 +123,7 @@ struct ProgressChartsView: View {
                             .foregroundStyle(theme.accent.opacity(0.12))
                     }
                     .chartYScale(domain: 0...1)
-                    .chartYAxis { AxisMarks(format: .percent) }
+                    .chartYAxis { AxisMarks(format: FloatingPointFormatStyle<Double>.Percent()) }
                 }
                 ChartCard(title: "Actions by life area", table: byArea.map { ($0.area.displayName, "\($0.done) done of \($0.planned)") }) {
                     Chart(byArea) { a in
@@ -139,7 +139,7 @@ struct ProgressChartsView: View {
                             .foregroundStyle(theme.color(g.area))
                     }
                     .chartXScale(domain: 0...1)
-                    .chartXAxis { AxisMarks(format: .percent) }
+                    .chartXAxis { AxisMarks(format: FloatingPointFormatStyle<Double>.Percent()) }
                     .frame(height: max(160, CGFloat(goals.count) * 28))
                 }
                 ChartCard(title: "Income against dream-life cost",

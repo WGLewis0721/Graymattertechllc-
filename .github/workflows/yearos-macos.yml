@@ -3,7 +3,7 @@ on:
   pull_request:
     paths: ['yearos/**', '.github/workflows/yearos-macos.yml']
   push:
-    branches: [main, 'claude/**']
+    branches: [main]
     paths: ['yearos/**', '.github/workflows/yearos-macos.yml']
   workflow_dispatch:
 
@@ -40,27 +40,39 @@ jobs:
 
       - name: Build app and tests
         run: |
-          set -o pipefail
           mkdir -p build
-          xcodebuild -project yearos/YearOS.xcodeproj -scheme YearOS -destination 'platform=macOS' \
-            -derivedDataPath build/DerivedData build-for-testing 2>&1 | tee build/build.log | tail -n 60
+          set +e
+          xcodebuild -project yearos/YearOS.xcodeproj -scheme YearOS -destination 'platform=macOS' -derivedDataPath build/DerivedData build-for-testing > build/build.log 2>&1
+          status=$?
+          echo "Exit status: $status"
+          grep -E "(error:|\\*\\* .* FAILED)" build/build.log | sed "s#$GITHUB_WORKSPACE/##" | sort -u | head -n 300
+          tail -n 25 build/build.log
+          exit $status
 
       - name: Unit tests
         run: |
-          set -o pipefail
-          xcodebuild -project yearos/YearOS.xcodeproj -scheme YearOS -destination 'platform=macOS' \
-            -derivedDataPath build/DerivedData -resultBundlePath build/UnitTests.xcresult \
-            test-without-building -only-testing:YearOSTests 2>&1 | tee build/unit.log | tail -n 80
+          mkdir -p build
+          set +e
+          xcodebuild -project yearos/YearOS.xcodeproj -scheme YearOS -destination 'platform=macOS' -derivedDataPath build/DerivedData -resultBundlePath build/UnitTests.xcresult test-without-building -only-testing:YearOSTests > build/unit.log 2>&1
+          status=$?
+          echo "Exit status: $status"
+          grep -E "(error:|failed|passed \\(|Executed|\\*\\* TEST)" build/unit.log | sed "s#$GITHUB_WORKSPACE/##" | sort -u | head -n 300
+          tail -n 25 build/unit.log
+          exit $status
 
       - name: Allow UI automation
         run: sudo automationmodetool enable-automationmode-without-authentication || true
 
       - name: UI tests
         run: |
-          set -o pipefail
-          xcodebuild -project yearos/YearOS.xcodeproj -scheme YearOS -destination 'platform=macOS' \
-            -derivedDataPath build/DerivedData -resultBundlePath build/UITests.xcresult \
-            test-without-building -only-testing:YearOSUITests 2>&1 | tee build/ui.log | tail -n 80
+          mkdir -p build
+          set +e
+          xcodebuild -project yearos/YearOS.xcodeproj -scheme YearOS -destination 'platform=macOS' -derivedDataPath build/DerivedData -resultBundlePath build/UITests.xcresult test-without-building -only-testing:YearOSUITests > build/ui.log 2>&1
+          status=$?
+          echo "Exit status: $status"
+          grep -E "(error:|failed|passed \\(|Executed|\\*\\* TEST)" build/ui.log | sed "s#$GITHUB_WORKSPACE/##" | sort -u | head -n 300
+          tail -n 25 build/ui.log
+          exit $status
 
       - name: Release build (universal, Apple Silicon and Intel)
         run: |
