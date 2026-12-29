@@ -36,6 +36,7 @@ struct WeekView: View {
         let cal = AppCalendar.current
         let days = cal.weekDays(startingAt: weekStart)
         let byDay = Dictionary(grouping: actions, by: \.date)
+        ScrollView {
         HStack(alignment: .top, spacing: theme.space(2)) {
             ScrollView(.horizontal) {
                 HStack(alignment: .top, spacing: theme.space(1)) {
@@ -49,6 +50,7 @@ struct WeekView: View {
         }
         .padding(.horizontal, theme.space(3))
         .padding(.bottom, theme.space(3))
+        }
         .aiRunner(aiRunner, ai: environment.ai)
     }
 
@@ -57,7 +59,7 @@ struct WeekView: View {
             GroupLabel(text: "Weekly priorities", trailing: "\(priorities.count)/\(PlanOps.priorityCap)")
             Text("Drag a priority onto a day to plan an action for it.")
                 .font(theme.font(.caption)).foregroundStyle(theme.inkSecondary)
-            ScrollView {
+            Group {
                 VStack(alignment: .leading, spacing: theme.space(1)) {
                     ForEach(priorities) { priority in
                         PriorityRow(priority: priority)

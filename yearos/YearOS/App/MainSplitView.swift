@@ -68,7 +68,8 @@ struct MainSplitView: View {
                     .padding([.horizontal, .top], theme.space(2))
             }
             section
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                .clipped()
         }
         .background(DecoratedBackground(section: coordinator.selection.sectionID))
     }

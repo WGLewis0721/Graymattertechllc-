@@ -169,6 +169,9 @@ jobs:
             sleep 3
             screencapture -x "shots/3-section-$key.png" || true
           done
+          osascript -e 'tell application "System Events" to keystroke "t" using {command down, option down}' 2>/dev/null || true
+          sleep 3
+          screencapture -x shots/4-theme-studio.png || true
           pgrep -x YearOS || { echo "::error::YearOS quit while switching sections"; exit 1; }
           pkill -x YearOS || true
           ls -la shots

@@ -37,7 +37,7 @@ struct BuildView: View {
                 case .glance: YearAtAGlanceView(plan: plan)
                 }
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
     }
 }
@@ -50,15 +50,18 @@ struct AnnualBoardView: View {
     @Environment(\.theme) private var theme
 
     var body: some View {
-        ScrollView(.horizontal) {
-            HStack(alignment: .top, spacing: theme.space(2)) {
-                ForEach(LifeArea.allCases) { area in
-                    AreaColumn(plan: plan, area: area,
-                               goals: goals.filter { $0.horizon == .annual && $0.area == area }.sorted(by: Goal.ordering))
+        GeometryReader { geo in
+            ScrollView(.horizontal) {
+                HStack(alignment: .top, spacing: theme.space(2)) {
+                    ForEach(LifeArea.allCases) { area in
+                        AreaColumn(plan: plan, area: area,
+                                   goals: goals.filter { $0.horizon == .annual && $0.area == area }.sorted(by: Goal.ordering))
+                    }
                 }
+                .padding(.horizontal, theme.space(3))
+                .padding(.bottom, theme.space(3))
+                .frame(height: max(geo.size.height, 320), alignment: .top)
             }
-            .padding(.horizontal, theme.space(3))
-            .padding(.bottom, theme.space(3))
         }
     }
 }
@@ -213,15 +216,18 @@ struct QuarterlyBoardView: View {
     @Environment(\.theme) private var theme
 
     var body: some View {
-        ScrollView(.horizontal) {
-            HStack(alignment: .top, spacing: theme.space(2)) {
-                ForEach(1...4, id: \.self) { quarter in
-                    QuarterColumn(plan: plan, quarter: quarter,
-                                  goals: goals.filter { $0.horizon == .quarterly && $0.quarter == quarter }.sorted(by: Goal.ordering))
+        GeometryReader { geo in
+            ScrollView(.horizontal) {
+                HStack(alignment: .top, spacing: theme.space(2)) {
+                    ForEach(1...4, id: \.self) { quarter in
+                        QuarterColumn(plan: plan, quarter: quarter,
+                                      goals: goals.filter { $0.horizon == .quarterly && $0.quarter == quarter }.sorted(by: Goal.ordering))
+                    }
                 }
+                .padding(.horizontal, theme.space(3))
+                .padding(.bottom, theme.space(3))
+                .frame(height: max(geo.size.height, 320), alignment: .top)
             }
-            .padding(.horizontal, theme.space(3))
-            .padding(.bottom, theme.space(3))
         }
     }
 }

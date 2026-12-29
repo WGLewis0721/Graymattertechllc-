@@ -14,7 +14,7 @@ struct YearOSApp: App {
                 .modelContainer(environment.container)
                 .defaultAppStorage(Prefs.store)
         }
-        .defaultSize(width: 1280, height: 820)
+        .defaultSize(width: 1240, height: 760)
         .windowResizability(.contentMinSize)
         .commands {
             YearOSCommands()

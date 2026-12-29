@@ -14,7 +14,7 @@ struct RootView: View {
 
     var body: some View {
         content
-            .frame(minWidth: 980, minHeight: 660)
+            .frame(minWidth: 900, minHeight: 560)
             .themed(environment.themeStore.current, accentOverride: currentPlan?.themeAccent ?? "")
             .environment(coordinator)
             .focusedSceneValue(\.windowCoordinator, coordinator)

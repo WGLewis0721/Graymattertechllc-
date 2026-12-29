@@ -58,7 +58,7 @@ struct DefineView: View {
                 TextField("Identity statement", text: answer(AnswerKey.identity, \.identityStatement),
                           prompt: Text("By December 31, I am…"), axis: .vertical)
                     .textFieldStyle(.plain)
-                    .font(theme.font(.hero))
+                    .font(theme.font(plan.identityStatement.count > 140 ? .title : .display))
                     .lineLimit(2...)
                     .accessibilityIdentifier("define-identity")
                     .accessibilityLabel("Identity statement")

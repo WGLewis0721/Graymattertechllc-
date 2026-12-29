@@ -29,7 +29,7 @@ struct ExecuteView: View {
                     DayView(plan: plan, day: cal.startOfDay(coordinator.focusDate))
                 }
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
         .task(id: visibleRange) {
             RecurrenceService.materialize(plan: plan, from: visibleRange.lowerBound, through: visibleRange.upperBound, context: context)
@@ -172,6 +172,7 @@ struct MonthView: View {
     var body: some View {
         let cal = AppCalendar.current
         let byDay = Dictionary(grouping: actions, by: \.date)
+        ScrollView {
         HStack(alignment: .top, spacing: theme.space(2)) {
             VStack(spacing: 4) {
                 HStack(spacing: 4) {
@@ -195,6 +196,7 @@ struct MonthView: View {
         }
         .padding(.horizontal, theme.space(3))
         .padding(.bottom, theme.space(3))
+        }
         .aiRunner(aiRunner, ai: environment.ai)
     }
 
@@ -202,7 +204,7 @@ struct MonthView: View {
         VStack(alignment: .leading, spacing: theme.space(1)) {
             GroupLabel(text: "Objectives for \(PlanCalendar.monthName(month))",
                        trailing: "\(objectives.filter(\.isDone).count)/\(objectives.count)")
-            ScrollView {
+            Group {
                 VStack(alignment: .leading, spacing: theme.space(1)) {
                     if year != plan.year {
                         Text("Objectives belong to your \(String(plan.year)) plan. Move to a month in \(String(plan.year)) to see them.")
