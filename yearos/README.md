@@ -30,6 +30,8 @@ The installer:
 
 It's safe to re-run, and re-running upgrades. See **[INSTALL.md](INSTALL.md)** for options, uninstalling, and how agents read the result.
 
+**Giving it as a gift?** [GIFT_PROMPT.md](GIFT_PROMPT.md) is one prompt to paste into her Claude or ChatGPT. It installs the app, interviews her and writes her twenty answers, designs her theme, gives her a tour, and sets up a weekly rhythm.
+
 ## Build and run
 
 You need a Mac with **macOS 14 Sonoma or later** and **Xcode 16 or later**. Xcode 26 works too.
