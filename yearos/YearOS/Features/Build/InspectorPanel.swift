@@ -10,6 +10,26 @@ struct InspectorPanel: View {
     @Environment(\.theme) private var theme
 
     var body: some View {
+        VStack(spacing: 0) {
+            HStack {
+                QuietLabel(text: "Details")
+                Spacer()
+                Button("Close") { coordinator.isInspectorPresented = false }
+                    .buttonStyle(QuietButtonStyle())
+                    .keyboardShortcut(.escape, modifiers: [])
+                    .accessibilityIdentifier("inspector-close")
+            }
+            .padding(.horizontal, theme.space(2))
+            .frame(height: 52)
+            .hairlineBelow()
+            content
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        }
+        .background(theme.surface)
+    }
+
+    @ViewBuilder
+    private var content: some View {
         Group {
             switch coordinator.inspector {
             case .goal(let id):
@@ -24,12 +44,11 @@ struct InspectorPanel: View {
                 empty
             }
         }
-        .background(theme.surface)
     }
 
     private var empty: some View {
-        ContentUnavailableView("Nothing selected", systemImage: "sidebar.right",
-                               description: Text("Select a goal, objective, priority or action to see and edit its details."))
+        EmptyHint(title: "Nothing selected", message: "Select a goal, objective, priority or action to see and edit its details.")
+            .padding(theme.space(2))
     }
 }
 

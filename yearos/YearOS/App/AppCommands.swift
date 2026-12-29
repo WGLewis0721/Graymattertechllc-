@@ -62,6 +62,11 @@ struct YearOSCommands: Commands {
                     Text(choice.displayName).tag(choice.rawValue)
                 }
             }
+            Button(coordinator?.isInspectorPresented == true ? "Hide Details" : "Show Details") {
+                coordinator?.isInspectorPresented.toggle()
+            }
+            .keyboardShortcut("i", modifiers: [.command, .option])
+            .disabled(coordinator?.hasPlan != true)
             Button("Theme Studio…") { openWindow(id: "theme-studio") }
                 .keyboardShortcut("t", modifiers: [.command, .option])
             Button("Focus Mode") {

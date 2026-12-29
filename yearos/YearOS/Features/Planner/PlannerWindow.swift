@@ -17,36 +17,22 @@ struct PlannerWindow: View {
 
     var body: some View {
         @Bindable var coordinator = coordinator
-        VStack(spacing: 0) {
-            PlannerTopBar(plan: plan, allPlans: allPlans)
-            if let notice = environment.persistenceNotice {
-                NoticeBanner(text: notice).padding(.horizontal, theme.space(4))
-            }
-            if plan.isDemo {
-                NoticeBanner(text: "You're reading a sample plan for a fictional person. Nothing here is yours.",
-                             actionTitle: "Start my own plan") { coordinator.startNewYearPlan() }
-                    .padding(.horizontal, theme.space(4))
-            }
-            HStack(spacing: 0) {
-                ZStack {
-                    page
-                        .id(coordinator.selection)
-                        .transition(pageTransition)
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-                .clipped()
-                .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: coordinator.selection)
-                TabRail(selection: $coordinator.selection)
+        HStack(spacing: 0) {
+            planner
+            // A plain side panel rather than the system inspector, which laid the
+            // pages out at their ideal height and pushed the top bar off the window.
+            if coordinator.isInspectorPresented {
+                Rectangle().fill(theme.hairline).frame(width: 1)
+                InspectorPanel(plan: plan)
+                    .frame(width: 330)
+                    .frame(maxHeight: .infinity, alignment: .top)
+                    .background(theme.surface)
+                    .transition(.opacity)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        // The top bar sits in the hidden title bar's space, beside the traffic lights.
-        .ignoresSafeArea(.container, edges: .top)
         .background(DecoratedBackground(section: coordinator.selection.sectionID))
-        .inspector(isPresented: $coordinator.isInspectorPresented) {
-            InspectorPanel(plan: plan)
-                .inspectorColumnWidth(min: 280, ideal: 320, max: 420)
-        }
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: coordinator.isInspectorPresented)
         .sheet(isPresented: $coordinator.isQuickAddPresented) { QuickAddPalette(plan: plan) }
         .sheet(isPresented: $coordinator.isSearchPresented) { SearchPalette(plan: plan) }
         .sheet(isPresented: $coordinator.isEndOfDayPresented) { EndOfDayReviewSheet(plan: plan) }
@@ -73,6 +59,35 @@ struct PlannerWindow: View {
         .onReceive(NotificationCenter.default.publisher(for: ModelContext.didSave)) { _ in
             coordinator.savePulse += 1
         }
+    }
+
+    /// The top bar, any notices, then the page beside the tab rail.
+    private var planner: some View {
+        @Bindable var coordinator = coordinator
+        return VStack(spacing: 0) {
+            PlannerTopBar(plan: plan, allPlans: allPlans)
+            if let notice = environment.persistenceNotice {
+                NoticeBanner(text: notice).padding(.horizontal, theme.space(4))
+            }
+            if plan.isDemo {
+                NoticeBanner(text: "You're reading a sample plan for a fictional person. Nothing here is yours.",
+                             actionTitle: "Start my own plan") { coordinator.startNewYearPlan() }
+                    .padding(.horizontal, theme.space(4))
+            }
+            HStack(spacing: 0) {
+                ZStack {
+                    page
+                        .id(coordinator.selection)
+                        .transition(pageTransition)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                .clipped()
+                .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: coordinator.selection)
+                TabRail(selection: $coordinator.selection)
+            }
+            .frame(maxHeight: .infinity)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
 
     /// Pages crossfade with a slight horizontal shift; Reduce Motion keeps the fade.

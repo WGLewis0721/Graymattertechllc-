@@ -19,7 +19,6 @@ struct YearOSApp: App {
         .windowStyle(.hiddenTitleBar)
         .commands {
             YearOSCommands()
-            InspectorCommands()
         }
 
         Window("Theme Studio", id: "theme-studio") {
