@@ -26,7 +26,7 @@ enum WidgetSnapshotWriter {
                                                linkedTotal: progress.total, isDone: $0.isDone)
             },
             accentHex: theme.light.accent,
-            areaHex: Dictionary(uniqueKeysWithValues: LifeArea.allCases.map { ($0.rawValue, theme.light.areas[$0]) })
+            areaHex: [:]
         )
     }
 

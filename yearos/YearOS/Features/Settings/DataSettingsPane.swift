@@ -33,13 +33,13 @@ struct DataSettingsPane: View {
                 }
                 .disabled(current == nil)
                 Text("JSON exports contain the whole plan (including your photo) in a documented format. Import them from File → Import JSON, choosing to merge or replace.")
-                    .font(.caption).foregroundStyle(.secondary)
-                if !message.isEmpty { Text(message).font(.caption) }
+                    .themeFont(.helper).foregroundStyle(.secondary)
+                if !message.isEmpty { Text(message).themeFont(.helper) }
             }
             Section("iCloud") {
                 Toggle("Sync with iCloud (takes effect after restarting)", isOn: $iCloudSync)
                 Text("When on, your plans sync through your own private iCloud database to your other Macs signed into the same Apple Account. Apple stores the data; \(Brand.appName) has no server. Your API key and theme files don't sync. iCloud needs the app signed with an Apple Developer team that has the iCloud capability; if it isn't, the app keeps working locally and tells you why.")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .themeFont(.helper).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 LabeledContent("Status", value: environment.isSyncing ? "Syncing with iCloud" : "Stored on this Mac only")
             }
@@ -60,7 +60,7 @@ struct DataSettingsPane: View {
                     }
                 }
                 Text("The sample belongs to a fictional person and is kept as a separate plan, never mixed with yours.")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .themeFont(.helper).foregroundStyle(.secondary)
             }
             if let current {
                 TrashSection(plan: current)
@@ -74,7 +74,7 @@ struct DataSettingsPane: View {
             #endif
             Section("Where your data lives") {
                 Text(Persistence.storeURL.deletingLastPathComponent().path)
-                    .font(.caption.monospaced())
+                    .themeFont(.helper).monospaced()
                     .textSelection(.enabled)
                 Button("Show in Finder") { ExportService.revealInFinder(Persistence.storeURL) }
             }
@@ -91,14 +91,14 @@ private struct TrashSection: View {
         Section("Recently deleted actions") {
             let trashed = plan.trashedActions
             if trashed.isEmpty {
-                Text("Nothing in the trash. Deleted actions stay here for 30 days.").font(.caption).foregroundStyle(.secondary)
+                Text("Nothing in the trash. Deleted actions stay here for 30 days.").themeFont(.helper).foregroundStyle(.secondary)
             }
             ForEach(trashed.prefix(50)) { action in
                 HStack {
                     VStack(alignment: .leading) {
                         Text(action.title)
                         Text("\(Formatters.shortDay(action.date)) · deleted \(Formatters.monthDay(action.deletedAt ?? Date()))")
-                            .font(.caption).foregroundStyle(.secondary)
+                            .themeFont(.helper).foregroundStyle(.secondary)
                     }
                     Spacer()
                     Button("Restore") { PlanOps.restore(action, context: context) }

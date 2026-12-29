@@ -63,8 +63,8 @@ struct WeekView: View {
                 VStack(alignment: .leading, spacing: theme.space(1)) {
                     ForEach(priorities) { priority in
                         PriorityRow(priority: priority)
-                            .padding(theme.space(1))
-                            .background(RoundedRectangle(cornerRadius: 8).fill(theme.surfaceSecondary))
+                            .padding(.vertical, theme.space(0.5))
+                            .hairlineBelow()
                             .draggable("priority:\(priority.id.uuidString)")
                     }
                     if priorities.count > PlanOps.priorityCap {
@@ -91,13 +91,13 @@ struct WeekView: View {
                                 .accessibilityLabel("Discard suggestion")
                         }
                         .buttonStyle(.borderless)
-                        .padding(6)
-                        .background(RoundedRectangle(cornerRadius: 8).fill(theme.accent.opacity(0.08)))
+                        .padding(.vertical, 6)
+                        .hairlineBelow()
                     }
                 }
             }
         }
-        .card()
+        .panel()
     }
 
     private func suggest() {
@@ -148,9 +148,9 @@ private struct WeekDayColumn: View {
                     .font(theme.font(.caption))
                     .foregroundStyle(theme.inkSecondary)
                     .lineLimit(1)
-                    .padding(4)
+                    .padding(.vertical, 3)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(RoundedRectangle(cornerRadius: 4).fill(theme.surfaceSecondary))
+                    .hairlineBelow()
             }
             ForEach(actions) { action in
                 WeekActionChip(action: action)
@@ -164,10 +164,8 @@ private struct WeekDayColumn: View {
         .padding(theme.space(1))
         .frame(width: 168)
         .frame(minHeight: 420, alignment: .top)
-        .background(
-            RoundedRectangle(cornerRadius: theme.cornerRadius, style: .continuous)
-                .fill(isTargeted ? theme.accent.opacity(0.14) : (isToday ? theme.accent.opacity(0.05) : theme.surfaceSecondary.opacity(0.45)))
-        )
+        .background(isTargeted ? theme.surface : (isToday ? theme.surface.opacity(0.6) : Color.clear))
+        .overlay(alignment: .trailing) { Rectangle().fill(theme.hairline).frame(width: 1) }
         .dropDestination(for: String.self) { items, _ in
             DropHandler.handle(items, day: day, plan: plan, context: context)
         } isTargeted: { isTargeted = $0 }
@@ -183,7 +181,7 @@ private struct WeekActionChip: View {
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 4) {
-            CheckButton(isOn: action.isDone, title: action.title, tint: theme.color(action.area), size: 13) {
+            CheckButton(isOn: action.isDone, title: action.title, size: 13) {
                 coordinator.toggle(action)
             }
             VStack(alignment: .leading, spacing: 1) {
@@ -198,15 +196,8 @@ private struct WeekActionChip: View {
             }
             Spacer(minLength: 0)
         }
-        .padding(6)
-        .background(
-            RoundedRectangle(cornerRadius: 6)
-                .fill(theme.surface)
-                .overlay(alignment: .leading) {
-                    Rectangle().fill(theme.color(action.area)).frame(width: 3)
-                }
-                .clipShape(RoundedRectangle(cornerRadius: 6))
-        )
+        .padding(.vertical, 6)
+        .hairlineBelow()
         .contentShape(Rectangle())
         .onTapGesture { coordinator.inspect(.action(action.id)) }
         .contextMenu { ActionMenu(action: action) }
@@ -359,7 +350,7 @@ struct FocusModeView: View {
                 }
             } else {
                 VStack(spacing: theme.space(2)) {
-                    Image(systemName: "checkmark.seal.fill").font(.system(size: 64)).foregroundStyle(theme.positive)
+                    Image(systemName: "checkmark.seal.fill").themeFont(.printSans(64, .regular)).foregroundStyle(theme.positive)
                     Text("Nothing left for today.").font(theme.font(.display))
                 }
             }

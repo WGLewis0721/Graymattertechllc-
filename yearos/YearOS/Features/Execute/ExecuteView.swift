@@ -2,6 +2,12 @@ import SwiftData
 import SwiftUI
 import YearOSCore
 
+/// Section 11: the monthly pages.
+struct MonthlyPagesPage: View {
+    var plan: YearPlan
+    var body: some View { ExecuteView(plan: plan) }
+}
+
 /// Execute: month calendars with objectives, weeks with priorities, days with actions.
 struct ExecuteView: View {
     var plan: YearPlan
@@ -14,10 +20,11 @@ struct ExecuteView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             header
-                .padding([.horizontal, .top], theme.space(3))
+                .padding(.horizontal, theme.space(5))
+                .padding(.top, theme.space(4))
                 .padding(.bottom, theme.space(1.5))
             if coordinator.executeMode == .month {
-                monthStrip.padding(.horizontal, theme.space(3)).padding(.bottom, theme.space(1.5))
+                monthStrip.padding(.horizontal, theme.space(5)).padding(.bottom, theme.space(2))
             }
             Group {
                 switch coordinator.executeMode {
@@ -63,29 +70,29 @@ struct ExecuteView: View {
 
     private var header: some View {
         @Bindable var coordinator = coordinator
-        return HStack(alignment: .center, spacing: theme.space(2)) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Execute")
-                    .font(theme.font(.label))
-                    .textCase(theme.uppercaseLabels ? .uppercase : nil)
-                    .tracking(1.2)
-                    .foregroundStyle(theme.accent)
-                Text(title)
-                    .font(theme.font(.display))
-                    .accessibilityAddTraits(.isHeader)
+        return HStack(alignment: .lastTextBaseline, spacing: theme.space(2)) {
+            VStack(alignment: .leading, spacing: theme.space(1)) {
+                HStack(spacing: theme.space(1)) {
+                    Text(PlannerSection.monthlyPages.numberLabel)
+                        .font(theme.font(.printSans(11, .semibold)))
+                        .foregroundStyle(theme.goldDeep)
+                    QuietLabel(text: "Monthly pages")
+                }
+                EditorialHeadline(text: titleWithAccent, role: .pageTitle)
                     .accessibilityIdentifier("execute-title")
             }
             Spacer()
-            HStack(spacing: theme.space(0.5)) {
-                Button { step(-1) } label: { Image(systemName: "chevron.left") }
+            HStack(spacing: theme.space(1.5)) {
+                Button("‹") { step(-1) }
                     .keyboardShortcut("[", modifiers: [.command])
                     .accessibilityLabel("Previous")
                 Button("Today") { coordinator.focusDate = AppCalendar.today }
-                Button { step(1) } label: { Image(systemName: "chevron.right") }
+                Button("›") { step(1) }
                     .keyboardShortcut("]", modifiers: [.command])
                     .accessibilityLabel("Next")
             }
             .buttonStyle(QuietButtonStyle())
+            .font(theme.font(.sectionTitle))
             Picker("View", selection: $coordinator.executeMode) {
                 ForEach(ExecuteMode.allCases) { Text($0.title).tag($0) }
             }
@@ -93,35 +100,46 @@ struct ExecuteView: View {
             .frame(width: 220)
             .accessibilityIdentifier("execute-mode")
             if coordinator.executeMode == .day {
-                Button {
+                Button("Focus") {
                     coordinator.isFocusModeActive = true
-                } label: {
-                    Label("Focus", systemImage: "scope")
                 }
-                .buttonStyle(AccentButtonStyle())
+                .buttonStyle(EditorialButtonStyle(kind: .accent))
                 .help("Hide everything except the next action")
             }
+        }
+    }
+
+    /// The period's name with the year (or date) as the italic accent.
+    private var titleWithAccent: String {
+        let focus = coordinator.focusDate
+        switch coordinator.executeMode {
+        case .month: return "\(PlanCalendar.monthName(cal.month(of: focus))) *\(String(cal.year(of: focus)))*"
+        case .week: return "The week of *\(Formatters.weekRange(cal.weekStart(of: focus), calendar: cal))*"
+        case .day: return "*\(Formatters.day(focus))*"
         }
     }
 
     private var monthStrip: some View {
         let focus = coordinator.focusDate
         let year = cal.year(of: focus)
-        return HStack(spacing: 4) {
+        return HStack(spacing: theme.space(2)) {
             ForEach(1...12, id: \.self) { month in
                 let isCurrent = cal.month(of: focus) == month
                 Button(PlanCalendar.monthName(month, short: true)) {
                     coordinator.focusDate = cal.monthStart(year: year, month: month)
                 }
                 .buttonStyle(.plain)
-                .font(theme.font(.callout))
-                .padding(.horizontal, 8)
+                .font(theme.font(.label))
+                .foregroundStyle(isCurrent ? theme.ink : theme.inkSecondary)
                 .padding(.vertical, 4)
-                .background(Capsule().fill(isCurrent ? theme.accent : theme.surfaceSecondary))
-                .foregroundStyle(isCurrent ? theme.onAccent : theme.ink)
+                .overlay(alignment: .bottom) {
+                    if isCurrent { Rectangle().fill(theme.gold).frame(height: 2) }
+                }
                 .accessibilityAddTraits(isCurrent ? .isSelected : [])
             }
+            Spacer()
         }
+        .hairlineBelow()
     }
 
     private func step(_ direction: Int) {
@@ -174,18 +192,22 @@ struct MonthView: View {
         let byDay = Dictionary(grouping: actions, by: \.date)
         ScrollView {
         HStack(alignment: .top, spacing: theme.space(2)) {
-            VStack(spacing: 4) {
-                HStack(spacing: 4) {
+            VStack(spacing: 0) {
+                HStack(spacing: 0) {
                     ForEach(PlanCalendar.shortWeekdayNames, id: \.self) { name in
-                        Text(name).font(theme.font(.label)).foregroundStyle(theme.inkSecondary).frame(maxWidth: .infinity)
+                        Text(name).font(theme.font(.label)).foregroundStyle(theme.inkSecondary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.leading, 8)
+                            .padding(.bottom, 6)
                     }
                 }
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 7), spacing: 4) {
+                .hairlineBelow()
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 7), spacing: 0) {
                     ForEach(Array(cal.monthGrid(year: year, month: month).enumerated()), id: \.offset) { _, day in
                         if let day {
                             DayCell(day: day, actions: byDay[day] ?? [], plan: plan)
                         } else {
-                            Color.clear.frame(height: 78).accessibilityHidden(true)
+                            Color.clear.frame(height: 86).accessibilityHidden(true)
                         }
                     }
                 }
@@ -194,7 +216,7 @@ struct MonthView: View {
             objectivesPanel
                 .frame(width: 320)
         }
-        .padding(.horizontal, theme.space(3))
+        .padding(.horizontal, theme.space(5))
         .padding(.bottom, theme.space(3))
         }
         .aiRunner(aiRunner, ai: environment.ai)
@@ -208,7 +230,7 @@ struct MonthView: View {
                 VStack(alignment: .leading, spacing: theme.space(1)) {
                     if year != plan.year {
                         Text("Objectives belong to your \(String(plan.year)) plan. Move to a month in \(String(plan.year)) to see them.")
-                            .font(theme.font(.caption)).foregroundStyle(theme.inkSecondary)
+                            .font(theme.font(.helper)).foregroundStyle(theme.inkSecondary)
                     }
                     ForEach(objectives) { objective in
                         ObjectiveRow(objective: objective)
@@ -234,14 +256,14 @@ struct MonthView: View {
                                     .accessibilityLabel("Discard suggestion")
                             }
                             .buttonStyle(.borderless)
-                            .padding(6)
-                            .background(RoundedRectangle(cornerRadius: 8).fill(theme.accent.opacity(0.08)))
+                            .padding(.vertical, 6)
+                            .hairlineBelow()
                         }
                     }
                 }
             }
         }
-        .card()
+        .panel()
     }
 
     private func suggest() {
@@ -273,37 +295,24 @@ private struct DayCell: View {
             coordinator.openDay(day)
         } label: {
             VStack(alignment: .leading, spacing: 4) {
-                HStack {
-                    Text("\(cal.dayOfMonth(of: day))")
-                        .font(theme.font(.headline))
-                        .foregroundStyle(isToday ? theme.onAccent : theme.ink)
-                        .padding(.horizontal, isToday ? 6 : 0)
-                        .background(Capsule().fill(isToday ? theme.accent : .clear))
-                    Spacer()
-                    if c.planned > 0 && c.done == c.planned {
-                        Image(systemName: "checkmark.seal.fill").font(.caption).foregroundStyle(theme.positive)
-                    }
-                }
+                Text("\(cal.dayOfMonth(of: day))")
+                    .font(theme.font(.numeral(isToday ? 20 : 16)))
+                    .monospacedDigit()
+                    .foregroundStyle(isToday ? theme.accent : theme.ink)
                 Spacer(minLength: 0)
                 if c.planned > 0 {
-                    HStack(spacing: 2) {
-                        ForEach(Array(Set(actions.map(\.area))).sorted { $0.rawValue < $1.rawValue }) { area in
-                            AreaDot(area: area, size: 6)
-                        }
-                    }
-                    Text("\(c.done)/\(c.planned)").font(theme.font(.caption)).monospacedDigit().foregroundStyle(theme.inkSecondary)
+                    Text("\(c.done) of \(c.planned)")
+                        .font(theme.font(.micro))
+                        .monospacedDigit()
+                        .foregroundStyle(theme.inkSecondary)
+                    ProgressBar(progress: c.rate, label: "Day completion")
                 }
             }
-            .padding(6)
-            .frame(maxWidth: .infinity, minHeight: 78, alignment: .topLeading)
-            .background(
-                RoundedRectangle(cornerRadius: min(theme.cornerRadius, 8), style: .continuous)
-                    .fill(isTargeted ? theme.accent.opacity(0.2) : theme.accent.opacity(0.04 + 0.22 * c.rate))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: min(theme.cornerRadius, 8), style: .continuous)
-                    .strokeBorder(theme.hairline, lineWidth: 0.5)
-            )
+            .padding(8)
+            .frame(maxWidth: .infinity, minHeight: 86, alignment: .topLeading)
+            .background(isTargeted ? theme.surface : (isToday ? theme.surface.opacity(0.6) : Color.clear))
+            .overlay(alignment: .trailing) { Rectangle().fill(theme.hairline).frame(width: theme.hairlineWidth) }
+            .overlay(alignment: .bottom) { Rectangle().fill(theme.hairline).frame(height: theme.hairlineWidth) }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -343,7 +352,7 @@ struct ObjectiveRow: View {
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: theme.space(1)) {
-            CheckButton(isOn: objective.isDone, title: objective.title, tint: objective.area.map { theme.color($0) }) {
+            CheckButton(isOn: objective.isDone, title: objective.title) {
                 PlanOps.setStatus(objective, objective.isDone ? .inProgress : .done, context: context)
                 if objective.isDone { coordinator.celebrate() }
             }
@@ -354,7 +363,7 @@ struct ObjectiveRow: View {
                 HStack(spacing: 6) {
                     if let area = objective.area { AreaBadge(area: area) }
                     if let goal = objective.goal {
-                        Text(goal.title).font(theme.font(.caption)).foregroundStyle(theme.inkSecondary).lineLimit(1)
+                        Text(goal.title).font(theme.font(.micro)).foregroundStyle(theme.inkSecondary).lineLimit(1)
                     }
                 }
             }

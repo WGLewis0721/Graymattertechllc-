@@ -211,7 +211,7 @@ struct CelebrationBurst: View {
         guard !reduceMotion, style != .none else { return }
         let symbols: [String]
         switch style {
-        case .confetti: symbols = ["circle.fill", "square.fill", "triangle.fill", "seal.fill"]
+        case .confetti: symbols = ["square.fill", "rectangle.fill", "triangle.fill", "diamond.fill"]
         case .hearts: symbols = ["heart.fill"]
         case .sparkles: symbols = ["sparkle", "sparkles"]
         case .stars: symbols = ["star.fill"]
@@ -220,7 +220,7 @@ struct CelebrationBurst: View {
         }
         let colors = [theme.accent] + LifeArea.allCases.map { theme.color($0) }
         let batch = (0..<18).map { _ in
-            Particle(symbol: symbols.randomElement() ?? "circle.fill",
+            Particle(symbol: symbols.randomElement() ?? "square.fill",
                      x: CGFloat.random(in: 0.2...0.8),
                      drift: CGFloat.random(in: -120...120),
                      rotation: Double.random(in: -180...180),

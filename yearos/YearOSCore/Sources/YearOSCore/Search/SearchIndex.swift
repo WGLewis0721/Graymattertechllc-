@@ -21,7 +21,7 @@ public enum SearchKind: String, CaseIterable, Codable, Sendable, Identifiable {
         case .goal: "target"
         case .objective: "calendar"
         case .priority: "flag.fill"
-        case .action: "checkmark.circle"
+        case .action: "checkmark.square"
         case .review: "text.book.closed"
         case .answer: "quote.opening"
         }

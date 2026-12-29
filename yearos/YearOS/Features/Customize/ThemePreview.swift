@@ -28,7 +28,7 @@ struct ThemePreview: View {
                             .foregroundStyle(theme.accent)
                         HStack {
                             Text("Monday, January 4").font(theme.font(.display))
-                            if !theme.spec.decorations.headerEmoji.isEmpty { Text(theme.spec.decorations.headerEmoji).font(.title) }
+                            if !theme.spec.decorations.headerEmoji.isEmpty { Text(theme.spec.decorations.headerEmoji).font(theme.font(.sectionTitle)) }
                         }
                         if !theme.spec.copy.tagline.isEmpty {
                             Text(theme.spec.copy.tagline).font(theme.font(.callout).italic()).foregroundStyle(theme.inkSecondary)

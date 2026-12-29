@@ -23,13 +23,13 @@ public enum CustomizationPrompts {
         "bodyDesign": "serif" | "sansSerif" | "rounded" | "monospaced",
         "bodyFontName": string,             // "" = system
         "textScale": number,                // 0.85 to 1.5, 1 = normal size
-        "italicDisplay": boolean,
-        "uppercaseLabels": boolean          // small section labels in capitals
+        "italicDisplay": boolean,           // every headline in italic (default false: italic is kept for accent words)
+        "uppercaseLabels": boolean          // small labels in letterspaced capitals (default false: quiet sentence case)
       },
       "shape": {
-        "cornerRadius": number,             // 0 to 32 points (12 = default)
+        "cornerRadius": number,             // 0 to 32 points for the few containers (0 = default). Buttons stay rectangular (2 at most).
         "borderWidth": number,              // 0 to 4 points
-        "cardStyle": "outlined" | "filled" | "flat",
+        "cardStyle": "outlined" | "filled" | "flat",   // default "flat": content sits on paper, separated by hairlines
         "density": "compact" | "regular" | "airy"
       },
       "decorations": {
@@ -40,17 +40,16 @@ public enum CustomizationPrompts {
         "stickers": [ {
           "content": string,                // one emoji like "🎀", or an SF Symbol written "sf:heart.fill"
           "placement": "topLeading" | "top" | "topTrailing" | "bottomLeading" | "bottom" | "bottomTrailing",
-          "sections": [string],             // any of "today","define","build","execute","budget","review","settings"; [] = all
+          "sections": [string],             // any of "today","contents","define","build","execute","budget","review","settings"; [] = all
           "size": number,                   // 12 to 200 points
           "rotation": number,               // -180 to 180 degrees
           "opacity": number,                // 0 to 1
           "color": hex                      // tint for sf: stickers; "" = accent
         } ],                                // up to 24 stickers
-        "celebration": "none" | "confetti" | "hearts" | "sparkles" | "stars" | "flowers",   // plays when an action is checked off
-        "checkboxStyle": "circle" | "square" | "heart" | "star",
+        "celebration": "none" | "confetti" | "hearts" | "sparkles" | "stars" | "flowers",   // default "none"; plays when every action is done
         "headerEmoji": string               // one emoji shown beside section titles, or ""
       },
-      "areaSymbols": { "body": sfSymbol, "business": sfSymbol, "brain": sfSymbol, "bank": sfSymbol, "being": sfSymbol },
+      "areaSymbols": { "body": sfSymbol, "business": sfSymbol, "brand": sfSymbol, "brain": sfSymbol, "bank": sfSymbol, "being": sfSymbol },
       "copy": {
         "tagline": string,                  // under the plan title, up to 80 characters
         "greeting": string,                 // replaces "Good morning" on Today, up to 60 characters
@@ -59,28 +58,40 @@ public enum CustomizationPrompts {
     }
 
     Palette = {
-      "background": hex,        // window background
-      "surface": hex,           // cards
-      "surfaceSecondary": hex,  // inputs, table stripes
+      "background": hex,        // the paper
+      "surface": hex,           // deeper paper for the rare container
+      "surfaceSecondary": hex,  // rails and quiet fills
       "ink": hex,               // main text
-      "inkSecondary": hex,      // secondary text
-      "hairline": hex,          // borders
-      "accent": hex,            // the one bold brand color: buttons, selection, progress
-      "onAccent": hex,          // text drawn on the accent color
+      "inkSecondary": hex,      // helper lines
+      "inkTertiary": hex,       // quiet microcopy
+      "hairline": hex,          // rules between rows
+      "hairlineStrong": hex,    // underlines under answers
+      "accent": hex,            // the one deep color: Continue buttons, today's date, progress, checks
+      "accentHover": hex, "accentPressed": hex,
+      "accentSoft": hex,        // italic accent words on paper
+      "onAccent": hex,          // text on the accent
+      "gold": hex,              // tan: tab rail, selection bar, chart secondaries
+      "goldButton": hex,        // tan buttons on dark photographs
+      "goldDeep": hex,          // pillar numbers on paper
+      "onGold": hex,            // text on tan
+      "band": hex,              // full-width black chapter bands
+      "bandAccent": hex,        // full-width accent chapter bands
+      "onBand": hex,            // text on bands
+      "bandMuted": hex,         // italic labels on bands
       "positive": hex,
       "warning": hex,
-      "areas": { "body": hex, "business": hex, "brain": hex, "bank": hex, "being": hex }   // one color per life area
+      "photoOverlay": hex       // the scrim over dark photographs, with alpha, e.g. "#000000A6"
     }
     hex = "#RRGGBB"
     """
 
     public static let accessibilityRules = """
     RULES THE APP CHECKS (please meet them so the theme stays readable):
-    - "ink" and "inkSecondary" need at least 4.5:1 contrast against "background" and "surface".
-    - "accent" needs at least 3:1 against "background".
-    - "onAccent" needs at least 4.5:1 against "accent".
-    - Each "areas" color needs at least 3:1 against "surface".
-    - Do these for BOTH "light" and "dark".
+    - "ink", "inkSecondary" and "inkTertiary" need at least 4.5:1 contrast against "background"; "ink" and "inkSecondary" also against "surface".
+    - "accent" needs at least 3:1 against "background", and "onAccent" at least 4.5:1 against "accent".
+    - "onGold" needs 4.5:1 against "goldButton"; "onBand" 4.5:1 against "band"; "bandMuted" 3:1 against "bandAccent".
+    - "goldDeep" needs 3:1 against "background" (it is used for large numerals only).
+    - Do these for BOTH "light" and "dark". In dark, "accent" is usually the tan so it reads on dark paper.
     - Keep patternOpacity at or under 0.1. Decorations are drawn behind and around content, never over text.
     """
 
@@ -91,7 +102,7 @@ public enum CustomizationPrompts {
         You are helping me restyle \(Brand.appName), a Mac planner app for my year. It is themed with a single JSON file. Design a new theme for me.
 
         WHAT I WANT:
-        \(wish.isEmpty ? "Surprise me: something bold, feminine and editorial that still feels calm to plan in every day." : wish)
+        \(wish.isEmpty ? "Surprise me: something luxurious, feminine and editorial (fashion-magazine serif, warm paper, one deep accent) that still feels calm to plan in every day." : wish)
 
         \(themeSchema)
 

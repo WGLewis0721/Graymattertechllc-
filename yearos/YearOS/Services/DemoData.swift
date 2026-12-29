@@ -30,6 +30,15 @@ enum DemoData {
         a.sleep = "About six hours, phone in bed"
         a.careerGoals = "Leave my agency job by June, grow the studio to $10k months, publish two case studies"
         a.revenueTarget = 96_000
+        a.setValue("2027 has to be different because I'm done building other people's dreams on my best hours.", forKey: AnswerKey.visionWhy)
+        a.setValue("Time after work\nFear of charging what I'm worth\nNo savings cushion", forKey: AnswerKey.standing)
+        a.setValue("Disciplined. Radiant. Unhurried.", forKey: AnswerKey.identityWords)
+        a.setValue("I am someone people trust with their best ideas.", forKey: AnswerKey.identityBelief)
+        a.setValue("I never miss two workouts in a row\nI check my accounts every Sunday\nI pray before I touch my phone", forKey: AnswerKey.standards)
+        a.setValue("Senior product designer at an agency: eight years of brand and app work, research, and leading small teams.", forKey: AnswerKey.currentWork)
+        a.setValue("I want to be known for warm, rigorous design that makes small businesses look established.", forKey: AnswerKey.brand)
+        a.setValue("5:30 Wake, pray and journal before the phone\n6:15 Pilates or a run\n7:30 Breakfast and the identity statement\n8:30 Deep work on client projects\n12:30 Lunch outside, short walk\n13:30 Client calls and reviews\n16:00 Post one case study note, reply to two leads\n18:30 Dinner with people I love\n20:00 Read twenty pages, plan tomorrow\n21:45 Phone away, lights out by ten", forKey: AnswerKey.tuesday)
+        a.setValue("When I fall off, I start again with the smallest version: one workout, one page, one honest number.", forKey: AnswerKey.comeback)
         return a
     }
 

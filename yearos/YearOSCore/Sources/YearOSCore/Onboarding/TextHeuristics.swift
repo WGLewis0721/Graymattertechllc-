@@ -6,10 +6,14 @@ public enum AreaClassifier {
         .body: ["gym", "run", "running", "marathon", "5k", "10k", "weight", "lbs", "pounds", "kg", "fitness",
                 "workout", "workouts", "exercise", "health", "healthy", "sleep", "eat", "eating", "nutrition",
                 "yoga", "pilates", "strong", "strength", "walk", "steps", "body", "skin", "water", "lift", "physical"],
-        .business: ["business", "brand", "launch", "client", "clients", "revenue", "company", "career", "job",
-                    "promotion", "promoted", "product", "followers", "content", "podcast", "sell", "customers",
-                    "sales", "instagram", "youtube", "tiktok", "studio", "agency", "startup", "hire", "raise",
-                    "salary", "work", "boss", "ceo", "shop", "store", "audience", "newsletter", "subscribers"],
+        .business: ["business", "launch", "client", "clients", "revenue", "company", "career", "job",
+                    "promotion", "promoted", "product", "sell", "customers", "sales", "studio", "agency",
+                    "startup", "hire", "raise", "salary", "work", "boss", "ceo", "shop", "store", "contract",
+                    "contracts", "offer", "board", "firm", "practice", "office"],
+        .brand: ["brand", "followers", "content", "podcast", "instagram", "youtube", "tiktok", "audience",
+                 "newsletter", "subscribers", "speaking", "speaker", "stage", "keynote", "press", "known",
+                 "visibility", "post", "posting", "publish", "website", "portfolio", "photoshoot",
+                 "linkedin", "community", "interview", "interviews", "feature", "featured"],
         .brain: ["read", "reading", "books", "book", "learn", "learning", "course", "study", "degree",
                  "certification", "certified", "language", "spanish", "french", "skill", "skills", "school",
                  "class", "mental", "mindset", "write", "writing", "masters", "mba", "exam"],
@@ -107,9 +111,9 @@ public enum TargetExtractor {
     }
 }
 
-enum TextShortener {
+public enum TextShortener {
     /// The first line of `text`, trimmed to about `limit` characters at a word boundary.
-    static func short(_ text: String, limit: Int = 60) -> String {
+    public static func short(_ text: String, limit: Int = 60) -> String {
         let firstLine = text.split(whereSeparator: \.isNewline).first.map(String.init) ?? text
         let trimmed = firstLine.trimmingCharacters(in: .whitespacesAndNewlines)
         guard trimmed.count > limit else { return trimmed }

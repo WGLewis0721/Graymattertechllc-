@@ -22,7 +22,7 @@ struct QuickAddPalette: View {
     var body: some View {
         VStack(alignment: .leading, spacing: theme.space(2)) {
             HStack(spacing: theme.space(1)) {
-                Image(systemName: effectiveKind.symbol).font(.title2).foregroundStyle(theme.accent).accessibilityHidden(true)
+                Image(systemName: effectiveKind.symbol).themeFont(.sectionTitle).foregroundStyle(theme.accent).accessibilityHidden(true)
                 TextField("Quick add", text: $text, prompt: Text("Run 3 miles #body tomorrow 7am 30m"))
                     .textFieldStyle(.plain)
                     .font(theme.font(.title))

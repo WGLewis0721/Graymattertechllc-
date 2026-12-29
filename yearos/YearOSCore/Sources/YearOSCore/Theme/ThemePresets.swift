@@ -1,185 +1,90 @@
 import Foundation
 
 extension ThemeSpec {
-    // MARK: Shared area palettes
+    // MARK: Shared dark paper
 
-    static let vividAreasLight = AreaPalette(body: "#D9480F", business: "#1C6FD1", brain: "#7048E8",
-                                             bank: "#2B8A3E", being: "#A86F00")
-    static let vividAreasDark = AreaPalette(body: "#FF8A4C", business: "#6AA8FF", brain: "#A78BFA",
-                                            bank: "#5BD18B", being: "#F2C94C")
+    /// The stage at night: near-black warm paper, cream text, tan as the accent.
+    static func nightPalette(band: String, bandAccent: String) -> ThemePalette {
+        ThemePalette(
+            background: "#14100D", surface: "#1E1712", surfaceSecondary: "#271E17", ink: "#F7F2EA",
+            inkSecondary: "#CBB8A6", inkTertiary: "#9C8A7A", hairline: "#3A2E24", hairlineStrong: "#5A4A3C",
+            accent: "#D9BE93", accentHover: "#E4CDA8", accentPressed: "#C8A97E", accentSoft: "#D9BE93",
+            onAccent: "#17120F", gold: "#D9BE93", goldButton: "#D9BE93", goldDeep: "#C8A97E", onGold: "#17120F",
+            band: band, bandAccent: bandAccent, onBand: "#F7F2EA", bandMuted: "#D9BE93",
+            positive: "#7FA88C", warning: "#D46A78", photoOverlay: "#000000BF")
+    }
 
     // MARK: Presets
 
-    /// The default look: warm off-white paper, near-black ink, one magenta accent.
-    public static let editorial = ThemeSpec(
+    /// The default: cream paper, near-black ink, deep burgundy and tan.
+    public static let paperAndBurgundy = ThemeSpec(
         id: UUID(uuidString: "6F0C2A10-0000-4000-8000-000000000001")!,
-        name: "Editorial Magenta",
+        name: "Paper & Burgundy",
         author: Brand.appName,
         light: ThemePalette(
-            background: "#FAF6F1", surface: "#FFFFFF", surfaceSecondary: "#F2ECE5", ink: "#17131A",
-            inkSecondary: "#5B5359", hairline: "#E4DCD3", accent: "#C2185B", onAccent: "#FFFFFF",
-            positive: "#2E7D4F", warning: "#B45309", areas: vividAreasLight),
-        dark: ThemePalette(
-            background: "#141114", surface: "#1E1A1E", surfaceSecondary: "#28222A", ink: "#F7F1EC",
-            inkSecondary: "#BDB2B8", hairline: "#3A3239", accent: "#FF5C9E", onAccent: "#1A0710",
-            positive: "#5BD18B", warning: "#F5A524", areas: vividAreasDark),
-        typography: ThemeTypography(),
-        shape: ThemeShape(),
-        decorations: ThemeDecorations(pattern: .none, celebration: .confetti),
-        copy: ThemeCopy(tagline: "Execution over wishing.")
+            background: "#F7F2EA", surface: "#EFE6D8", surfaceSecondary: "#E7DCCB", ink: "#17120F",
+            inkSecondary: "#5A4F47", inkTertiary: "#786A5D", hairline: "#DCD0BE", hairlineStrong: "#B9A88F",
+            accent: "#4A0E18", accentHover: "#5E1622", accentPressed: "#380A12", accentSoft: "#7A2436",
+            onAccent: "#F7F2EA", gold: "#C8A97E", goldButton: "#D9BE93", goldDeep: "#A8845A", onGold: "#17120F",
+            band: "#17120F", bandAccent: "#4A0E18", onBand: "#F7F2EA", bandMuted: "#D9BE93",
+            positive: "#3E6B4F", warning: "#8E1F2F", photoOverlay: "#000000A6"),
+        dark: nightPalette(band: "#0C0907", bandAccent: "#3A0B14"),
+        copy: ThemeCopy(tagline: "Execution, quietly.")
     )
 
-    public static let blushBow = ThemeSpec(
-        id: UUID(uuidString: "6F0C2A10-0000-4000-8000-000000000002")!,
-        name: "Blush Bow",
+    /// Warmer linen with an espresso accent.
+    public static let linenAndEspresso = ThemeSpec(
+        id: UUID(uuidString: "6F0C2A10-0000-4000-8000-000000000010")!,
+        name: "Linen & Espresso",
         author: Brand.appName,
         light: ThemePalette(
-            background: "#FFF4F7", surface: "#FFFFFF", surfaceSecondary: "#FDE7EE", ink: "#2A1520",
-            inkSecondary: "#6E4A5B", hairline: "#F4D3DE", accent: "#C92A76", onAccent: "#FFFFFF",
-            positive: "#2E7D4F", warning: "#B45309",
-            areas: AreaPalette(body: "#D9480F", business: "#1C6FD1", brain: "#7048E8", bank: "#2B8A3E", being: "#B0427E")),
-        dark: ThemePalette(
-            background: "#1C1016", surface: "#26161F", surfaceSecondary: "#321D29", ink: "#FFEFF5",
-            inkSecondary: "#E0B9CA", hairline: "#4A2C3B", accent: "#FF7EB6", onAccent: "#2A0A18",
-            positive: "#5BD18B", warning: "#F5A524",
-            areas: AreaPalette(body: "#FF8A4C", business: "#6AA8FF", brain: "#A78BFA", bank: "#5BD18B", being: "#FF9FCB")),
-        typography: ThemeTypography(displayDesign: .serif, italicDisplay: true),
-        shape: ThemeShape(cornerRadius: 18),
-        decorations: ThemeDecorations(
-            pattern: .hearts, patternOpacity: 0.06, patternScale: 1,
-            stickers: [
-                ThemeSticker(id: UUID(uuidString: "6F0C2A10-0000-4000-8000-0000000000A1")!, content: "🎀",
-                             placement: .topTrailing, size: 56, rotation: 12, opacity: 0.95),
-                ThemeSticker(id: UUID(uuidString: "6F0C2A10-0000-4000-8000-0000000000A2")!, content: "✨",
-                             placement: .bottomLeading, size: 32, rotation: -8, opacity: 0.8)
-            ],
-            celebration: .hearts, checkboxStyle: .heart, headerEmoji: "🎀"),
-        copy: ThemeCopy(tagline: "Soft heart, sharp plan.", celebrationMessage: "Every action done. Look at you go.")
+            background: "#FAF6EF", surface: "#F1E9DC", surfaceSecondary: "#E8DDCC", ink: "#1B1511",
+            inkSecondary: "#5C5047", inkTertiary: "#7A6B5E", hairline: "#E0D4C2", hairlineStrong: "#BDAA90",
+            accent: "#3D2A1E", accentHover: "#4F3727", accentPressed: "#2E1F16", accentSoft: "#6B4A35",
+            onAccent: "#FAF6EF", gold: "#CDAE82", goldButton: "#DCC39A", goldDeep: "#A9865B", onGold: "#1B1511",
+            band: "#1B1511", bandAccent: "#3D2A1E", onBand: "#FAF6EF", bandMuted: "#DCC39A",
+            positive: "#3E6B4F", warning: "#8E1F2F", photoOverlay: "#000000A6"),
+        dark: nightPalette(band: "#0C0907", bandAccent: "#2E1F16"),
+        copy: ThemeCopy(tagline: "Slow mornings, sharp plans.")
     )
 
-    public static let midnightGlam = ThemeSpec(
-        id: UUID(uuidString: "6F0C2A10-0000-4000-8000-000000000003")!,
-        name: "Midnight Glam",
-        author: Brand.appName,
-        light: ThemePalette(
-            background: "#F7F5FB", surface: "#FFFFFF", surfaceSecondary: "#EEEAF6", ink: "#16132B",
-            inkSecondary: "#534E70", hairline: "#DEDAEC", accent: "#6D28D9", onAccent: "#FFFFFF",
-            positive: "#15803D", warning: "#B45309", areas: vividAreasLight),
-        dark: ThemePalette(
-            background: "#0D0B1A", surface: "#17142A", surfaceSecondary: "#211D3A", ink: "#F4F1FF",
-            inkSecondary: "#B9B3D9", hairline: "#2E2950", accent: "#E9C46A", onAccent: "#1A1406",
-            positive: "#5BD18B", warning: "#F5A524", areas: vividAreasDark),
-        typography: ThemeTypography(displayDesign: .serif, displayWeight: .heavy),
-        shape: ThemeShape(cornerRadius: 14, cardStyle: .filled),
-        decorations: ThemeDecorations(
-            pattern: .stars, patternOpacity: 0.07, patternScale: 1.2,
-            stickers: [
-                ThemeSticker(id: UUID(uuidString: "6F0C2A10-0000-4000-8000-0000000000B1")!, content: "sf:moon.stars.fill",
-                             placement: .topTrailing, size: 44, rotation: 0, opacity: 0.85)
-            ],
-            celebration: .stars, checkboxStyle: .star, headerEmoji: "✨"),
-        copy: ThemeCopy(tagline: "Main character energy, on schedule.")
-    )
-
-    public static let matchaMorning = ThemeSpec(
-        id: UUID(uuidString: "6F0C2A10-0000-4000-8000-000000000004")!,
-        name: "Matcha Morning",
-        author: Brand.appName,
-        light: ThemePalette(
-            background: "#F5F7F0", surface: "#FFFFFF", surfaceSecondary: "#E9EEDF", ink: "#1B2117",
-            inkSecondary: "#4F5A47", hairline: "#D9E0CC", accent: "#3F7D58", onAccent: "#FFFFFF",
-            positive: "#2E7D4F", warning: "#B45309", areas: vividAreasLight),
-        dark: ThemePalette(
-            background: "#11150F", surface: "#1A2017", surfaceSecondary: "#232B1F", ink: "#EEF3E8",
-            inkSecondary: "#B4C0A8", hairline: "#2F3A29", accent: "#8FD19E", onAccent: "#0E1A11",
-            positive: "#8FD19E", warning: "#F5A524", areas: vividAreasDark),
-        typography: ThemeTypography(displayDesign: .rounded, displayWeight: .semibold, bodyDesign: .rounded),
-        shape: ThemeShape(cornerRadius: 16),
-        decorations: ThemeDecorations(
-            pattern: .dots, patternOpacity: 0.07,
-            stickers: [
-                ThemeSticker(id: UUID(uuidString: "6F0C2A10-0000-4000-8000-0000000000C1")!, content: "🌿",
-                             placement: .topTrailing, size: 44, rotation: -10, opacity: 0.9)
-            ],
-            celebration: .flowers, checkboxStyle: .circle, headerEmoji: "🍵"),
-        copy: ThemeCopy(tagline: "Slow mornings, fast progress.")
-    )
-
-    public static let lavenderHaze = ThemeSpec(
-        id: UUID(uuidString: "6F0C2A10-0000-4000-8000-000000000005")!,
-        name: "Lavender Haze",
-        author: Brand.appName,
-        light: ThemePalette(
-            background: "#F8F5FF", surface: "#FFFFFF", surfaceSecondary: "#EFE8FD", ink: "#1F1830",
-            inkSecondary: "#5A4F73", hairline: "#E3DAF7", accent: "#7C3AED", onAccent: "#FFFFFF",
-            positive: "#2E7D4F", warning: "#B45309", areas: vividAreasLight),
-        dark: ThemePalette(
-            background: "#130F1E", surface: "#1C1729", surfaceSecondary: "#262036", ink: "#F5F0FF",
-            inkSecondary: "#C3B6E2", hairline: "#362D4D", accent: "#C4B5FD", onAccent: "#1B1133",
-            positive: "#5BD18B", warning: "#F5A524", areas: vividAreasDark),
-        typography: ThemeTypography(displayDesign: .serif, italicDisplay: true),
-        shape: ThemeShape(cornerRadius: 20),
-        decorations: ThemeDecorations(
-            pattern: .sparkles, patternOpacity: 0.08,
-            stickers: [
-                ThemeSticker(id: UUID(uuidString: "6F0C2A10-0000-4000-8000-0000000000D1")!, content: "💜",
-                             placement: .topTrailing, size: 40, rotation: 10, opacity: 0.9),
-                ThemeSticker(id: UUID(uuidString: "6F0C2A10-0000-4000-8000-0000000000D2")!, content: "✨",
-                             placement: .bottomTrailing, size: 30, rotation: 0, opacity: 0.8)
-            ],
-            celebration: .sparkles, checkboxStyle: .circle, headerEmoji: "💜"),
-        copy: ThemeCopy(tagline: "Dreamy, but on a deadline.")
-    )
-
-    public static let sunsetCitrus = ThemeSpec(
-        id: UUID(uuidString: "6F0C2A10-0000-4000-8000-000000000006")!,
-        name: "Sunset Citrus",
-        author: Brand.appName,
-        light: ThemePalette(
-            background: "#FFF8F1", surface: "#FFFFFF", surfaceSecondary: "#FDEBDA", ink: "#24140A",
-            inkSecondary: "#6B4A35", hairline: "#F3DCC6", accent: "#C2410C", onAccent: "#FFFFFF",
-            positive: "#2E7D4F", warning: "#9A3412",
-            areas: AreaPalette(body: "#B91C1C", business: "#1C6FD1", brain: "#7048E8", bank: "#2B8A3E", being: "#A86F00")),
-        dark: ThemePalette(
-            background: "#1A110B", surface: "#241811", surfaceSecondary: "#302016", ink: "#FFF3E8",
-            inkSecondary: "#E3C2A6", hairline: "#45301F", accent: "#FF9F5A", onAccent: "#2A1305",
-            positive: "#5BD18B", warning: "#F5A524", areas: vividAreasDark),
-        typography: ThemeTypography(displayDesign: .sansSerif, displayWeight: .black),
-        shape: ThemeShape(cornerRadius: 12),
-        decorations: ThemeDecorations(
-            pattern: .waves, patternOpacity: 0.07,
-            stickers: [
-                ThemeSticker(id: UUID(uuidString: "6F0C2A10-0000-4000-8000-0000000000E1")!, content: "🍊",
-                             placement: .topTrailing, size: 44, rotation: 14, opacity: 0.95)
-            ],
-            celebration: .confetti, checkboxStyle: .circle, headerEmoji: "☀️"),
-        copy: ThemeCopy(tagline: "Golden hour, every hour.")
-    )
-
+    /// Black and cream only, with tan for the rail.
     public static let inkAndPaper = ThemeSpec(
         id: UUID(uuidString: "6F0C2A10-0000-4000-8000-000000000007")!,
         name: "Ink & Paper",
         author: Brand.appName,
         light: ThemePalette(
-            background: "#FFFFFF", surface: "#FFFFFF", surfaceSecondary: "#F3F3F3", ink: "#111111",
-            inkSecondary: "#555555", hairline: "#D6D6D6", accent: "#111111", onAccent: "#FFFFFF",
-            positive: "#2E7D4F", warning: "#9A3412", areas: vividAreasLight),
-        dark: ThemePalette(
-            background: "#0B0B0B", surface: "#151515", surfaceSecondary: "#1F1F1F", ink: "#F5F5F5",
-            inkSecondary: "#A8A8A8", hairline: "#2C2C2C", accent: "#F5F5F5", onAccent: "#0B0B0B",
-            positive: "#5BD18B", warning: "#F5A524", areas: vividAreasDark),
-        typography: ThemeTypography(displayDesign: .serif, displayWeight: .bold, uppercaseLabels: true),
-        shape: ThemeShape(cornerRadius: 4, borderWidth: 1, cardStyle: .flat),
-        decorations: ThemeDecorations(pattern: .grid, patternColor: "#888888", patternOpacity: 0.06,
-                                      celebration: .none, checkboxStyle: .square),
-        copy: ThemeCopy(tagline: "")
+            background: "#F8F5EF", surface: "#EEE8DE", surfaceSecondary: "#E5DDD0", ink: "#111111",
+            inkSecondary: "#4F4A45", inkTertiary: "#6F6860", hairline: "#DAD2C6", hairlineStrong: "#ADA395",
+            accent: "#111111", accentHover: "#2A2725", accentPressed: "#000000", accentSoft: "#3D3936",
+            onAccent: "#F8F5EF", gold: "#C2AE8F", goldButton: "#D6C4A6", goldDeep: "#9C8669", onGold: "#111111",
+            band: "#111111", bandAccent: "#2A2725", onBand: "#F8F5EF", bandMuted: "#D6C4A6",
+            positive: "#3E6B4F", warning: "#8E1F2F", photoOverlay: "#000000A6"),
+        dark: nightPalette(band: "#0A0A0A", bandAccent: "#1F1C1A"),
+        typography: ThemeTypography(displayWeight: .bold),
+        copy: ThemeCopy(tagline: "Write it down. Then do it.")
     )
 
-    public static let `default` = editorial
+    /// Champagne paper with a cognac accent.
+    public static let champagneAndCognac = ThemeSpec(
+        id: UUID(uuidString: "6F0C2A10-0000-4000-8000-000000000011")!,
+        name: "Champagne & Cognac",
+        author: Brand.appName,
+        light: ThemePalette(
+            background: "#FAF4EA", surface: "#F2E7D6", surfaceSecondary: "#EADCC7", ink: "#1C140E",
+            inkSecondary: "#5E4F42", inkTertiary: "#7C6A59", hairline: "#E3D3BC", hairlineStrong: "#C2A985",
+            accent: "#5B2C14", accentHover: "#6E3719", accentPressed: "#46210F", accentSoft: "#8A4A28",
+            onAccent: "#FAF4EA", gold: "#D2B07A", goldButton: "#E0C595", goldDeep: "#A98650", onGold: "#1C140E",
+            band: "#1C140E", bandAccent: "#5B2C14", onBand: "#FAF4EA", bandMuted: "#E0C595",
+            positive: "#3E6B4F", warning: "#8E1F2F", photoOverlay: "#000000A6"),
+        dark: nightPalette(band: "#0C0907", bandAccent: "#3A1C0D"),
+        typography: ThemeTypography(italicDisplay: false),
+        copy: ThemeCopy(tagline: "Grace, on schedule.")
+    )
 
-    public static let presets: [ThemeSpec] = [
-        editorial, blushBow, midnightGlam, matchaMorning, lavenderHaze, sunsetCitrus, inkAndPaper
-    ]
+    public static let `default` = paperAndBurgundy
+
+    public static let presets: [ThemeSpec] = [paperAndBurgundy, linenAndEspresso, inkAndPaper, champagneAndCognac]
 }
 
 // MARK: - Contrast and sanitizing
@@ -202,15 +107,17 @@ extension ThemeSpec {
             func add(_ name: String, _ a: String, _ b: String, _ required: Double) {
                 checks.append(ContrastCheck(appearance: label, name: name, ratio: ColorMath.contrast(a, b), required: required))
             }
-            add("Text on background", p.ink, p.background, 4.5)
-            add("Text on cards", p.ink, p.surface, 4.5)
-            add("Secondary text on background", p.inkSecondary, p.background, 4.5)
-            add("Secondary text on cards", p.inkSecondary, p.surface, 4.5)
-            add("Accent on background", p.accent, p.background, 3)
+            add("Text on paper", p.ink, p.background, 4.5)
+            add("Text on deep paper", p.ink, p.surface, 4.5)
+            add("Secondary text on paper", p.inkSecondary, p.background, 4.5)
+            add("Secondary text on deep paper", p.inkSecondary, p.surface, 4.5)
+            add("Quiet text on paper", p.inkTertiary, p.background, 4.5)
+            add("Accent on paper", p.accent, p.background, 3)
             add("Button text on accent", p.onAccent, p.accent, 4.5)
-            for area in LifeArea.allCases {
-                add("\(area.displayName) color on cards", p.areas[area], p.surface, 3)
-            }
+            add("Text on tan buttons", p.onGold, p.goldButton, 4.5)
+            add("Text on black bands", p.onBand, p.band, 4.5)
+            add("Labels on accent bands", p.bandMuted, p.bandAccent, 3)
+            add("Deep tan numerals on paper", p.goldDeep, p.background, 3)
         }
         return checks
     }
@@ -233,20 +140,10 @@ extension ThemeSpec {
             }
         }
         func palette(_ p: inout ThemePalette, _ f: ThemePalette, _ label: String) {
-            color(&p.background, f.background, "\(label) background")
-            color(&p.surface, f.surface, "\(label) surface")
-            color(&p.surfaceSecondary, f.surfaceSecondary, "\(label) secondary surface")
-            color(&p.ink, f.ink, "\(label) ink")
-            color(&p.inkSecondary, f.inkSecondary, "\(label) secondary ink")
-            color(&p.hairline, f.hairline, "\(label) hairline")
-            color(&p.accent, f.accent, "\(label) accent")
-            color(&p.onAccent, f.onAccent, "\(label) on-accent")
-            color(&p.positive, f.positive, "\(label) positive")
-            color(&p.warning, f.warning, "\(label) warning")
-            for area in LifeArea.allCases {
-                var v = p.areas[area]
-                color(&v, f.areas[area], "\(label) \(area.displayName)")
-                p.areas[area] = v
+            for entry in ThemePalette.keyPaths {
+                var value = p[keyPath: entry.path]
+                color(&value, f[keyPath: entry.path], "\(label) \(entry.label.lowercased())")
+                p[keyPath: entry.path] = value
             }
         }
         func clamp(_ value: inout Double, _ range: ClosedRange<Double>, _ label: String) {

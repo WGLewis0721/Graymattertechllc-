@@ -24,6 +24,7 @@ struct ReviewEditorView: View {
 
     var body: some View {
         ScrollView {
+            if review.kind == .annual { annualHero }
             VStack(alignment: .leading, spacing: theme.space(3)) {
                 SectionHeading(eyebrow: "\(review.kind.displayName) review",
                                title: "\(Formatters.monthDay(review.periodStart)) – \(Formatters.monthDay(review.periodEnd))",
@@ -44,6 +45,29 @@ struct ReviewEditorView: View {
         .sheet(isPresented: $carryOverPresented) {
             CarryOverSheet(plan: plan, fromWeek: review.periodStart)
         }
+    }
+
+    /// The annual review opens like the ready screen: a dark stage, cream serif.
+    private var annualHero: some View {
+        ZStack(alignment: .bottomLeading) {
+            PhotoPanel(name: "ready")
+            theme.photoOverlay
+            VStack(alignment: .leading, spacing: theme.space(1)) {
+                Text("THE YEAR,\nIN REVIEW.")
+                    .font(theme.font(.cover))
+                    .foregroundStyle(theme.photoInk)
+                    .lineSpacing(-6)
+                    .minimumScaleFactor(0.5)
+                Text("Keep what worked. Release the rest, kindly.")
+                    .font(theme.font(.answer))
+                    .foregroundStyle(theme.photoInk.opacity(0.88))
+            }
+            .padding(theme.space(5))
+        }
+        .frame(height: 320)
+        .clipped()
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
     }
 
     private var subtitle: String {
@@ -79,7 +103,7 @@ struct ReviewEditorView: View {
             VStack(alignment: .leading, spacing: theme.space(1)) {
                 GroupLabel(text: "Priorities")
                 ForEach(priorities) { p in
-                    Label(p.title, systemImage: p.isDone ? "checkmark.circle.fill" : "xmark.circle")
+                    Label(p.title, systemImage: p.isDone ? "checkmark.square.fill" : "xmark.square")
                         .foregroundStyle(p.isDone ? theme.positive : theme.inkSecondary)
                 }
                 if priorities.isEmpty { Text("No priorities were set for this week.").foregroundStyle(theme.inkSecondary) }
@@ -150,7 +174,7 @@ struct ReviewEditorView: View {
             VStack(alignment: .leading, spacing: theme.space(1)) {
                 GroupLabel(text: "Objectives")
                 ForEach(objectives.sorted { ($0.month, $0.sortOrder) < ($1.month, $1.sortOrder) }) { o in
-                    Label("\(PlanCalendar.monthName(o.month, short: true)) · \(o.title)", systemImage: o.isDone ? "checkmark.circle.fill" : "circle")
+                    Label("\(PlanCalendar.monthName(o.month, short: true)) · \(o.title)", systemImage: o.isDone ? "checkmark.square.fill" : "square")
                         .font(theme.font(.callout))
                 }
             }
@@ -210,7 +234,7 @@ struct ReviewEditorView: View {
             VStack(alignment: .leading, spacing: theme.space(1)) {
                 GroupLabel(text: "Who you said you'd become")
                 Text(plan.identityStatement.isEmpty ? "No identity statement yet." : plan.identityStatement)
-                    .font(theme.font(.title).italic())
+                    .font(theme.font(.statement))
                     .fixedSize(horizontal: false, vertical: true)
                 EditorialTextField(label: "How true is this now?", text: $review.identityReflection,
                                    placeholder: "Where you grew into it, and where you didn't yet", minLines: 3)
@@ -219,7 +243,7 @@ struct ReviewEditorView: View {
             VStack(alignment: .leading, spacing: theme.space(1)) {
                 GroupLabel(text: "Leaving behind in \(String(plan.year - 1)): did you?")
                 let items = OnboardingAnswers.leavingBehindItems(plan.leavingBehind)
-                if items.isEmpty { Text("Nothing listed in Define.").foregroundStyle(theme.inkSecondary) }
+                if items.isEmpty { Text("Nothing listed in Who I'm Becoming.").foregroundStyle(theme.inkSecondary) }
                 ForEach(items, id: \.self) { item in
                     Toggle(item, isOn: Binding(
                         get: { review.leavingBehindChecked.contains(item) },

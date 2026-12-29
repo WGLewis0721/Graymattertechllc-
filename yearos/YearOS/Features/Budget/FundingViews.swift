@@ -147,7 +147,7 @@ struct AnnualSummarySection: View {
                             .position(by: .value("Series", "Income"))
                     }
                 }
-                .chartForegroundStyleScale(["Cost": theme.accent, "Income": theme.positive])
+                .chartForegroundStyleScale(["Cost": theme.accent, "Income": theme.gold])
                 .frame(height: 200)
                 .accessibilityLabel("Income versus cost by month")
             }

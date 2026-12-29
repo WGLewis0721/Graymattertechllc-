@@ -46,8 +46,7 @@ final class ThemeTests: XCTestCase {
         XCTAssertEqual(theme.light.accent, "#C2185B")
         XCTAssertEqual(theme.light.background, "#FFF0F5")
         XCTAssertEqual(theme.light.ink, ThemeSpec.default.light.ink)
-        XCTAssertEqual(theme.light.areas.being, "#9C27B0")
-        XCTAssertEqual(theme.light.areas.body, ThemeSpec.default.light.areas.body)
+        XCTAssertEqual(theme.light.surface, ThemeSpec.default.light.surface)
         XCTAssertEqual(theme.typography.displayDesign, .rounded)
         XCTAssertEqual(theme.typography.textScale, 1.1, accuracy: 0.0001)
         XCTAssertTrue(theme.typography.italicDisplay)
@@ -61,7 +60,6 @@ final class ThemeTests: XCTestCase {
         XCTAssertEqual(theme.decorations.stickers[0].size, 200)
         XCTAssertEqual(theme.decorations.stickers[1].symbolName, "heart.fill")
         XCTAssertEqual(theme.decorations.celebration, .hearts)
-        XCTAssertEqual(theme.decorations.checkboxStyle, .heart)
         XCTAssertEqual(theme.copy.greeting, "Hi gorgeous")
         // Dark was left out, so it is derived from light.
         XCTAssertNotEqual(theme.dark.accent, ThemeSpec.default.dark.accent)
@@ -114,7 +112,8 @@ final class PromptTests: XCTestCase {
     func testChatThemePromptIsSelfContained() {
         let prompt = CustomizationPrompts.chatThemePrompt(vibe: "Pink and gold with bows", current: .default)
         XCTAssertTrue(prompt.contains("Pink and gold with bows"))
-        XCTAssertTrue(prompt.contains("\"checkboxStyle\""))
+        XCTAssertTrue(prompt.contains("\"bandAccent\""))
+        XCTAssertFalse(prompt.contains("\"checkboxStyle\""))
         XCTAssertTrue(prompt.contains("4.5:1"))
         XCTAssertTrue(prompt.contains(ThemeSpec.default.light.accent))
         XCTAssertTrue(prompt.contains("ONLY the JSON"))

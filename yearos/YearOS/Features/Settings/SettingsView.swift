@@ -1,8 +1,9 @@
 import SwiftData
 import SwiftUI
+import UniformTypeIdentifiers
 import YearOSCore
 
-/// Settings, shown both in the Settings window (⌘,) and inside the sidebar.
+/// Settings, shown both in the Settings window (⌘,) and as a planner page.
 struct SettingsView: View {
     var embedded = false
     @Environment(\.theme) private var theme
@@ -11,12 +12,15 @@ struct SettingsView: View {
         TabView {
             PlanSettingsPane().tabItem { Label("Plans", systemImage: "calendar") }
             AppearanceSettingsPane().tabItem { Label("Appearance", systemImage: "paintpalette") }
+            PhotosSettingsPane().tabItem { Label("Photographs", systemImage: "photo") }
             AISettingsPane().tabItem { Label("AI", systemImage: "sparkles") }
             RemindersSettingsPane().tabItem { Label("Reminders", systemImage: "bell") }
             DataSettingsPane().tabItem { Label("Data", systemImage: "externaldrive") }
         }
-        .padding(embedded ? theme.space(3) : theme.space(1))
-        .frame(maxWidth: embedded ? 900 : .infinity, maxHeight: .infinity, alignment: .top)
+        .padding(embedded ? theme.space(4) : theme.space(1))
+        .frame(maxWidth: embedded ? 960 : .infinity, maxHeight: .infinity, alignment: .top)
+        .scrollContentBackground(.hidden)
+        .background(theme.background)
     }
 }
 
@@ -42,7 +46,7 @@ struct PlanSettingsPane: View {
                     }
                 }
                 Text("To start a new year, use File → New Year Plan. Your identity statement and leaving-behind list carry forward as a starting point.")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .themeFont(.helper).foregroundStyle(.secondary)
             }
             Section("Wording and Today") {
                 Toggle("Word the first prompt as “the person you want to become”", isOn: $neutralWording)
@@ -82,13 +86,13 @@ private struct PlanSettingsRow: View {
     var body: some View {
         HStack {
             VStack(alignment: .leading) {
-                TextField("Title", text: $plan.title).textFieldStyle(.plain).font(.headline)
+                TextField("Title", text: $plan.title).textFieldStyle(.plain).themeFont(.headline)
                 HStack(spacing: 6) {
                     Text(String(plan.year))
-                    if plan.isDemo { Text("Sample data").foregroundStyle(.orange) }
-                    if !plan.isOnboarded { Text("Setup not finished").foregroundStyle(.orange) }
+                    if plan.isDemo { Text("Sample data").foregroundStyle(.secondary) }
+                    if !plan.isOnboarded { Text("Setup not finished").foregroundStyle(.secondary) }
                 }
-                .font(.caption)
+                .themeFont(.helper)
                 .foregroundStyle(.secondary)
             }
             Spacer()
@@ -114,6 +118,7 @@ struct AppearanceSettingsPane: View {
     @AppStorage(Prefs.appearance) private var appearance = AppearanceChoice.system.rawValue
     @AppStorage(Prefs.menuBarExtra) private var menuBarExtra = false
     @AppStorage(Prefs.paperSize) private var paper = PaperSize.letter.rawValue
+    @AppStorage(Prefs.voiceInput) private var voiceInput = true
 
     var body: some View {
         Form {
@@ -124,7 +129,12 @@ struct AppearanceSettingsPane: View {
                 LabeledContent("Theme", value: environment.themeStore.current.name)
                 Button("Open Theme Studio…") { openWindow(id: "theme-studio") }
                 Text("Theme Studio changes colors, fonts, corners, patterns, stickers and the check-off celebration. It can also write a prompt for any AI chat to design a theme for you.")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .themeFont(.helper).foregroundStyle(.secondary)
+            }
+            Section("Voice") {
+                Toggle("Speak your answers during setup", isOn: $voiceInput)
+                Text("Dictation runs on this Mac only. If on-device dictation isn't available for your language, voice input stays off.")
+                    .themeFont(.helper).foregroundStyle(.secondary)
             }
             Section("Menu bar") {
                 Toggle("Show today's actions in the menu bar", isOn: $menuBarExtra)
@@ -136,6 +146,65 @@ struct AppearanceSettingsPane: View {
             }
         }
         .formStyle(.grouped)
+    }
+}
+
+// MARK: - Photographs
+
+/// Replace any onboarding photograph with your own. Replacements stay on this Mac.
+struct PhotosSettingsPane: View {
+    @Environment(\.theme) private var theme
+    @State private var importing: String?
+    @State private var refresh = 0
+
+    var body: some View {
+        Form {
+            Section {
+                Text("Every photograph beside the questions, and behind the cover and the ready screen, can be your own: a vision-board picture, a place you love, a photo of you. The bundled photographs are from Pexels, used under the Pexels license.")
+                    .themeFont(.helper).foregroundStyle(.secondary)
+            }
+            Section("Photographs") {
+                ForEach(OnboardingPhotos.slots, id: \.self) { name in
+                    HStack(spacing: theme.space(1.5)) {
+                        PhotoPanel(name: name)
+                            .frame(width: 72, height: 48)
+                            .id("\(name)-\(refresh)")
+                        Text(label(name))
+                        Spacer()
+                        if OnboardingPhotos.hasOverride(name) {
+                            Button("Restore original") {
+                                OnboardingPhotos.restore(name)
+                                refresh += 1
+                            }
+                        }
+                        Button("Replace…") { importing = name }
+                    }
+                }
+            }
+        }
+        .formStyle(.grouped)
+        .fileImporter(isPresented: Binding(get: { importing != nil }, set: { if !$0 { importing = nil } }),
+                      allowedContentTypes: [.image]) { result in
+            if case .success(let url) = result, let name = importing {
+                OnboardingPhotos.replace(name, with: url)
+                refresh += 1
+            }
+            importing = nil
+        }
+    }
+
+    private func label(_ name: String) -> String {
+        switch name {
+        case "cover": return "Cover"
+        case "ready": return "Ready screen and annual review"
+        default:
+            let number = name.dropFirst().prefix(2)
+            let questions = OnboardingScript.questions(year: 2027, neutralWording: false)
+            if let n = Int(number), let q = questions.first(where: { $0.number == n }) {
+                return "Question \(n) · \(q.section)"
+            }
+            return name
+        }
     }
 }
 
@@ -154,7 +223,7 @@ struct AISettingsPane: View {
                 Toggle("Turn on AI features", isOn: $ai.isEnabled)
                     .accessibilityIdentifier("ai-enabled")
                 Text("Off by default. When off, every AI button is hidden and \(Brand.appName) works exactly the same: everything AI drafts can be done by hand.")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .themeFont(.helper).foregroundStyle(.secondary)
             }
             Section("Provider") {
                 Picker("Provider", selection: $ai.provider) {
@@ -188,19 +257,19 @@ struct AISettingsPane: View {
                         }
                     }
                     .disabled(!ai.hasKey || !ai.isEnabled || isTesting)
-                    Text(status).font(.caption).foregroundStyle(.secondary)
+                    Text(status).themeFont(.helper).foregroundStyle(.secondary)
                 }
             }
             Section("What leaves your Mac") {
                 Text("Only when you press an AI button, \(Brand.appName) sends the prompt shown in the preview, directly from this Mac to \(ai.provider.host) using your own key. There is no \(Brand.appName) server. Your key is stored in the macOS Keychain, never in preferences, never logged and never included in exports. Replies come back as drafts you accept, edit or discard item by item.")
-                    .font(.callout)
+                    .themeFont(.callout)
                     .fixedSize(horizontal: false, vertical: true)
                 Toggle("Show the prompt before every request", isOn: Binding(
                     get: { !ai.disclosureAccepted }, set: { ai.disclosureAccepted = !$0 }
                 ))
                 if ai.provider == .anthropic {
                     Text("The default Claude model needs an Anthropic account with standard (30-day) data retention. Change the model above if your organization uses zero data retention.")
-                        .font(.caption).foregroundStyle(.secondary)
+                        .themeFont(.helper).foregroundStyle(.secondary)
                 }
             }
         }
@@ -237,8 +306,8 @@ struct RemindersSettingsPane: View {
                     timePicker($weeklyMinutes)
                 }
                 Text("The morning reminder can mark today's top action done right from the notification. Reminders are scheduled on this Mac only.")
-                    .font(.caption).foregroundStyle(.secondary)
-                if !permissionNote.isEmpty { Text(permissionNote).font(.caption).foregroundStyle(.orange) }
+                    .themeFont(.helper).foregroundStyle(.secondary)
+                if !permissionNote.isEmpty { Text(permissionNote).themeFont(.helper).foregroundStyle(.secondary) }
             }
             Section("Calendar") {
                 Toggle("Show calendar events beside actions", isOn: $calendar.isEnabled)
@@ -246,16 +315,16 @@ struct RemindersSettingsPane: View {
                     .disabled(!calendar.isEnabled)
                 if calendar.isEnabled && !calendar.hasAccess {
                     HStack {
-                        Text("\(Brand.appName) needs permission to read your calendars.").font(.caption)
+                        Text("\(Brand.appName) needs permission to read your calendars.").themeFont(.helper)
                         Button("Allow…") { Task { @MainActor in _ = await calendar.requestAccess() } }
                         Button("Open Privacy Settings") { calendar.openPrivacySettings() }.buttonStyle(.link)
                     }
                 }
-                Text("Off by default. Events are read on this Mac and never stored or sent anywhere.").font(.caption).foregroundStyle(.secondary)
+                Text("Off by default. Events are read on this Mac and never stored or sent anywhere.").themeFont(.helper).foregroundStyle(.secondary)
             }
             Section("Widgets") {
                 Text("Add the Today and Weekly Priorities widgets from the desktop or Notification Center (right-click the desktop → Edit Widgets). Widgets need the app signed with your Apple Developer team; see the README.")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .themeFont(.helper).foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)

@@ -96,8 +96,8 @@ struct ThemeStudioView: View {
                 ThemePreview()
                     .themed(environment.themeStore.current)
                     .environment(\.colorScheme, previewDark ? .dark : .light)
-                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(theme.hairline))
+                    .clipShape(Rectangle())
+                    .overlay(Rectangle().strokeBorder(theme.hairline))
                 ContrastSummary(dark: previewDark)
             }
             .padding(theme.space(2))
@@ -123,11 +123,11 @@ struct AskAIThemePanel: View {
     var body: some View {
         VStack(alignment: .leading, spacing: theme.space(2.5)) {
             VStack(alignment: .leading, spacing: theme.space(1)) {
-                Text("Describe the look you want").font(theme.font(.title))
-                Text("Anything goes: “soft pink and gold with bows and sparkles”, “like a Parisian stationery shop”, “dark mode with neon accents and stars”.")
+                Text("Describe the look you want").font(theme.font(.sectionTitle))
+                Text("Anything goes: “warm ivory and champagne gold”, “like a Parisian stationery shop”, “after dark, oxblood and brass”. Any color you love is fair game.")
                     .font(theme.font(.callout)).foregroundStyle(theme.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
-                TextField("Your vibe", text: $vibe, prompt: Text("Blush pink, cream and gold. Hearts in the background, bow stickers, a pretty serif."), axis: .vertical)
+                TextField("Your vibe", text: $vibe, prompt: Text("Ivory paper, espresso ink, a touch of gold. A fashion-magazine serif."), axis: .vertical)
                     .lineLimit(3...6)
                     .textFieldStyle(.roundedBorder)
                     .accessibilityIdentifier("studio-vibe")
@@ -150,9 +150,9 @@ struct AskAIThemePanel: View {
             step(2, "Paste the reply", "Paste the AI's whole answer below. Extra words around the JSON are fine.") {
                 VStack(alignment: .leading, spacing: theme.space(1)) {
                     TextEditor(text: $reply)
-                        .font(.system(.caption, design: .monospaced))
+                        .themeFont(.helper).monospaced()
                         .frame(minHeight: 140)
-                        .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(theme.hairline))
+                        .overlay(Rectangle().strokeBorder(theme.hairline))
                         .accessibilityLabel("AI reply")
                         .accessibilityIdentifier("studio-reply")
                     HStack {
@@ -187,7 +187,7 @@ struct AskAIThemePanel: View {
 
             Divider()
             VStack(alignment: .leading, spacing: theme.space(1)) {
-                Text("Bigger changes, like new screens or fields").font(theme.font(.title))
+                Text("Bigger changes, like new screens or fields").font(theme.font(.sectionTitle))
                 Text("Themes cover colors, fonts, corners, patterns, stickers and celebrations. To change how the app works, open the source folder in a coding agent (Claude Code, Codex, Cursor or similar) and give it this prompt. It points the agent at the project's AGENTS.md guide so changes stay safe.")
                     .font(theme.font(.callout)).foregroundStyle(theme.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -310,32 +310,32 @@ private struct ThemeSwatch: View {
     var spec: ThemeSpec
     var isCurrent: Bool
     var action: () -> Void
+    @Environment(\.theme) private var theme
 
     var body: some View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: 6) {
-                ZStack(alignment: .topTrailing) {
-                    RoundedRectangle(cornerRadius: CGFloat(spec.shape.cornerRadius) / 2 + 4)
-                        .fill(Color(hex: spec.light.background))
-                        .frame(height: 64)
-                        .overlay(alignment: .bottomLeading) {
-                            HStack(spacing: 4) {
-                                Circle().fill(Color(hex: spec.light.accent)).frame(width: 18, height: 18)
-                                ForEach(LifeArea.allCases) { area in
-                                    Circle().fill(Color(hex: spec.light.areas[area])).frame(width: 9, height: 9)
-                                }
+                // style-audit: allow — a swatch draws the theme's own colors.
+                Rectangle()
+                    .fill(Color(hex: spec.light.background)) // style-audit: allow
+                    .frame(height: 64)
+                    .overlay(alignment: .bottomLeading) {
+                        HStack(spacing: 0) {
+                            ForEach([spec.light.band, spec.light.accent, spec.light.gold, spec.light.surface], id: \.self) { hex in
+                                Rectangle().fill(Color(hex: hex)).frame(width: 22, height: 14) // style-audit: allow
                             }
-                            .padding(8)
                         }
-                    if let sticker = spec.decorations.stickers.first, sticker.symbolName == nil {
-                        Text(sticker.content).font(.system(size: 20)).padding(6)
+                        .padding(8)
                     }
-                }
-                Text(spec.name).font(.callout.weight(.semibold)).foregroundStyle(.primary)
+                    .overlay(Rectangle().strokeBorder(theme.hairline, lineWidth: 1))
+                Text(spec.name)
+                    .font(theme.font(.label))
+                    .foregroundStyle(theme.ink)
             }
             .padding(8)
-            .background(RoundedRectangle(cornerRadius: 10).strokeBorder(isCurrent ? Color(hex: spec.light.accent) : Color.secondary.opacity(0.3),
-                                                                        lineWidth: isCurrent ? 2 : 1))
+            .overlay(alignment: .bottom) {
+                Rectangle().fill(isCurrent ? theme.gold : Color.clear).frame(height: 2)
+            }
         }
         .buttonStyle(.plain)
         .accessibilityLabel("\(spec.name) theme\(isCurrent ? ", current" : "")")
@@ -356,7 +356,7 @@ struct ContrastSummary: View {
             VStack(alignment: .leading, spacing: 3) {
                 ForEach(checks) { check in
                     HStack {
-                        Image(systemName: check.passes ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
+                        Image(systemName: check.passes ? "checkmark" : "exclamationmark.triangle")
                             .foregroundStyle(check.passes ? theme.positive : theme.warning)
                         Text(check.name)
                         Spacer()

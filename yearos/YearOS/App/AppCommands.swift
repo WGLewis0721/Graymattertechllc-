@@ -66,7 +66,7 @@ struct YearOSCommands: Commands {
                 .keyboardShortcut("t", modifiers: [.command, .option])
             Button("Focus Mode") {
                 coordinator?.executeMode = .day
-                coordinator?.selection = .execute
+                coordinator?.selection = .section(.monthlyPages)
                 coordinator?.isFocusModeActive = true
             }
             .keyboardShortcut("f", modifiers: [.command, .shift])
@@ -75,18 +75,41 @@ struct YearOSCommands: Commands {
         }
 
         CommandMenu("Go") {
-            ForEach(SidebarItem.allCases) { item in
-                if let key = item.shortcut {
-                    Button(item.title) { coordinator?.show(item) }
-                        .keyboardShortcut(key)
-                        .disabled(coordinator?.hasPlan != true)
-                } else {
-                    Button(item.title) { coordinator?.show(item) }
-                        .keyboardShortcut(",", modifiers: [.command, .shift])
+            Button("Today") { coordinator?.show(.today) }
+                .keyboardShortcut("1")
+                .disabled(coordinator?.hasPlan != true)
+            Button("Contents") { coordinator?.show(.contents) }
+                .keyboardShortcut("2")
+                .disabled(coordinator?.hasPlan != true)
+            Button("Annual Goals") { coordinator?.show(.annualGoals) }
+                .keyboardShortcut("3")
+                .disabled(coordinator?.hasPlan != true)
+            Button("Monthly Pages") { coordinator?.show(.monthlyPages) }
+                .keyboardShortcut("4")
+                .disabled(coordinator?.hasPlan != true)
+            Button("Monthly Breakdown") { coordinator?.show(.monthlyBreakdown) }
+                .keyboardShortcut("5")
+                .disabled(coordinator?.hasPlan != true)
+            Button("Reviews") { coordinator?.show(.weeklyMonthlyReviews) }
+                .keyboardShortcut("6")
+                .disabled(coordinator?.hasPlan != true)
+            Menu("Every Section") {
+                ForEach(PlannerSection.allCases) { section in
+                    Button("\(section.numberLabel)  \(section.title)") { coordinator?.show(section) }
                         .disabled(coordinator?.hasPlan != true)
                 }
             }
             Divider()
+            Button("Previous Section") { coordinator?.step(-1) }
+                .keyboardShortcut("[", modifiers: [.command, .option])
+                .disabled(coordinator?.hasPlan != true)
+            Button("Next Section") { coordinator?.step(1) }
+                .keyboardShortcut("]", modifiers: [.command, .option])
+                .disabled(coordinator?.hasPlan != true)
+            Divider()
+            Button("Settings") { coordinator?.show(.settings) }
+                .keyboardShortcut(",", modifiers: [.command, .shift])
+                .disabled(coordinator?.hasPlan != true)
             Button("Today's Date") {
                 coordinator?.focusDate = AppCalendar.today
             }

@@ -1,0 +1,26 @@
+{
+  "name": "After Hours",
+  "author": "YearOS",
+  "light": {
+    "background": "#F5EFE6", "surface": "#ECE2D3", "surfaceSecondary": "#E3D6C3",
+    "ink": "#150F0C", "inkSecondary": "#564A41", "inkTertiary": "#74665A",
+    "hairline": "#D8CAB5", "hairlineStrong": "#B3A086",
+    "accent": "#3E0A14", "accentHover": "#521220", "accentPressed": "#2E070F", "accentSoft": "#6E1E2E",
+    "onAccent": "#F5EFE6", "gold": "#C4A273", "goldButton": "#D6B98C", "goldDeep": "#A07C4F", "onGold": "#150F0C",
+    "band": "#150F0C", "bandAccent": "#3E0A14", "onBand": "#F5EFE6", "bandMuted": "#D6B98C",
+    "positive": "#3E6B4F", "warning": "#8E1F2F", "photoOverlay": "#000000B3"
+  },
+  "dark": {
+    "background": "#100C0A", "surface": "#1A1410", "surfaceSecondary": "#231B15",
+    "ink": "#F5EFE6", "inkSecondary": "#C9B5A2", "inkTertiary": "#9A8776",
+    "hairline": "#362A21", "hairlineStrong": "#574636",
+    "accent": "#D6B98C", "accentHover": "#E2C9A2", "accentPressed": "#C4A273", "accentSoft": "#D6B98C",
+    "onAccent": "#150F0C", "gold": "#D6B98C", "goldButton": "#D6B98C", "goldDeep": "#C4A273", "onGold": "#150F0C",
+    "band": "#080605", "bandAccent": "#33080F", "onBand": "#F5EFE6", "bandMuted": "#D6B98C",
+    "positive": "#7FA88C", "warning": "#D46A78", "photoOverlay": "#000000C7"
+  },
+  "typography": { "displayDesign": "serif", "displayWeight": "semibold", "bodyDesign": "sansSerif", "uppercaseLabels": false },
+  "shape": { "cornerRadius": 0, "borderWidth": 1, "cardStyle": "flat", "density": "regular" },
+  "decorations": { "pattern": "none", "celebration": "none" },
+  "copy": { "tagline": "The quiet part of ambition." }
+}

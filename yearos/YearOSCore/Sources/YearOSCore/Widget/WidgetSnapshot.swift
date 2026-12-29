@@ -81,7 +81,7 @@ public struct WidgetSnapshot: Codable, Sendable, Equatable {
                 Priority(id: UUID(), title: "Move my body 4 times", area: .body, linkedDone: 2, linkedTotal: 4, isDone: false)
             ],
             accentHex: ThemeSpec.default.light.accent,
-            areaHex: Dictionary(uniqueKeysWithValues: LifeArea.allCases.map { ($0.rawValue, ThemeSpec.default.light.areas[$0]) })
+            areaHex: [:]
         )
     }
 

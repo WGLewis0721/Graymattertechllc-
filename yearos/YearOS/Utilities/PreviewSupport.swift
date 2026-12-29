@@ -39,11 +39,11 @@ struct PreviewHost<Content: View>: View {
 }
 
 #Preview("Define") {
-    PreviewHost { plan in DefineView(plan: plan) }
+    PreviewHost { plan in IdentityPage(plan: plan) }
 }
 
 #Preview("Build") {
-    PreviewHost { plan in BuildView(plan: plan) }
+    PreviewHost { plan in AnnualGoalsPage(plan: plan) }
 }
 
 #Preview("Budget") {
@@ -52,7 +52,7 @@ struct PreviewHost<Content: View>: View {
 
 #Preview("Theme preview") {
     ThemePreview()
-        .themed(.blushBow)
+        .themed(.paperAndBurgundy)
         .frame(width: 460, height: 620)
 }
 #endif

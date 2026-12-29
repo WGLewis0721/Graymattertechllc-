@@ -64,7 +64,7 @@ struct ActionRow: View {
                 Text(Formatters.minutes(minutes)).font(theme.font(.caption)).foregroundStyle(theme.inkSecondary)
             }
             if action.isRecurring {
-                Image(systemName: "repeat").font(.caption).foregroundStyle(theme.inkSecondary)
+                Image(systemName: "repeat").themeFont(.helper).foregroundStyle(theme.inkSecondary)
                     .accessibilityLabel("Repeats")
             }
             if let priority = action.linkedPriority {
@@ -74,7 +74,7 @@ struct ActionRow: View {
                 Text(action.status.displayName).font(theme.font(.caption)).foregroundStyle(theme.warning)
             }
             if action.calendarEventID != nil {
-                Image(systemName: "calendar.badge.checkmark").font(.caption).foregroundStyle(theme.inkSecondary)
+                Image(systemName: "calendar.badge.checkmark").themeFont(.helper).foregroundStyle(theme.inkSecondary)
                     .accessibilityLabel("On your calendar")
             }
         }

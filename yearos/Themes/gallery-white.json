@@ -1,0 +1,17 @@
+{
+  "name": "Gallery White",
+  "author": "YearOS",
+  "light": {
+    "background": "#FBF9F5", "surface": "#F1ECE4", "surfaceSecondary": "#E8E1D6",
+    "ink": "#121010", "inkSecondary": "#524B46", "inkTertiary": "#716861",
+    "hairline": "#E2DBD0", "hairlineStrong": "#B7AC9D",
+    "accent": "#121010", "accentHover": "#2B2725", "accentPressed": "#000000", "accentSoft": "#3A3532",
+    "onAccent": "#FBF9F5", "gold": "#C9B08A", "goldButton": "#D9C3A0", "goldDeep": "#A08560", "onGold": "#121010",
+    "band": "#121010", "bandAccent": "#4A0E18", "onBand": "#FBF9F5", "bandMuted": "#D9C3A0",
+    "positive": "#3E6B4F", "warning": "#8E1F2F", "photoOverlay": "#000000A6"
+  },
+  "typography": { "displayDesign": "serif", "displayWeight": "bold", "bodyDesign": "sansSerif", "uppercaseLabels": false },
+  "shape": { "cornerRadius": 0, "borderWidth": 1, "cardStyle": "flat", "density": "airy" },
+  "decorations": { "pattern": "none", "celebration": "none" },
+  "copy": { "tagline": "Hang the year on the wall." }
+}

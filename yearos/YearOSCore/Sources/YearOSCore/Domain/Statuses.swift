@@ -39,10 +39,10 @@ public enum GoalStatus: String, CaseIterable, Codable, Sendable {
 
     public var symbol: String {
         switch self {
-        case .notStarted: "circle"
-        case .inProgress: "circle.lefthalf.filled"
-        case .done: "checkmark.circle.fill"
-        case .dropped: "xmark.circle"
+        case .notStarted: "square"
+        case .inProgress: "square.lefthalf.filled"
+        case .done: "checkmark.square.fill"
+        case .dropped: "xmark.square"
         }
     }
 

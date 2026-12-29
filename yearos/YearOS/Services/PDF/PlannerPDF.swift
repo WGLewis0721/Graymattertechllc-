@@ -4,30 +4,38 @@ import SwiftUI
 import YearOSCore
 
 /// Which parts of the planner go into a PDF.
-enum PlannerSection: String, CaseIterable, Identifiable {
-    case cover, define, annual, quarterly, monthly, budget, reviews
+enum PrintSection: String, CaseIterable, Identifiable {
+    case cover, identity, annual, tuesday, pillars, quarterly, monthly, budget, reviews
     var id: String { rawValue }
     var title: String {
         switch self {
         case .cover: "Cover"
-        case .define: "Define"
+        case .identity: "Who I'm becoming"
         case .annual: "Annual goals"
-        case .quarterly: "Quarterly goals"
-        case .monthly: "Monthly calendars"
-        case .budget: "Budget"
+        case .tuesday: "An ordinary Tuesday"
+        case .pillars: "Six pillars"
+        case .quarterly: "Four quarters"
+        case .monthly: "Monthly pages"
+        case .budget: "The price tag and funding"
         case .reviews: "Reviews"
         }
     }
 
-    /// The sections that make up the printout of one app section.
-    static func forPrinting(_ section: AppSectionID) -> [PlannerSection] {
-        switch section {
-        case .today, .execute: [.monthly]
-        case .define: [.define]
-        case .build: [.annual, .quarterly]
-        case .budget: [.budget]
-        case .review: [.reviews]
-        case .settings: allCases
+    /// The printout of one planner page.
+    static func forPrinting(_ page: PlannerPage) -> [PrintSection] {
+        switch page {
+        case .today, .contents, .settings: return allCases
+        case .section(let s):
+            switch s {
+            case .identity: return [.identity]
+            case .annualGoals: return [.annual]
+            case .ordinaryTuesday: return [.tuesday]
+            case .body, .business, .brand, .brain, .bank, .being: return [.pillars]
+            case .fourQuarters: return [.quarterly]
+            case .monthlyPages: return [.monthly]
+            case .priceTag, .monthlyBreakdown, .fundingStrategy: return [.budget]
+            case .weeklyMonthlyReviews, .quarterlyAnnualReviews: return [.reviews]
+            }
         }
     }
 }
@@ -38,7 +46,7 @@ enum PlannerSection: String, CaseIterable, Identifiable {
 @MainActor
 enum PlannerPDF {
     static func render(plan: YearPlan, theme: ThemeSpec, paper: PaperSize,
-                       sections: [PlannerSection] = PlannerSection.allCases, headerSection: String? = nil) -> Data {
+                       sections: [PrintSection] = PrintSection.allCases, headerSection: String? = nil) -> Data {
         let resolved = ResolvedTheme(spec: theme, isDark: false)
         let pages = PDFPageFactory(plan: plan, theme: resolved, paper: paper, headerSection: headerSection).pages(for: sections)
         let data = NSMutableData()
@@ -81,7 +89,7 @@ enum PlannerPDF {
     }
 
     /// Prints the given sections with the system print panel.
-    static func print(plan: YearPlan, theme: ThemeSpec, paper: PaperSize, sections: [PlannerSection], headerSection: String) {
+    static func print(plan: YearPlan, theme: ThemeSpec, paper: PaperSize, sections: [PrintSection], headerSection: String) {
         let data = render(plan: plan, theme: theme, paper: paper, sections: sections, headerSection: headerSection)
         guard let document = PDFDocument(data: data) else { return }
         let info = NSPrintInfo.shared.copy() as? NSPrintInfo ?? NSPrintInfo.shared

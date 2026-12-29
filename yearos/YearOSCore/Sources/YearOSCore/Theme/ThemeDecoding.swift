@@ -54,45 +54,37 @@ func lenientEnumMatch<T: RawRepresentable>(_ type: T.Type, _ squashed: String) -
 }
 
 /// Every field optional, so a partial palette can be laid over a full one.
+/// Unknown keys (such as the `areas` colors of older themes) are ignored.
 struct PartialPalette: Decodable {
-    var background: String?
-    var surface: String?
-    var surfaceSecondary: String?
-    var ink: String?
-    var inkSecondary: String?
-    var hairline: String?
-    var accent: String?
-    var onAccent: String?
-    var positive: String?
-    var warning: String?
-    var areas: PartialAreas?
+    var values: [String: String] = [:]
 
-    struct PartialAreas: Decodable {
-        var body: String?
-        var business: String?
-        var brain: String?
-        var bank: String?
-        var being: String?
+    private struct AnyKey: CodingKey {
+        var stringValue: String
+        var intValue: Int? { nil }
+        init?(stringValue: String) { self.stringValue = stringValue }
+        init?(intValue: Int) { nil }
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: AnyKey.self)
+        for key in c.allKeys {
+            if let value = try? c.decode(String.self, forKey: key) {
+                values[key.stringValue] = value
+            }
+        }
     }
 
     func laid(over base: ThemePalette) -> ThemePalette {
         var p = base
-        p.background = background ?? p.background
-        p.surface = surface ?? p.surface
-        p.surfaceSecondary = surfaceSecondary ?? p.surfaceSecondary
-        p.ink = ink ?? p.ink
-        p.inkSecondary = inkSecondary ?? p.inkSecondary
-        p.hairline = hairline ?? p.hairline
-        p.accent = accent ?? p.accent
-        p.onAccent = onAccent ?? p.onAccent
-        p.positive = positive ?? p.positive
-        p.warning = warning ?? p.warning
-        if let areas {
-            p.areas.body = areas.body ?? p.areas.body
-            p.areas.business = areas.business ?? p.areas.business
-            p.areas.brain = areas.brain ?? p.areas.brain
-            p.areas.bank = areas.bank ?? p.areas.bank
-            p.areas.being = areas.being ?? p.areas.being
+        for entry in ThemePalette.keyPaths {
+            if let value = values[entry.key] { p[keyPath: entry.path] = value }
+        }
+        // Older themes only named an accent: keep its hover and pressed states in step.
+        if let accent = values["accent"], ColorMath.isValidHex(accent) {
+            if values["accentHover"] == nil { p.accentHover = ColorMath.lighten(accent, by: 0.12) }
+            if values["accentPressed"] == nil { p.accentPressed = ColorMath.darken(accent, by: 0.12) }
+            if values["accentSoft"] == nil { p.accentSoft = ColorMath.lighten(accent, by: 0.25) }
+            if values["bandAccent"] == nil { p.bandAccent = accent }
         }
         return p
     }
@@ -142,17 +134,23 @@ extension ThemeSpec {
         try c.encode(copy, forKey: .copy)
     }
 
-    /// A dark palette built from a light one: the default dark surfaces with
-    /// the light theme's accent and area colors brightened.
+    /// A dark palette built from a light one: the default dark paper with the
+    /// light theme's tan as the accent, so buttons and checks stay visible.
     public static func derivedDark(from light: ThemePalette) -> ThemePalette {
         var dark = ThemeSpec.default.dark
-        if ColorMath.isValidHex(light.accent) {
-            let accent = ColorMath.lighten(light.accent, by: 0.3)
-            dark.accent = accent
-            dark.onAccent = ColorMath.readableInk(on: accent)
+        if ColorMath.isValidHex(light.gold) {
+            let tan = ColorMath.lighten(light.gold, by: 0.15)
+            dark.accent = tan
+            dark.accentHover = ColorMath.lighten(tan, by: 0.12)
+            dark.accentPressed = light.gold
+            dark.accentSoft = tan
+            dark.onAccent = ColorMath.readableInk(on: tan)
+            dark.gold = tan
+            dark.goldButton = tan
+            dark.bandMuted = tan
         }
-        for area in LifeArea.allCases where ColorMath.isValidHex(light.areas[area]) {
-            dark.areas[area] = ColorMath.lighten(light.areas[area], by: 0.3)
+        if ColorMath.isValidHex(light.accent) {
+            dark.bandAccent = ColorMath.darken(light.accent, by: 0.2)
         }
         return dark
     }
@@ -196,7 +194,7 @@ extension ThemeShape {
 
 extension ThemeDecorations {
     private enum Keys: String, CodingKey {
-        case pattern, patternColor, patternOpacity, patternScale, stickers, celebration, checkboxStyle, headerEmoji
+        case pattern, patternColor, patternOpacity, patternScale, stickers, celebration, headerEmoji
     }
 
     public init(from decoder: Decoder) throws {
@@ -219,7 +217,6 @@ extension ThemeDecorations {
             patternScale: c.lenientDouble(.patternScale, d.patternScale),
             stickers: stickers,
             celebration: c.lenientEnum(CelebrationChoice.self, .celebration, d.celebration),
-            checkboxStyle: c.lenientEnum(CheckboxStyle.self, .checkboxStyle, d.checkboxStyle),
             headerEmoji: c.lenient(String.self, .headerEmoji, d.headerEmoji)
         )
     }

@@ -12,8 +12,34 @@ public struct PlanDraft: Codable, Sendable, Hashable {
     public var dailyActions: [ActionDraft] = []
     public var budgetItems: [BudgetDraft] = []
     public var fundingSources: [FundingDraft] = []
+    /// Each pillar's current reality, December target and standard.
+    public var pillars: [PillarDraft] = []
+    /// The ideal ordinary day.
+    public var ordinaryDay = OrdinaryDay()
+    /// What has been standing in the way, one item per line.
+    public var standing: [String] = []
 
     public init() {}
+
+    private enum CodingKeys: String, CodingKey {
+        case headlineGoals, areaGoals, quarterlyGoals, monthlyObjectives, weeklyPriorities, dailyActions,
+             budgetItems, fundingSources, pillars, ordinaryDay, standing
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        headlineGoals = try c.decodeIfPresent([GoalDraft].self, forKey: .headlineGoals) ?? []
+        areaGoals = try c.decodeIfPresent([GoalDraft].self, forKey: .areaGoals) ?? []
+        quarterlyGoals = try c.decodeIfPresent([GoalDraft].self, forKey: .quarterlyGoals) ?? []
+        monthlyObjectives = try c.decodeIfPresent([ObjectiveDraft].self, forKey: .monthlyObjectives) ?? []
+        weeklyPriorities = try c.decodeIfPresent([PriorityDraft].self, forKey: .weeklyPriorities) ?? []
+        dailyActions = try c.decodeIfPresent([ActionDraft].self, forKey: .dailyActions) ?? []
+        budgetItems = try c.decodeIfPresent([BudgetDraft].self, forKey: .budgetItems) ?? []
+        fundingSources = try c.decodeIfPresent([FundingDraft].self, forKey: .fundingSources) ?? []
+        pillars = try c.decodeIfPresent([PillarDraft].self, forKey: .pillars) ?? []
+        ordinaryDay = try c.decodeIfPresent(OrdinaryDay.self, forKey: .ordinaryDay) ?? OrdinaryDay()
+        standing = try c.decodeIfPresent([String].self, forKey: .standing) ?? []
+    }
 
     public var allGoals: [GoalDraft] { headlineGoals + areaGoals + quarterlyGoals }
 
@@ -170,5 +196,21 @@ public struct FundingDraft: Codable, Sendable, Hashable, Identifiable {
         self.notes = notes
         self.goalID = goalID
         self.sortOrder = sortOrder
+    }
+}
+
+/// One pillar's page: where it stands now, where it will be on December 31, and the standard kept daily.
+public struct PillarDraft: Codable, Sendable, Hashable, Identifiable {
+    public var area: LifeArea
+    public var now: String
+    public var target: String
+    public var standard: String
+    public var id: String { area.rawValue }
+
+    public init(area: LifeArea, now: String = "", target: String = "", standard: String = "") {
+        self.area = area
+        self.now = now
+        self.target = target
+        self.standard = standard
     }
 }

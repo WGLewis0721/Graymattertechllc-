@@ -147,6 +147,9 @@ final class YearPlan {
         a.sleep = routineSleep
         a.careerGoals = careerGoals
         a.revenueTarget = revenueTarget
+        for key in AnswerKey.extraKeys {
+            if let text = answer(for: key)?.answerText { a.extra[key] = text }
+        }
         return a
     }
 

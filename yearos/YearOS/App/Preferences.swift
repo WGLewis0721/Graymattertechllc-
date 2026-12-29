@@ -25,6 +25,8 @@ enum Prefs {
     static let calendarCreateEvents = "calendarCreateEvents"
     static let paperSize = "pdfPaperSize"
     static let lastEndOfDayPrompt = "lastEndOfDayPrompt"
+    /// "Speak your answer" on the onboarding questions.
+    static let voiceInput = "voiceInputEnabled"
 
     /// The defaults the app reads and writes. UI tests swap in a private
     /// suite so they never touch the user's real settings.

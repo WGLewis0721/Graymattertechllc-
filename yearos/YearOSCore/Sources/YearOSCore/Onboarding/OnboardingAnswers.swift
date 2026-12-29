@@ -15,8 +15,75 @@ public struct OnboardingAnswers: Codable, Sendable, Hashable {
     public var sleep: String = ""
     public var careerGoals: String = ""
     public var revenueTarget: Decimal?
+    /// Answers to the questions added with the twenty-question script, by `AnswerKey`.
+    public var extra: [String: String] = [:]
 
     public init() {}
+
+    private enum CodingKeys: String, CodingKey {
+        case identity, fiveBiggest, spiritual, mental, physical, emotional, leavingBehind, health, fitness,
+             nutrition, sleep, careerGoals, revenueTarget, extra
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        identity = try c.decodeIfPresent(String.self, forKey: .identity) ?? ""
+        fiveBiggest = try c.decodeIfPresent([String].self, forKey: .fiveBiggest) ?? Array(repeating: "", count: 5)
+        spiritual = try c.decodeIfPresent(String.self, forKey: .spiritual) ?? ""
+        mental = try c.decodeIfPresent(String.self, forKey: .mental) ?? ""
+        physical = try c.decodeIfPresent(String.self, forKey: .physical) ?? ""
+        emotional = try c.decodeIfPresent(String.self, forKey: .emotional) ?? ""
+        leavingBehind = try c.decodeIfPresent(String.self, forKey: .leavingBehind) ?? ""
+        health = try c.decodeIfPresent(String.self, forKey: .health) ?? ""
+        fitness = try c.decodeIfPresent(String.self, forKey: .fitness) ?? ""
+        nutrition = try c.decodeIfPresent(String.self, forKey: .nutrition) ?? ""
+        sleep = try c.decodeIfPresent(String.self, forKey: .sleep) ?? ""
+        careerGoals = try c.decodeIfPresent(String.self, forKey: .careerGoals) ?? ""
+        revenueTarget = try c.decodeIfPresent(Decimal.self, forKey: .revenueTarget)
+        extra = try c.decodeIfPresent([String: String].self, forKey: .extra) ?? [:]
+    }
+
+    /// Question 2 as one text, one accomplishment per line.
+    public var fiveBiggestText: String {
+        get {
+            var lines = fiveBiggest
+            while let last = lines.last, last.trimmingCharacters(in: .whitespaces).isEmpty { lines.removeLast() }
+            return lines.joined(separator: "\n")
+        }
+        set {
+            var lines = newValue.components(separatedBy: "\n")
+            if lines.count > 5 {
+                // Keep every word: extra lines join the fifth accomplishment.
+                let rest = lines[4...].map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+                lines = Array(lines[0..<4]) + [rest.joined(separator: "; ")]
+            }
+            while lines.count < 5 { lines.append("") }
+            fiveBiggest = lines
+        }
+    }
+
+    /// Question 12's text, falling back to the four routine answers of the earlier script.
+    public var routineText: String {
+        let current = extra[AnswerKey.routine] ?? ""
+        if !current.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return current }
+        let legacy: [(String, String)] = [("Health", health), ("Fitness", fitness), ("Nutrition", nutrition), ("Sleep", sleep)]
+        return legacy.filter { !$0.1.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+            .map { "\($0.0): \($0.1)" }
+            .joined(separator: "\n")
+    }
+
+    /// Fills the new questions from answers saved by the earlier script, so
+    /// nothing written before is lost. Questions with no earlier answer stay empty.
+    public func migratedToTwentyQuestions() -> OnboardingAnswers {
+        var next = self
+        if (next.extra[AnswerKey.routine] ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            let joined = routineText
+            if !joined.isEmpty { next.extra[AnswerKey.routine] = joined }
+        }
+        return next
+    }
+
+    public func text(_ key: String) -> String { value(forKey: key) }
 
     public func value(forKey key: String) -> String {
         switch key {
@@ -33,7 +100,9 @@ public struct OnboardingAnswers: Codable, Sendable, Hashable {
         case AnswerKey.career: return careerGoals
         case AnswerKey.revenueTarget:
             return revenueTarget.map { NSDecimalNumber(decimal: $0).stringValue } ?? ""
+        case AnswerKey.fiveBiggest: return fiveBiggestText
         default:
+            if let value = extra[key] { return value }
             if key.hasPrefix("fiveBiggest."), let index = Int(key.dropFirst("fiveBiggest.".count)),
                (1...5).contains(index) {
                 return index <= fiveBiggest.count ? fiveBiggest[index - 1] : ""
@@ -56,7 +125,12 @@ public struct OnboardingAnswers: Codable, Sendable, Hashable {
         case AnswerKey.sleep: sleep = value
         case AnswerKey.career: careerGoals = value
         case AnswerKey.revenueTarget: revenueTarget = OnboardingAnswers.parseAmount(value)
+        case AnswerKey.fiveBiggest: fiveBiggestText = value
         default:
+            if AnswerKey.extraKeys.contains(key) {
+                extra[key] = value
+                return
+            }
             if key.hasPrefix("fiveBiggest."), let index = Int(key.dropFirst("fiveBiggest.".count)),
                (1...5).contains(index) {
                 while fiveBiggest.count < 5 { fiveBiggest.append("") }
@@ -84,16 +158,14 @@ public struct OnboardingAnswers: Codable, Sendable, Hashable {
         return value * multiplier
     }
 
-    public func isAnswered(_ question: OnboardingQuestionKey) -> Bool {
-        func has(_ s: String) -> Bool { !s.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
-        switch question {
-        case .identity: return has(identity)
-        case .fiveBiggest: return fiveBiggest.contains(where: has)
-        case .innerGoals: return [spiritual, mental, physical, emotional].contains(where: has)
-        case .leavingBehind: return has(leavingBehind)
-        case .currentRoutine: return [health, fitness, nutrition, sleep].contains(where: has)
-        case .careerGoals: return has(careerGoals) || revenueTarget != nil
+    /// Whether a question has an answer beyond its starter phrase.
+    public func isAnswered(_ question: OnboardingQuestion) -> Bool {
+        if question.key == AnswerKey.fiveBiggest {
+            return fiveBiggest.contains { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         }
+        if question.key == AnswerKey.career, revenueTarget != nil { return true }
+        if question.key == AnswerKey.routine { return question.isMeaningful(routineText) }
+        return question.isMeaningful(value(forKey: question.key))
     }
 
     /// The answers carried into next year's onboarding as editable starting points.

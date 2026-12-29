@@ -96,8 +96,8 @@ struct TodayContent: View {
                 }
                 .selectionDisabled()
                 if actions.isEmpty {
-                    EmptyHint(symbol: "checkmark.circle", title: "Nothing planned yet",
-                              message: "Add an action above, or drag a weekly priority onto a day in Execute → Week.")
+                    EmptyHint(title: "Nothing planned yet",
+                              message: "Add one small thing above. Or open Monthly Pages, choose Week, and drag a priority onto a day.")
                         .selectionDisabled()
                 }
                 if showsEndOfDayPrompt {
@@ -148,52 +148,44 @@ struct TodayContent: View {
         return CompletionStats.streak(daysWithCompletion: doneDays, today: day, calendar: AppCalendar.current)
     }
 
+    /// Serif date, the identity in one italic line, and a thin accent rule for the day's completion.
     private var header: some View {
-        HStack(alignment: .top, spacing: theme.space(3)) {
-            VStack(alignment: .leading, spacing: theme.space(1)) {
-                Text(greeting)
-                    .font(theme.font(.label))
-                    .textCase(theme.uppercaseLabels ? .uppercase : nil)
-                    .tracking(1.2)
-                    .foregroundStyle(theme.accent)
-                HStack(alignment: .firstTextBaseline, spacing: theme.space(1)) {
-                    Text(Formatters.day(day))
-                        .font(theme.font(.display))
-                        .fixedSize(horizontal: false, vertical: true)
-                    if !theme.spec.decorations.headerEmoji.isEmpty {
-                        Text(theme.spec.decorations.headerEmoji).font(.system(size: 24)).accessibilityHidden(true)
-                    }
-                }
-                .accessibilityAddTraits(.isHeader)
-                if !plan.identityStatement.isEmpty {
-                    Text(plan.identityStatement)
-                        .font(theme.font(.callout).italic())
-                        .foregroundStyle(theme.inkSecondary)
-                        .lineLimit(1)
-                        .help(plan.identityStatement)
-                        .accessibilityLabel("Identity: \(plan.identityStatement)")
-                }
-            }
-            Spacer()
-            VStack(spacing: theme.space(0.5)) {
-                ProgressRing(progress: completion.rate, lineWidth: 9, size: 76, label: "Today's completion")
-                Text("\(completion.done) of \(completion.planned) done")
-                    .font(theme.font(.caption))
-                    .foregroundStyle(theme.inkSecondary)
-            }
-            VStack(spacing: 2) {
-                Text("\(streak)")
-                    .font(theme.font(.numeral(36)))
-                    .foregroundStyle(theme.accent)
+        VStack(alignment: .leading, spacing: theme.space(1.25)) {
+            HStack(alignment: .firstTextBaseline) {
+                QuietLabel(text: theme.spec.copy.greeting.isEmpty ? greeting : theme.spec.copy.greeting)
+                Spacer()
+                Text("\(completion.done) of \(completion.planned) done · \(streak)-day streak")
+                    .font(theme.font(.micro))
                     .monospacedDigit()
-                Text("day streak")
-                    .font(theme.font(.caption))
                     .foregroundStyle(theme.inkSecondary)
+                    .accessibilityLabel("\(completion.done) of \(completion.planned) actions done. \(streak) day streak.")
             }
-            .accessibilityElement(children: .combine)
-            .accessibilityLabel("\(streak) day streak")
+            HStack(alignment: .firstTextBaseline, spacing: theme.space(1)) {
+                EditorialHeadline(text: Self.datedHeadline(day), role: .pageTitle)
+                if !theme.spec.decorations.headerEmoji.isEmpty {
+                    Text(theme.spec.decorations.headerEmoji).font(theme.font(.sectionTitle)).accessibilityHidden(true)
+                }
+            }
+            .accessibilityAddTraits(.isHeader)
+            if !plan.identityStatement.isEmpty {
+                Text(TextShortener.short(plan.identityStatement, limit: 140))
+                    .font(theme.font(.statement))
+                    .foregroundStyle(theme.inkSecondary)
+                    .lineLimit(2)
+                    .help(plan.identityStatement)
+                    .accessibilityLabel("Identity: \(plan.identityStatement)")
+            }
+            ProgressBar(progress: completion.rate, label: "Today's completion")
+                .padding(.top, theme.space(0.5))
         }
         .padding(.vertical, theme.space(1))
+    }
+
+    /// "Tuesday, *January 5*".
+    static func datedHeadline(_ day: Date) -> String {
+        let weekday = day.formatted(.dateTime.weekday(.wide))
+        let date = day.formatted(.dateTime.month(.wide).day())
+        return "\(weekday), *\(date)*"
     }
 
     // MARK: Priorities
@@ -293,7 +285,7 @@ struct TodayContent: View {
 
     private var endOfDayCard: some View {
         HStack(spacing: theme.space(2)) {
-            Image(systemName: "moon.stars").font(.title2).foregroundStyle(theme.accent).accessibilityHidden(true)
+            Image(systemName: "moon.stars").themeFont(.sectionTitle).foregroundStyle(theme.accent).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text("How did today go?").font(theme.font(.headline))
                 Text("Two minutes: your wins, one lesson, and tomorrow's top action.")

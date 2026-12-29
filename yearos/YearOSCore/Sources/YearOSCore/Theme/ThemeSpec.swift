@@ -45,80 +45,116 @@ public struct ThemeSpec: Codable, Sendable, Hashable, Identifiable {
     }
 }
 
-public struct AreaPalette: Codable, Sendable, Hashable {
-    public var body: String
-    public var business: String
-    public var brain: String
-    public var bank: String
-    public var being: String
-
-    public init(body: String, business: String, brain: String, bank: String, being: String) {
-        self.body = body
-        self.business = business
-        self.brain = brain
-        self.bank = bank
-        self.being = being
-    }
-
-    public subscript(area: LifeArea) -> String {
-        get {
-            switch area {
-            case .body: body
-            case .business: business
-            case .brain: brain
-            case .bank: bank
-            case .being: being
-            }
-        }
-        set {
-            switch area {
-            case .body: body = newValue
-            case .business: business = newValue
-            case .brain: brain = newValue
-            case .bank: bank = newValue
-            case .being: being = newValue
-            }
-        }
-    }
-}
-
 /// One appearance's colors, all as hex strings.
+///
+/// The default theme is cream paper, near-black ink, deep burgundy and tan.
+/// Names describe the role, so a theme can recolor the whole app:
+/// `background` is the paper, `accent` the burgundy, `gold` the tan.
 public struct ThemePalette: Codable, Sendable, Hashable {
-    /// Window background.
+    /// The page: cream paper.
     public var background: String
-    /// Cards and panels.
+    /// The rare container that can't be avoided: deeper paper.
     public var surface: String
-    /// Secondary panels, table stripes, inputs.
+    /// Rails, pressed rows and quiet fills: deeper still.
     public var surfaceSecondary: String
     /// Primary text.
     public var ink: String
-    /// Secondary text.
+    /// Helper lines and secondary text.
     public var inkSecondary: String
-    /// Hairline borders and dividers.
+    /// Microcopy that is never the only way to learn something.
+    public var inkTertiary: String
+    /// Hairline rules.
     public var hairline: String
-    /// The one saturated brand color: buttons, selection, rings.
+    /// Underlines under answers and stronger rules.
+    public var hairlineStrong: String
+    /// The one deep color: Continue buttons, today's numeral, progress, checks.
     public var accent: String
-    /// Text and icons drawn on top of `accent`.
+    public var accentHover: String
+    public var accentPressed: String
+    /// A lighter accent for italic accent words on paper.
+    public var accentSoft: String
+    /// Text and icons drawn on the accent.
     public var onAccent: String
+    /// Tan: tab-rail marks, the selection bar, chart secondaries.
+    public var gold: String
+    /// Tan buttons on dark photographs.
+    public var goldButton: String
+    /// Darker tan for pillar numbers on paper.
+    public var goldDeep: String
+    /// Text drawn on tan.
+    public var onGold: String
+    /// Full-width black chapter bands.
+    public var band: String
+    /// Full-width burgundy chapter bands.
+    public var bandAccent: String
+    /// Text on bands.
+    public var onBand: String
+    /// Italic labels on bands.
+    public var bandMuted: String
     public var positive: String
+    /// Errors and destructive actions.
     public var warning: String
-    public var areas: AreaPalette
+    /// The scrim over dark photographs, with alpha: `#000000A6`.
+    public var photoOverlay: String
 
     public init(background: String, surface: String, surfaceSecondary: String, ink: String, inkSecondary: String,
-                hairline: String, accent: String, onAccent: String, positive: String, warning: String,
-                areas: AreaPalette) {
+                inkTertiary: String, hairline: String, hairlineStrong: String, accent: String, accentHover: String,
+                accentPressed: String, accentSoft: String, onAccent: String, gold: String, goldButton: String,
+                goldDeep: String, onGold: String, band: String, bandAccent: String, onBand: String, bandMuted: String,
+                positive: String, warning: String, photoOverlay: String) {
         self.background = background
         self.surface = surface
         self.surfaceSecondary = surfaceSecondary
         self.ink = ink
         self.inkSecondary = inkSecondary
+        self.inkTertiary = inkTertiary
         self.hairline = hairline
+        self.hairlineStrong = hairlineStrong
         self.accent = accent
+        self.accentHover = accentHover
+        self.accentPressed = accentPressed
+        self.accentSoft = accentSoft
         self.onAccent = onAccent
+        self.gold = gold
+        self.goldButton = goldButton
+        self.goldDeep = goldDeep
+        self.onGold = onGold
+        self.band = band
+        self.bandAccent = bandAccent
+        self.onBand = onBand
+        self.bandMuted = bandMuted
         self.positive = positive
         self.warning = warning
-        self.areas = areas
+        self.photoOverlay = photoOverlay
     }
+
+    /// Every color with its JSON key, for editors and the sanitizer.
+    public static var keyPaths: [(key: String, label: String, path: WritableKeyPath<ThemePalette, String>)] { [
+        ("background", "Paper", \.background),
+        ("surface", "Deep paper", \.surface),
+        ("surfaceSecondary", "Rail paper", \.surfaceSecondary),
+        ("ink", "Ink", \.ink),
+        ("inkSecondary", "Secondary ink", \.inkSecondary),
+        ("inkTertiary", "Quiet ink", \.inkTertiary),
+        ("hairline", "Hairline", \.hairline),
+        ("hairlineStrong", "Strong hairline", \.hairlineStrong),
+        ("accent", "Accent", \.accent),
+        ("accentHover", "Accent hover", \.accentHover),
+        ("accentPressed", "Accent pressed", \.accentPressed),
+        ("accentSoft", "Soft accent", \.accentSoft),
+        ("onAccent", "Text on accent", \.onAccent),
+        ("gold", "Tan", \.gold),
+        ("goldButton", "Tan button", \.goldButton),
+        ("goldDeep", "Deep tan", \.goldDeep),
+        ("onGold", "Text on tan", \.onGold),
+        ("band", "Black band", \.band),
+        ("bandAccent", "Accent band", \.bandAccent),
+        ("onBand", "Text on bands", \.onBand),
+        ("bandMuted", "Band labels", \.bandMuted),
+        ("positive", "Positive", \.positive),
+        ("warning", "Warning", \.warning),
+        ("photoOverlay", "Photo scrim", \.photoOverlay)
+    ] }
 }
 
 public enum FontDesignChoice: String, Codable, Sendable, CaseIterable {
@@ -150,13 +186,15 @@ public struct ThemeTypography: Codable, Sendable, Hashable {
     public var bodyFontName: String
     /// Multiplies every text size. 0.85...1.5.
     public var textScale: Double
+    /// Sets every headline in italic. The default keeps italic for accent words.
     public var italicDisplay: Bool
+    /// Letterspaced capitals for small labels. The default is quiet sentence case.
     public var uppercaseLabels: Bool
 
     public init(displayDesign: FontDesignChoice = .serif, displayFontName: String = "",
-                displayWeight: FontWeightChoice = .bold, bodyDesign: FontDesignChoice = .sansSerif,
+                displayWeight: FontWeightChoice = .semibold, bodyDesign: FontDesignChoice = .sansSerif,
                 bodyFontName: String = "", textScale: Double = 1, italicDisplay: Bool = false,
-                uppercaseLabels: Bool = true) {
+                uppercaseLabels: Bool = false) {
         self.displayDesign = displayDesign
         self.displayFontName = displayFontName
         self.displayWeight = displayWeight
@@ -191,14 +229,15 @@ public enum Density: String, Codable, Sendable, CaseIterable {
 }
 
 public struct ThemeShape: Codable, Sendable, Hashable {
-    /// Card corner radius in points. 0...32.
+    /// Corner radius for the few containers, in points. 0...32. Buttons never
+    /// go above 2, whatever this says: they stay rectangular.
     public var cornerRadius: Double
     /// Border width in points. 0...4.
     public var borderWidth: Double
     public var cardStyle: CardStyle
     public var density: Density
 
-    public init(cornerRadius: Double = 12, borderWidth: Double = 1, cardStyle: CardStyle = .outlined,
+    public init(cornerRadius: Double = 0, borderWidth: Double = 1, cardStyle: CardStyle = .flat,
                 density: Density = .regular) {
         self.cornerRadius = cornerRadius
         self.borderWidth = borderWidth
@@ -228,20 +267,6 @@ public enum PatternChoice: String, Codable, Sendable, CaseIterable {
 
 public enum CelebrationChoice: String, Codable, Sendable, CaseIterable {
     case none, confetti, hearts, sparkles, stars, flowers
-}
-
-public enum CheckboxStyle: String, Codable, Sendable, CaseIterable {
-    case circle, square, heart, star
-
-    /// SF Symbols for the unchecked and checked states.
-    public var symbols: (off: String, on: String) {
-        switch self {
-        case .circle: ("circle", "checkmark.circle.fill")
-        case .square: ("square", "checkmark.square.fill")
-        case .heart: ("heart", "heart.fill")
-        case .star: ("star", "star.fill")
-        }
-    }
 }
 
 public enum StickerPlacement: String, Codable, Sendable, CaseIterable {
@@ -297,21 +322,20 @@ public struct ThemeDecorations: Codable, Sendable, Hashable {
     /// 0.5...3.
     public var patternScale: Double
     public var stickers: [ThemeSticker]
+    /// Off by default: the planner celebrates quietly, with the check drawing in.
     public var celebration: CelebrationChoice
-    public var checkboxStyle: CheckboxStyle
     /// Shown beside section titles. Empty for none.
     public var headerEmoji: String
 
     public init(pattern: PatternChoice = .none, patternColor: String = "", patternOpacity: Double = 0.06,
-                patternScale: Double = 1, stickers: [ThemeSticker] = [], celebration: CelebrationChoice = .confetti,
-                checkboxStyle: CheckboxStyle = .circle, headerEmoji: String = "") {
+                patternScale: Double = 1, stickers: [ThemeSticker] = [], celebration: CelebrationChoice = .none,
+                headerEmoji: String = "") {
         self.pattern = pattern
         self.patternColor = patternColor
         self.patternOpacity = patternOpacity
         self.patternScale = patternScale
         self.stickers = stickers
         self.celebration = celebration
-        self.checkboxStyle = checkboxStyle
         self.headerEmoji = headerEmoji
     }
 }
@@ -325,14 +349,14 @@ public struct ThemeCopy: Codable, Sendable, Hashable {
     /// Shown briefly when every action for the day is done.
     public var celebrationMessage: String
 
-    public init(tagline: String = "", greeting: String = "", celebrationMessage: String = "Every action done. That's execution.") {
+    public init(tagline: String = "", greeting: String = "", celebrationMessage: String = "Every action done. Rest well.") {
         self.tagline = tagline
         self.greeting = greeting
         self.celebrationMessage = celebrationMessage
     }
 }
 
-/// The app's sections, as used in sticker filters and the sidebar.
+/// The app's sections, as used in sticker filters.
 public enum AppSectionID: String, CaseIterable, Sendable, Codable {
-    case today, define, build, execute, budget, review, settings
+    case today, contents, define, build, execute, budget, review, settings
 }

@@ -17,7 +17,7 @@ public enum PlanTemplateGenerator {
         "Review and hit this quarter's milestone for"
     ]
 
-    static let fallbackAreas: [LifeArea] = [.business, .body, .bank, .brain, .being]
+    static let fallbackAreas: [LifeArea] = [.business, .body, .bank, .brain, .being, .brand]
 
     public static func generate(
         from answers: OnboardingAnswers,
@@ -82,6 +82,17 @@ public enum PlanTemplateGenerator {
                 targetMetric: revenue == nil ? "" : "Revenue",
                 targetValue: revenue, unit: revenue == nil ? "" : "$",
                 sourceKey: AnswerKey.career, sortOrder: 100 + areaOrder
+            ))
+        }
+
+        let brandText = answers.text(AnswerKey.brand).trimmingCharacters(in: .whitespacesAndNewlines)
+        if brandText.count > 3 {
+            let cleaned = brandText.replacingOccurrences(of: "I want to be known for", with: "Be known for")
+            draft.areaGoals.append(GoalDraft(
+                title: TextShortener.short(cleaned, limit: 120),
+                detail: brandText.count > 120 ? brandText : "",
+                area: .brand, horizon: .annual,
+                sourceKey: AnswerKey.brand, sortOrder: 100 + areaOrder + 1
             ))
         }
 
@@ -185,17 +196,71 @@ public enum PlanTemplateGenerator {
                         notes: row.3, sortOrder: i)
         }
 
-        // 7. Funding skeleton.
-        draft.fundingSources.append(FundingDraft(name: "Primary income", kind: .salary, sortOrder: 0))
+        // 6b. Price the life from question 17, where it names amounts.
+        let priced = PriceTagParser.items(from: answers.text(AnswerKey.priceTag))
+        if !priced.isEmpty {
+            let covered = Set(priced.map(\.category))
+            var kept = draft.budgetItems.filter { !covered.contains($0.category) }
+            for (i, item) in priced.enumerated() {
+                kept.insert(BudgetDraft(name: item.name, category: item.category,
+                                        kind: item.category == .savings ? .savingsGoal : (item.category == .debt ? .debtPayoff : .expense),
+                                        monthlyAmount: item.amount, isDreamLife: true, notes: "", sortOrder: i), at: min(i, kept.count))
+            }
+            draft.budgetItems = kept.enumerated().map { i, item in
+                var copy = item
+                copy.sortOrder = i
+                return copy
+            }
+        }
+
+        // 7. Funding: the sources named in question 18, or a skeleton.
+        let named = FundingParser.sources(from: answers.text(AnswerKey.funding))
+        if named.isEmpty {
+            draft.fundingSources.append(FundingDraft(name: "Primary income", kind: .salary, sortOrder: 0))
+        } else {
+            for (i, source) in named.enumerated() {
+                draft.fundingSources.append(FundingDraft(name: source.name, kind: source.kind, targetMonthly: source.amount ?? 0,
+                                                         sortOrder: i))
+            }
+        }
         if let revenue = answers.revenueTarget, revenue > 0 {
             let careerGoal = draft.areaGoals.first { $0.sourceKey == AnswerKey.career }
             draft.fundingSources.append(FundingDraft(
                 name: "Business revenue", kind: .businessRevenue,
                 targetMonthly: BudgetMath.rounded(revenue / 12),
                 notes: "From your \(year) revenue target of \(formatWhole(revenue)).",
-                goalID: careerGoal?.id, sortOrder: 1
+                goalID: careerGoal?.id, sortOrder: draft.fundingSources.count
             ))
         }
+
+        // 8. The six pillars: now, December, and a standard.
+        let standards = OnboardingAnswers.leavingBehindItems(answers.text(AnswerKey.standards))
+        var standardByArea: [LifeArea: String] = [:]
+        for line in standards {
+            if let area = AreaClassifier.infer(line), standardByArea[area] == nil { standardByArea[area] = line }
+        }
+        let nowByArea: [LifeArea: String] = [
+            .body: answers.routineText,
+            .business: answers.text(AnswerKey.currentWork),
+            .bank: answers.text(AnswerKey.moneyNow)
+        ]
+        let goals = draft.headlineGoals + draft.areaGoals
+        for area in LifeArea.allCases {
+            let target = goals.first { $0.area == area }?.title ?? ""
+            draft.pillars.append(PillarDraft(
+                area: area,
+                now: TextShortener.short(nowByArea[area]?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "", limit: 160),
+                target: target,
+                standard: standardByArea[area] ?? area.defaultStandard
+            ))
+        }
+
+        // 9. An ordinary Tuesday, from question 19's times or a calm default.
+        let parsedDay = OrdinaryDay.parse(answers.text(AnswerKey.tuesday))
+        draft.ordinaryDay = parsedDay.rows.count >= 3 ? parsedDay : OrdinaryDay.starting(from: answers)
+
+        // 10. What's standing, one item per line.
+        draft.standing = OnboardingAnswers.leavingBehindItems(answers.text(AnswerKey.standing))
         return draft
     }
 
@@ -209,5 +274,84 @@ public enum PlanTemplateGenerator {
         }
         groups.insert(digits, at: 0)
         return "$" + groups.joined(separator: ",")
+    }
+}
+
+/// Reads "Home $3,200", "Car: 600", "Trips $500/mo" lines into budget items.
+public enum PriceTagParser {
+    public struct Item: Sendable, Equatable {
+        public var name: String
+        public var category: BudgetCategory
+        public var amount: Decimal
+    }
+
+    static let categoryWords: [(BudgetCategory, [String])] = [
+        (.housing, ["home", "rent", "mortgage", "house", "apartment", "condo", "penthouse"]),
+        (.transport, ["car", "uber", "gas", "transport", "driver", "lease"]),
+        (.food, ["food", "groceries", "dining", "restaurants", "chef", "meals"]),
+        (.health, ["gym", "pilates", "therapy", "wellness", "skincare", "beauty", "trainer", "health", "spa"]),
+        (.business, ["business", "assistant", "va", "software", "tools", "team", "office"]),
+        (.education, ["course", "courses", "coaching", "coach", "school", "tuition", "books"]),
+        (.travel, ["trip", "trips", "travel", "vacation", "flights", "hotel"]),
+        (.giving, ["giving", "tithe", "tithing", "church", "charity", "donation", "donations", "offering"]),
+        (.savings, ["savings", "save", "invest", "investing", "retirement", "emergency"]),
+        (.debt, ["debt", "loan", "loans", "credit", "card", "cards"]),
+        (.lifestyle, ["wardrobe", "clothes", "shopping", "fun", "nails", "hair", "help", "housekeeper", "nanny", "cleaning"])
+    ]
+
+    public static func items(from text: String) -> [Item] {
+        var items: [Item] = []
+        let pieces = text.split(whereSeparator: { $0.isNewline || $0 == ";" })
+        for raw in pieces {
+            let line = raw.trimmingCharacters(in: .whitespaces)
+            guard let range = line.range(of: #"\$?\s?\d[\d,]*(\.\d+)?\s?[kK]?"#, options: .regularExpression) else { continue }
+            let amountText = String(line[range])
+            guard let amount = OnboardingAnswers.parseAmount(amountText), amount > 0 else { continue }
+            var name = line.replacingCharacters(in: range, with: "")
+                .replacingOccurrences(of: "/mo", with: "")
+                .replacingOccurrences(of: "a month", with: "")
+                .replacingOccurrences(of: "per month", with: "")
+                .trimmingCharacters(in: CharacterSet(charactersIn: " :-–—.,\t"))
+            if name.isEmpty { name = "Monthly cost" }
+            let lower = name.lowercased()
+            let words = Set(lower.split(whereSeparator: { !$0.isLetter }).map(String.init))
+            let category = categoryWords.first { !words.isDisjoint(with: $0.1) }?.0 ?? .other
+            items.append(Item(name: name.prefix(1).uppercased() + name.dropFirst(), category: category, amount: amount))
+        }
+        return items
+    }
+}
+
+/// Reads question 18's lines into funding sources.
+public enum FundingParser {
+    public struct Source: Sendable, Equatable {
+        public var name: String
+        public var kind: FundingKind
+        public var amount: Decimal?
+    }
+
+    public static func sources(from text: String) -> [Source] {
+        OnboardingAnswers.leavingBehindItems(text).prefix(8).map { line in
+            let lower = line.lowercased()
+            let kind: FundingKind
+            if lower.contains("salary") || lower.contains("job") || lower.contains("raise") || lower.contains("paycheck") {
+                kind = .salary
+            } else if lower.contains("client") || lower.contains("retainer") || lower.contains("consult") || lower.contains("freelance") {
+                kind = .freelance
+            } else if lower.contains("product") || lower.contains("course") || lower.contains("book") || lower.contains("shop") {
+                kind = .product
+            } else if lower.contains("invest") || lower.contains("dividend") || lower.contains("rental") || lower.contains("property") {
+                kind = .investment
+            } else if lower.contains("business") || lower.contains("revenue") || lower.contains("company") || lower.contains("firm") {
+                kind = .businessRevenue
+            } else {
+                kind = .other
+            }
+            var amount: Decimal?
+            if let range = line.range(of: #"\$\s?\d[\d,]*(\.\d+)?\s?[kK]?"#, options: .regularExpression) {
+                amount = OnboardingAnswers.parseAmount(String(line[range]))
+            }
+            return Source(name: TextShortener.short(line, limit: 60), kind: kind, amount: amount)
+        }
     }
 }

@@ -38,29 +38,30 @@ final class YearOSUITests: XCTestCase {
         let identity = element(app, "answer-identity")
         XCTAssertTrue(identity.waitForExistence(timeout: 5))
         identity.click()
-        identity.typeText("I keep my promises to myself.")
+        identity.typeText("someone who keeps her promises to herself.")
+        XCTAssertTrue(element(app, "question-counter").label.contains("1 of 20") || ((element(app, "question-counter").value as? String) ?? "").contains("1 of 20"))
         app.buttons["onboarding-continue"].click()
         settle()
 
-        let first = element(app, "answer-fiveBiggest.1")
-        XCTAssertTrue(first.waitForExistence(timeout: 5))
-        first.click()
-        first.typeText("Save $10,000")
-        for _ in 0..<4 {
+        let five = element(app, "answer-fiveBiggest")
+        XCTAssertTrue(five.waitForExistence(timeout: 5))
+        five.click()
+        five.typeText("Save $10,000\nRun a half marathon")
+        // Questions 2 to 20: keyboard-only, with Command-Return.
+        for _ in 2...20 {
             settle()
-            let next = app.buttons["onboarding-continue"]
-            XCTAssertTrue(next.waitForExistence(timeout: 5))
-            next.click()
+            app.typeKey(.return, modifierFlags: .command)
         }
-        settle()
-        let build = app.buttons["onboarding-continue"]
-        XCTAssertTrue(build.waitForExistence(timeout: 5))
-        build.click()
         settle()
 
         XCTAssertTrue(element(app, "onboarding-ready").waitForExistence(timeout: 5))
         app.buttons["onboarding-enter"].click()
         XCTAssertTrue(element(app, "today-list").waitForExistence(timeout: 10))
+        // The planner chrome: Contents and the numbered tab rail.
+        app.buttons["tab-04"].click()
+        XCTAssertTrue(element(app, "pillar-body").waitForExistence(timeout: 5))
+        app.typeKey("2", modifierFlags: .command)
+        XCTAssertTrue(element(app, "contents-page").waitForExistence(timeout: 5))
     }
 
     func testAddAndCompleteADailyAction() {

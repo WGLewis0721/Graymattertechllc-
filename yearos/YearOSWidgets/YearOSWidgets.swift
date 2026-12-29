@@ -38,17 +38,7 @@ struct SnapshotProvider: TimelineProvider {
 }
 
 private extension WidgetSnapshot {
-    func color(_ area: LifeArea) -> Color {
-        Color(widgetHex: areaHex[area.rawValue] ?? "#888888")
-    }
     var accent: Color { Color(widgetHex: accentHex) }
-}
-
-extension Color {
-    init(widgetHex hex: String) {
-        let c = ColorMath.parse(hex) ?? RGBA(red: 0.5, green: 0.5, blue: 0.5)
-        self.init(.sRGB, red: c.red, green: c.green, blue: c.blue, opacity: c.alpha)
-    }
 }
 
 // MARK: - Today widget
@@ -60,22 +50,21 @@ struct TodayWidgetView: View {
     var body: some View {
         let s = entry.snapshot
         VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                Text("TODAY").font(.caption2.weight(.bold)).foregroundStyle(s.accent)
+            HStack(alignment: .firstTextBaseline) {
+                Text("Today").font(WidgetDesign.label).foregroundStyle(WidgetDesign.inkSecondary)
                 Spacer()
-                Text("\(s.doneCount)/\(s.actions.count)").font(.caption.weight(.semibold)).monospacedDigit()
+                Text("\(s.doneCount) of \(s.actions.count)").font(WidgetDesign.numeral).monospacedDigit()
+                    .foregroundStyle(WidgetDesign.ink)
             }
-            Gauge(value: s.completion) { Text("Done") }
-                .gaugeStyle(.accessoryLinearCapacity)
-                .tint(s.accent)
+            WidgetProgress(value: s.completion, accent: s.accent)
                 .accessibilityLabel("Today's completion")
                 .accessibilityValue("\(Int(s.completion * 100)) percent")
             ForEach(s.actions.prefix(family == .systemSmall ? 3 : 6)) { action in
                 HStack(spacing: 6) {
-                    Image(systemName: action.isDone ? "checkmark.circle.fill" : "circle")
-                        .foregroundStyle(s.color(action.area))
+                    WidgetCheck(isOn: action.isDone, accent: s.accent)
                     Text(action.title)
-                        .font(.caption)
+                        .font(WidgetDesign.body)
+                        .foregroundStyle(action.isDone ? WidgetDesign.inkSecondary : WidgetDesign.ink)
                         .strikethrough(action.isDone)
                         .lineLimit(1)
                 }
@@ -83,11 +72,11 @@ struct TodayWidgetView: View {
             }
             if s.actions.isEmpty {
                 Text(entry.isPlaceholder ? "Open \(Brand.appName) to plan today." : "Nothing planned today.")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(WidgetDesign.micro).foregroundStyle(WidgetDesign.inkSecondary)
             }
             Spacer(minLength: 0)
         }
-        .containerBackground(for: .widget) { Color(nsColor: .windowBackgroundColor) }
+        .containerBackground(for: .widget) { WidgetDesign.paper }
         .redacted(reason: entry.isPlaceholder && !s.actions.isEmpty ? .placeholder : [])
     }
 }
@@ -111,24 +100,25 @@ struct PrioritiesWidgetView: View {
     var body: some View {
         let s = entry.snapshot
         VStack(alignment: .leading, spacing: 6) {
-            Text("THIS WEEK").font(.caption2.weight(.bold)).foregroundStyle(s.accent)
+            Text("This week").font(WidgetDesign.label).foregroundStyle(WidgetDesign.inkSecondary)
             ForEach(s.priorities.prefix(5)) { p in
                 HStack(spacing: 6) {
-                    Image(systemName: p.isDone ? "flag.fill" : "flag").foregroundStyle(s.color(p.area))
-                    Text(p.title).font(.caption).lineLimit(1)
+                    Text(p.area.numberLabel).font(WidgetDesign.micro).foregroundStyle(WidgetDesign.tanDeep)
+                    Text(p.title).font(WidgetDesign.body).foregroundStyle(WidgetDesign.ink).lineLimit(1)
                     Spacer()
                     if p.linkedTotal > 0 {
-                        Text("\(p.linkedDone)/\(p.linkedTotal)").font(.caption2).monospacedDigit().foregroundStyle(.secondary)
+                        Text("\(p.linkedDone) of \(p.linkedTotal)").font(WidgetDesign.micro).monospacedDigit()
+                            .foregroundStyle(WidgetDesign.inkSecondary)
                     }
                 }
                 .accessibilityElement(children: .combine)
             }
             if s.priorities.isEmpty {
-                Text("No priorities set for this week.").font(.caption).foregroundStyle(.secondary)
+                Text("No priorities set for this week.").font(WidgetDesign.micro).foregroundStyle(WidgetDesign.inkSecondary)
             }
             Spacer(minLength: 0)
         }
-        .containerBackground(for: .widget) { Color(nsColor: .windowBackgroundColor) }
+        .containerBackground(for: .widget) { WidgetDesign.paper }
         .redacted(reason: entry.isPlaceholder && !s.priorities.isEmpty ? .placeholder : [])
     }
 }

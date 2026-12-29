@@ -16,7 +16,7 @@ public enum QuickAddKind: String, CaseIterable, Sendable, Codable, Identifiable 
 
     public var symbol: String {
         switch self {
-        case .action: "checkmark.circle"
+        case .action: "checkmark.square"
         case .priority: "flag"
         case .objective: "calendar"
         case .goal: "target"

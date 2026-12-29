@@ -4,64 +4,70 @@ import SwiftData
 import SwiftUI
 import YearOSCore
 
-enum SidebarItem: String, CaseIterable, Identifiable, Hashable {
-    case today, define, build, execute, budget, review, settings
+/// What a planner window shows: Today, the Contents page, one of the
+/// sixteen numbered sections, or Settings.
+enum PlannerPage: Hashable, Identifiable {
+    case today
+    case contents
+    case section(PlannerSection)
+    case settings
+
+    static var navigable: [PlannerPage] { [.today, .contents] + PlannerSection.allCases.map { .section($0) } }
 
     var id: String { rawValue }
+
+    /// Stable text form for scene storage.
+    var rawValue: String {
+        switch self {
+        case .today: "today"
+        case .contents: "contents"
+        case .section(let s): "section-\(s.numberLabel)"
+        case .settings: "settings"
+        }
+    }
+
+    init?(rawValue: String) {
+        switch rawValue {
+        case "today": self = .today
+        case "contents": self = .contents
+        case "settings": self = .settings
+        default:
+            guard rawValue.hasPrefix("section-"), let n = Int(rawValue.dropFirst("section-".count)),
+                  let section = PlannerSection(rawValue: n) else { return nil }
+            self = .section(section)
+        }
+    }
 
     var title: String {
         switch self {
         case .today: "Today"
-        case .define: "Define"
-        case .build: "Build"
-        case .execute: "Execute"
-        case .budget: "Budget"
-        case .review: "Review"
+        case .contents: "Contents"
+        case .section(let s): s.title
         case .settings: "Settings"
         }
     }
 
-    var symbol: String {
-        switch self {
-        case .today: "sun.max"
-        case .define: "person.crop.circle"
-        case .build: "square.stack.3d.up"
-        case .execute: "calendar.circle"
-        case .budget: "dollarsign.circle"
-        case .review: "chart.line.uptrend.xyaxis.circle"
-        case .settings: "gearshape"
-        }
+    var section: PlannerSection? {
+        if case .section(let s) = self { return s }
+        return nil
     }
 
-    /// The filled symbol shown for the selected item.
-    var selectedSymbol: String { symbol + ".fill" }
-
-    var caption: String {
+    /// For sticker filters and printing.
+    var sectionID: AppSectionID {
         switch self {
-        case .today: "Actions and priorities"
-        case .define: "Who you're becoming"
-        case .build: "Goals by area and quarter"
-        case .execute: "Months, weeks, days"
-        case .budget: "Price the dream life"
-        case .review: "Look back, adjust"
-        case .settings: "Plans, AI, data"
+        case .today: .today
+        case .contents: .contents
+        case .settings: .settings
+        case .section(let s):
+            switch s {
+            case .identity: .define
+            case .annualGoals, .ordinaryTuesday, .body, .business, .brand, .brain, .bank, .being, .fourQuarters: .build
+            case .monthlyPages: .execute
+            case .priceTag, .monthlyBreakdown, .fundingStrategy: .budget
+            case .weeklyMonthlyReviews, .quarterlyAnnualReviews: .review
+            }
         }
     }
-
-    /// Command-1 through Command-6.
-    var shortcut: KeyEquivalent? {
-        switch self {
-        case .today: "1"
-        case .define: "2"
-        case .build: "3"
-        case .execute: "4"
-        case .budget: "5"
-        case .review: "6"
-        case .settings: nil
-        }
-    }
-
-    var sectionID: AppSectionID { AppSectionID(rawValue: rawValue) ?? .today }
 }
 
 enum InspectorTarget: Hashable {
@@ -120,7 +126,9 @@ struct ImportRequest: Identifiable {
 @MainActor
 @Observable
 final class WindowCoordinator {
-    var selection: SidebarItem = .today
+    var selection: PlannerPage = .today
+    /// Bumped on every save, so the top bar's "All changes saved" can fade back in.
+    var savePulse = 0
     var inspector: InspectorTarget?
     var isInspectorPresented = false
     var executeMode: ExecuteMode = .month
@@ -157,8 +165,18 @@ final class WindowCoordinator {
 
     // MARK: Navigation
 
-    func show(_ item: SidebarItem) {
-        selection = item
+    func show(_ page: PlannerPage) {
+        selection = page
+    }
+
+    func show(_ section: PlannerSection) {
+        selection = .section(section)
+    }
+
+    /// The next or previous numbered section, from Today and Contents too.
+    func step(_ delta: Int) {
+        let current = selection.section?.number ?? (delta > 0 ? 0 : 17)
+        if let next = PlannerSection(rawValue: current + delta) { selection = .section(next) }
     }
 
     func inspect(_ target: InspectorTarget) {
@@ -169,13 +187,13 @@ final class WindowCoordinator {
     func openMonth(_ month: Int, year: Int) {
         focusDate = AppCalendar.current.monthStart(year: year, month: month)
         executeMode = .month
-        selection = .execute
+        selection = .section(.monthlyPages)
     }
 
     func openDay(_ day: Date) {
         focusDate = AppCalendar.current.startOfDay(day)
         executeMode = .day
-        selection = .execute
+        selection = .section(.monthlyPages)
     }
 
     /// Jumps to a search result.
@@ -183,34 +201,34 @@ final class WindowCoordinator {
         let doc = hit.document
         switch doc.kind {
         case .goal:
-            selection = .build
+            selection = .section(.annualGoals)
             inspect(.goal(doc.id))
         case .objective:
             if let date = doc.date { focusDate = date }
             executeMode = .month
-            selection = .execute
+            selection = .section(.monthlyPages)
             inspect(.objective(doc.id))
         case .priority:
             if let date = doc.date { focusDate = date }
             executeMode = .week
-            selection = .execute
+            selection = .section(.monthlyPages)
             inspect(.priority(doc.id))
         case .action:
             if let date = doc.date { focusDate = date }
             executeMode = .day
-            selection = .execute
+            selection = .section(.monthlyPages)
             inspect(.action(doc.id))
         case .review:
-            selection = .review
+            selection = .section(.weeklyMonthlyReviews)
         case .answer:
-            selection = .define
+            selection = .section(.identity)
         }
     }
 
     // MARK: Creating
 
     func newAction(on day: Date? = nil, priorityID: UUID? = nil) {
-        let target = day ?? (selection == .execute ? focusDate : AppCalendar.today)
+        let target = day ?? (selection == .section(.monthlyPages) ? focusDate : AppCalendar.today)
         actionEditor = ActionEditorRequest(actionID: nil, day: target, priorityID: priorityID)
     }
 
@@ -351,7 +369,7 @@ final class WindowCoordinator {
     func printCurrentSection() {
         guard let plan, let environment else { return }
         PlannerPDF.print(plan: plan, theme: environment.themeStore.current, paper: paper,
-                         sections: PlannerSection.forPrinting(selection.sectionID), headerSection: selection.title)
+                         sections: PrintSection.forPrinting(selection), headerSection: selection.title)
     }
 }
 

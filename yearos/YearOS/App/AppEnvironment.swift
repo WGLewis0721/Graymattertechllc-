@@ -83,7 +83,10 @@ final class AppEnvironment {
     private func purgeOldTrash() {
         let context = container.mainContext
         guard let plans = try? context.fetch(FetchDescriptor<YearPlan>()) else { return }
-        for plan in plans { PlanOps.purgeOldTrash(plan: plan, context: context) }
+        for plan in plans {
+            PlanOps.purgeOldTrash(plan: plan, context: context)
+            PlanBuilder.upgradeToSixPillars(plan, context: context)
+        }
     }
 
     /// Refreshes reminders and the widget snapshot after data changes.

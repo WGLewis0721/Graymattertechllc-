@@ -9,39 +9,45 @@ struct PDFPageFactory {
     let paper: PaperSize
     let headerSection: String?
 
-    func pages(for sections: [PlannerSection]) -> [AnyView] {
+    func pages(for sections: [PrintSection]) -> [AnyView] {
         var pages: [AnyView] = []
-        func add<V: View>(_ title: String, @ViewBuilder _ content: () -> V) {
-            pages.append(AnyView(PDFPage(title: title, header: header(title), pageNumber: pages.count + 1) { content() }))
+        func add<V: View>(_ title: String, _ number: Int, @ViewBuilder _ content: () -> V) {
+            pages.append(AnyView(PDFPage(title: title, number: number, header: header(title), pageNumber: pages.count + 1) { content() }))
         }
         for section in sections {
             switch section {
             case .cover:
                 pages.append(AnyView(PDFCover(plan: plan)))
-            case .define:
-                add("Define") { PDFDefine(plan: plan) }
+            case .identity:
+                add("Who I'm becoming", 1) { PDFDefine(plan: plan) }
             case .annual:
                 for chunk in LifeArea.allCases.chunked(into: 2) {
-                    add("Annual goals") { PDFAnnual(plan: plan, areas: chunk) }
+                    add("Annual goals", 2) { PDFAnnual(plan: plan, areas: chunk) }
+                }
+            case .tuesday:
+                add("An ordinary Tuesday", 3) { PDFTuesday(plan: plan) }
+            case .pillars:
+                for area in LifeArea.allCases {
+                    add("\(area.numberLabel) \(area.displayName)", area.sectionNumber) { PDFPillar(plan: plan, area: area) }
                 }
             case .quarterly:
                 for quarter in 1...4 {
-                    add("Quarter \(quarter)") { PDFQuarter(plan: plan, quarter: quarter) }
+                    add("Quarter \(quarter)", 10) { PDFQuarter(plan: plan, quarter: quarter) }
                 }
             case .monthly:
                 for month in 1...12 {
-                    add(PlanCalendar.monthName(month)) { PDFMonth(plan: plan, month: month) }
+                    add(PlanCalendar.monthName(month), 11) { PDFMonth(plan: plan, month: month) }
                 }
             case .budget:
-                add("Your dream life has a price tag") { PDFBudget(plan: plan) }
-                add("Funding strategy and annual summary") { PDFFunding(plan: plan) }
+                add("The life you described has a price tag", 12) { PDFBudget(plan: plan) }
+                add("Where the money comes from", 14) { PDFFunding(plan: plan) }
             case .reviews:
                 let reviews = plan.sortedReviews
                 if reviews.isEmpty {
-                    add("Reviews") { PDFReviewBlank() }
+                    add("Reviews", 15) { PDFReviewBlank() }
                 } else {
                     for chunk in reviews.reversed().chunked(into: 3) {
-                        add("Reviews") { PDFReviews(reviews: chunk) }
+                        add("Reviews", 15) { PDFReviews(reviews: chunk) }
                     }
                 }
             }
@@ -65,64 +71,163 @@ extension Array {
 
 // MARK: - Page chrome
 
+/// A planner page: a black band with the section number and italic title,
+/// cream paper, a serif headline, hairlines, and the section's tab on the edge.
 struct PDFPage<Content: View>: View {
     @Environment(\.theme) private var theme
     var title: String
+    var number: Int
     var header: String
     var pageNumber: Int
     @ViewBuilder var content: Content
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            HStack {
-                Text(header).font(.system(size: 8)).foregroundStyle(theme.inkSecondary)
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                Text(String(format: "%02d", number))
+                    .font(theme.font(.printSans(8, .semibold)))
+                    .foregroundStyle(theme.bandMuted)
+                Text(PlannerSection(rawValue: number)?.title ?? title)
+                    .font(theme.italic(.printSerif(12)))
+                    .foregroundStyle(theme.onBand)
                 Spacer()
-                Text("\(pageNumber)").font(.system(size: 8)).foregroundStyle(theme.inkSecondary)
+                Text(header)
+                    .font(theme.font(.printSans(6.5, .regular)))
+                    .foregroundStyle(theme.bandMuted)
             }
-            Text(title)
-                .font(theme.font(.display))
-                .foregroundStyle(theme.ink)
-            Rectangle().fill(theme.accent).frame(width: 48, height: 3)
-            content
-            Spacer(minLength: 0)
+            .padding(.horizontal, 44)
+            .frame(height: 30)
+            .background(theme.band)
+            VStack(alignment: .leading, spacing: 14) {
+                Text(title)
+                    .font(theme.font(.printSerif(26)))
+                    .foregroundStyle(theme.ink)
+                Rectangle().fill(theme.hairline).frame(height: 0.75)
+                content
+                Spacer(minLength: 0)
+                HStack {
+                    Text(Brand.appName.uppercased())
+                        .font(theme.font(.printSans(6.5, .semibold)))
+                        .tracking(2)
+                        .foregroundStyle(theme.inkSecondary)
+                    Spacer()
+                    Text("\(pageNumber)")
+                        .font(theme.font(.printSerif(9)))
+                        .foregroundStyle(theme.inkSecondary)
+                }
+            }
+            .padding(.horizontal, 44)
+            .padding(.vertical, 28)
         }
-        .padding(44)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(theme.background)
+        .overlay(alignment: .topTrailing) {
+            Text(String(format: "%02d", number))
+                .font(theme.font(.printSans(7, .semibold)))
+                .foregroundStyle(theme.railText(number - 1))
+                .frame(width: 18, height: 30)
+                .background(theme.railColor(number - 1))
+                .offset(y: 30 + CGFloat((number - 1) % 16) * 32)
+        }
     }
 }
 
+/// The photographic cover: the stage photograph above, cream paper below.
 struct PDFCover: View {
     @Environment(\.theme) private var theme
     var plan: YearPlan
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            Spacer()
-            Text(Brand.appName.uppercased())
-                .font(.system(size: 12, weight: .bold))
-                .tracking(4)
-                .foregroundStyle(theme.onAccent.opacity(0.85))
-            Text(String(plan.year))
-                .font(theme.font(.numeral(150)))
-                .foregroundStyle(theme.onAccent)
-            Text(plan.title)
-                .font(theme.font(.display))
-                .foregroundStyle(theme.onAccent)
-            Text(Brand.tagline)
-                .font(.system(size: 14))
-                .foregroundStyle(theme.onAccent.opacity(0.85))
-            Spacer()
-            if !plan.identityStatement.isEmpty {
-                Text(plan.identityStatement)
-                    .font(.system(size: 12, design: .serif).italic())
-                    .foregroundStyle(theme.onAccent.opacity(0.9))
-                    .lineLimit(6)
+        VStack(alignment: .leading, spacing: 0) {
+            PhotoPanel(name: "cover")
+                .frame(maxWidth: .infinity)
+                .frame(height: 430)
+                .clipped()
+            VStack(alignment: .leading, spacing: 10) {
+                Text(Brand.appName.uppercased())
+                    .font(theme.font(.printSans(9, .semibold)))
+                    .tracking(3)
+                    .foregroundStyle(theme.ink)
+                (Text("\(String(plan.year)) IS THE YEAR OF ").font(theme.font(.printSerif(30)))
+                 + Text("EXECUTION.").font(theme.italic(.printSerif(30))).foregroundStyle(theme.accentSoft))
+                    .foregroundStyle(theme.ink)
+                Text(plan.title)
+                    .font(theme.italic(.printSerif(14)))
+                    .foregroundStyle(theme.inkSecondary)
+                Rectangle().fill(theme.hairline).frame(height: 0.75)
+                if !plan.identityStatement.isEmpty {
+                    Text(plan.identityStatement)
+                        .font(theme.italic(.printSerif(11)))
+                        .foregroundStyle(theme.ink)
+                        .lineLimit(6)
+                }
+                Spacer()
+                HStack {
+                    Text("Sixteen sections · \(String(plan.year))")
+                        .font(theme.font(.printSans(7, .regular)))
+                        .foregroundStyle(theme.inkSecondary)
+                    Spacer()
+                }
+            }
+            .padding(44)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(theme.background)
+    }
+}
+
+/// The ideal ordinary day, hour by hour.
+struct PDFTuesday: View {
+    @Environment(\.theme) private var theme
+    var plan: YearPlan
+
+    var body: some View {
+        let day = OrdinaryDay.parse(PlanBuilder.pageText(AnswerKey.tuesdaySchedule, plan: plan))
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(Array(day.rows.prefix(18).enumerated()), id: \.offset) { _, row in
+                HStack(alignment: .firstTextBaseline, spacing: 14) {
+                    Text(row.timeLabel)
+                        .font(theme.font(.printSerif(12)))
+                        .frame(width: 70, alignment: .leading)
+                    Text(row.activity)
+                        .font(theme.font(.printSans(9.5, .regular)))
+                    Spacer()
+                }
+                .padding(.vertical, 6)
+                .overlay(alignment: .bottom) { Rectangle().fill(theme.hairline).frame(height: 0.5) }
             }
         }
-        .padding(56)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .background(theme.accent)
+    }
+}
+
+/// One pillar: target, standard, where it stands now, and its goals.
+struct PDFPillar: View {
+    @Environment(\.theme) private var theme
+    var plan: YearPlan
+    var area: LifeArea
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            PDFBlock(label: "December 31 target", text: PlanBuilder.pageText(AnswerKey.pillarTarget(area), plan: plan), lines: 3)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("The standard").font(theme.font(.printSans(8, .semibold))).foregroundStyle(theme.inkSecondary)
+                Text(PlanBuilder.pageText(AnswerKey.pillarStandard(area), plan: plan))
+                    .font(theme.italic(.printSerif(14)))
+                    .foregroundStyle(theme.ink)
+            }
+            PDFBlock(label: "Where it stands now", text: PlanBuilder.pageText(AnswerKey.pillarNow(area), plan: plan), lines: 3)
+            Text("Annual goals").font(theme.font(.printSans(8, .semibold))).foregroundStyle(theme.inkSecondary)
+            ForEach(plan.goals(horizon: .annual, area: area).prefix(8)) { goal in
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text(goal.status == .done ? "■" : "□").font(theme.font(.printSans(9, .regular))).foregroundStyle(theme.accent)
+                    Text(goal.title).font(theme.font(.printSans(10, .regular)))
+                    Spacer()
+                    Text(Formatters.percent(goal.progress)).font(theme.font(.printSans(8, .regular))).foregroundStyle(theme.inkSecondary)
+                }
+                .padding(.vertical, 3)
+                .overlay(alignment: .bottom) { Rectangle().fill(theme.hairline).frame(height: 0.5) }
+            }
+        }
     }
 }
 
@@ -134,15 +239,15 @@ struct PDFBlock: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(label.uppercased()).font(.system(size: 8, weight: .bold)).tracking(1).foregroundStyle(theme.accent)
+            Text(label).font(theme.font(.printSans(8, .semibold))).foregroundStyle(theme.inkSecondary)
             Text(text.isEmpty ? " " : text)
-                .font(.system(size: 10))
+                .font(theme.font(.printSans(10, .regular)))
                 .foregroundStyle(theme.ink)
                 .lineLimit(lines)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(10)
-        .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(theme.hairline, lineWidth: 0.75))
+        .overlay(alignment: .bottom) { Rectangle().fill(theme.hairline).frame(height: 0.75) }
     }
 }
 
@@ -156,13 +261,13 @@ struct PDFDefine: View {
         VStack(alignment: .leading, spacing: 12) {
             PDFBlock(label: "Who I am becoming", text: plan.identityStatement, lines: 9)
             VStack(alignment: .leading, spacing: 4) {
-                Text("FIVE BIGGEST ACCOMPLISHMENTS").font(.system(size: 8, weight: .bold)).tracking(1).foregroundStyle(theme.accent)
+                Text("Five biggest accomplishments").font(theme.font(.printSans(8, .semibold))).foregroundStyle(theme.inkSecondary)
                 ForEach(Array(plan.headlineGoals.prefix(5).enumerated()), id: \.offset) { index, goal in
                     HStack(alignment: .top) {
                         Text("\(index + 1)").font(theme.font(.numeral(18))).foregroundStyle(theme.accent).frame(width: 22)
-                        Text(goal.title).font(.system(size: 11))
+                        Text(goal.title).font(theme.font(.printSans(11, .regular)))
                         Spacer()
-                        Text(Formatters.percent(goal.progress)).font(.system(size: 9)).foregroundStyle(theme.inkSecondary)
+                        Text(Formatters.percent(goal.progress)).font(theme.font(.printSans(9, .regular))).foregroundStyle(theme.inkSecondary)
                     }
                 }
             }
@@ -195,8 +300,8 @@ struct PDFAnnual: View {
             ForEach(areas) { area in
                 VStack(alignment: .leading, spacing: 6) {
                     HStack(spacing: 6) {
-                        Circle().fill(theme.color(area)).frame(width: 8, height: 8)
-                        Text(area.fullName.uppercased()).font(.system(size: 10, weight: .bold)).tracking(1)
+                        Text(area.numberLabel).font(theme.font(.printSans(8, .semibold))).foregroundStyle(theme.goldDeep)
+                        Text(area.fullName.uppercased()).font(theme.font(.printSans(10, .bold))).tracking(1)
                     }
                     let goals = plan.goals(horizon: .annual, area: area)
                     if goals.isEmpty {
@@ -204,16 +309,16 @@ struct PDFAnnual: View {
                     }
                     ForEach(goals.prefix(6)) { goal in
                         HStack(alignment: .firstTextBaseline) {
-                            Text(goal.isHeadline ? "★" : "•").foregroundStyle(theme.accent)
+                            Text(goal.isHeadline ? "■" : "□").font(theme.font(.printSans(8, .regular))).foregroundStyle(theme.accent)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(goal.title).font(.system(size: 11, weight: .semibold))
+                                Text(goal.title).font(theme.font(.printSans(11, .semibold)))
                                 if goal.hasMetric {
                                     Text("\(Formatters.metric(goal.currentValue, unit: goal.unit)) of \(Formatters.metric(goal.targetValue ?? 0, unit: goal.unit))")
-                                        .font(.system(size: 9)).foregroundStyle(theme.inkSecondary)
+                                        .font(theme.font(.printSans(9, .regular))).foregroundStyle(theme.inkSecondary)
                                 }
                             }
                             Spacer()
-                            Text(Formatters.percent(goal.progress)).font(.system(size: 9)).foregroundStyle(theme.inkSecondary)
+                            Text(Formatters.percent(goal.progress)).font(theme.font(.printSans(9, .regular))).foregroundStyle(theme.inkSecondary)
                         }
                     }
                 }
@@ -231,15 +336,15 @@ struct PDFQuarter: View {
         let goals = plan.goals(horizon: .quarterly).filter { $0.quarter == quarter }
         VStack(alignment: .leading, spacing: 8) {
             Text(PlanCalendar.months(inQuarter: quarter).map { PlanCalendar.monthName($0) }.joined(separator: " · "))
-                .font(.system(size: 10)).foregroundStyle(theme.inkSecondary)
+                .font(theme.font(.printSans(10, .regular))).foregroundStyle(theme.inkSecondary)
             if goals.isEmpty { PDFBlock(label: "Quarterly goals", text: "", lines: 8) }
             ForEach(goals.prefix(16)) { goal in
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Circle().fill(theme.color(goal.area)).frame(width: 6, height: 6)
-                    Text(goal.title).font(.system(size: 10.5))
+                    Text(goal.area.numberLabel).font(theme.font(.printSans(7, .semibold))).foregroundStyle(theme.goldDeep)
+                    Text(goal.title).font(theme.font(.printSans(10.5, .regular)))
                     Spacer()
                     if let parent = goal.parentGoal {
-                        Text(parent.title).font(.system(size: 8)).foregroundStyle(theme.inkSecondary).lineLimit(1).frame(maxWidth: 180, alignment: .trailing)
+                        Text(parent.title).font(theme.font(.printSans(8, .regular))).foregroundStyle(theme.inkSecondary).lineLimit(1).frame(maxWidth: 180, alignment: .trailing)
                     }
                 }
             }
@@ -260,7 +365,7 @@ struct PDFMonth: View {
             Grid(horizontalSpacing: 0, verticalSpacing: 0) {
                 GridRow {
                     ForEach(PlanCalendar.shortWeekdayNames, id: \.self) { name in
-                        Text(name.uppercased()).font(.system(size: 7, weight: .bold)).foregroundStyle(theme.inkSecondary)
+                        Text(name.uppercased()).font(theme.font(.printSans(7, .bold))).foregroundStyle(theme.inkSecondary)
                             .frame(maxWidth: .infinity).padding(.bottom, 3)
                     }
                 }
@@ -272,9 +377,9 @@ struct PDFMonth: View {
                                 if let day {
                                     let count = PlanOps.actions(on: day, in: plan).count
                                     VStack(alignment: .leading, spacing: 1) {
-                                        Text("\(cal.dayOfMonth(of: day))").font(.system(size: 8, weight: .semibold))
+                                        Text("\(cal.dayOfMonth(of: day))").font(theme.font(.printSans(8, .semibold)))
                                         if count > 0 {
-                                            Text("\(count) actions").font(.system(size: 6)).foregroundStyle(theme.inkSecondary)
+                                            Text("\(count) actions").font(theme.font(.printSans(6, .regular))).foregroundStyle(theme.inkSecondary)
                                         }
                                     }
                                     .padding(3)
@@ -285,15 +390,15 @@ struct PDFMonth: View {
                     }
                 }
             }
-            Text("OBJECTIVES").font(.system(size: 8, weight: .bold)).tracking(1).foregroundStyle(theme.accent)
+            Text("Objectives").font(theme.font(.printSans(8, .semibold))).foregroundStyle(theme.inkSecondary)
             if objectives.isEmpty { PDFBlock(label: "Objectives", text: "", lines: 4) }
             ForEach(objectives.prefix(12)) { objective in
                 HStack(spacing: 6) {
-                    Text(objective.isDone ? "☑" : "☐").font(.system(size: 10))
-                    Text(objective.title).font(.system(size: 10))
+                    Text(objective.isDone ? "☑" : "☐").font(theme.font(.printSans(10, .regular)))
+                    Text(objective.title).font(theme.font(.printSans(10, .regular)))
                     Spacer()
                     if let area = objective.area {
-                        Text(area.displayName).font(.system(size: 8)).foregroundStyle(theme.color(area))
+                        Text(area.displayName).font(theme.font(.printSans(8, .regular))).foregroundStyle(theme.color(area))
                     }
                 }
             }
@@ -314,30 +419,30 @@ struct PDFBudget: View {
             HStack(spacing: 40) {
                 VStack(alignment: .leading) {
                     Text(Formatters.money(tag.monthly, code: code)).font(theme.font(.numeral(40))).foregroundStyle(theme.accent)
-                    Text("PER MONTH").font(.system(size: 8, weight: .bold)).foregroundStyle(theme.inkSecondary)
+                    Text("PER MONTH").font(theme.font(.printSans(8, .bold))).foregroundStyle(theme.inkSecondary)
                 }
                 VStack(alignment: .leading) {
                     Text(Formatters.money(tag.annual, code: code)).font(theme.font(.numeral(40)))
-                    Text("PER YEAR").font(.system(size: 8, weight: .bold)).foregroundStyle(theme.inkSecondary)
+                    Text("PER YEAR").font(theme.font(.printSans(8, .bold))).foregroundStyle(theme.inkSecondary)
                 }
             }
-            Text("MONTHLY COST BREAKDOWN").font(.system(size: 8, weight: .bold)).tracking(1).foregroundStyle(theme.accent)
+            Text("Monthly cost breakdown").font(theme.font(.printSans(8, .semibold))).foregroundStyle(theme.inkSecondary)
             ForEach(totals) { total in
                 HStack {
-                    Text(total.category.displayName).font(.system(size: 10, weight: .semibold))
+                    Text(total.category.displayName).font(theme.font(.printSans(10, .semibold)))
                     Spacer()
-                    Text(Formatters.money(total.monthly, code: code)).font(.system(size: 10)).monospacedDigit()
-                    Text(Formatters.money(total.annual, code: code)).font(.system(size: 10)).monospacedDigit().frame(width: 90, alignment: .trailing)
+                    Text(Formatters.money(total.monthly, code: code)).font(theme.font(.printSans(10, .regular))).monospacedDigit()
+                    Text(Formatters.money(total.annual, code: code)).font(theme.font(.printSans(10, .regular))).monospacedDigit().frame(width: 90, alignment: .trailing)
                 }
                 ForEach(plan.sortedBudgetItems.filter { $0.isDreamLife && $0.category == total.category }) { item in
                     HStack {
-                        Text("    \(item.name)").font(.system(size: 9)).foregroundStyle(theme.inkSecondary)
+                        Text("    \(item.name)").font(theme.font(.printSans(9, .regular))).foregroundStyle(theme.inkSecondary)
                         Spacer()
-                        Text(Formatters.money(item.monthlyAmount, code: code)).font(.system(size: 9)).monospacedDigit().foregroundStyle(theme.inkSecondary)
+                        Text(Formatters.money(item.monthlyAmount, code: code)).font(theme.font(.printSans(9, .regular))).monospacedDigit().foregroundStyle(theme.inkSecondary)
                     }
                 }
             }
-            Text("Planning tool, not financial advice.").font(.system(size: 7)).foregroundStyle(theme.inkSecondary)
+            Text("Planning tool, not financial advice.").font(theme.font(.printSans(7, .regular))).foregroundStyle(theme.inkSecondary)
         }
     }
 }
@@ -353,11 +458,11 @@ struct PDFFunding: View {
         VStack(alignment: .leading, spacing: 10) {
             ForEach(plan.sortedFundingSources) { source in
                 HStack {
-                    Text(source.name).font(.system(size: 10, weight: .semibold))
-                    Text(source.kind.displayName).font(.system(size: 8)).foregroundStyle(theme.inkSecondary)
+                    Text(source.name).font(theme.font(.printSans(10, .semibold)))
+                    Text(source.kind.displayName).font(theme.font(.printSans(8, .regular))).foregroundStyle(theme.inkSecondary)
                     Spacer()
-                    Text("now \(Formatters.money(source.currentMonthly, code: code))").font(.system(size: 9)).monospacedDigit()
-                    Text("target \(Formatters.money(source.targetMonthly, code: code))").font(.system(size: 9)).monospacedDigit()
+                    Text("now \(Formatters.money(source.currentMonthly, code: code))").font(theme.font(.printSans(9, .regular))).monospacedDigit()
+                    Text("target \(Formatters.money(source.targetMonthly, code: code))").font(theme.font(.printSans(9, .regular))).monospacedDigit()
                 }
             }
             HStack(spacing: 10) {
@@ -368,7 +473,7 @@ struct PDFFunding: View {
             Grid(alignment: .trailing, horizontalSpacing: 12, verticalSpacing: 3) {
                 GridRow {
                     ForEach(["Month", "Income", "Expenses", "Savings", "Gap"], id: \.self) {
-                        Text($0.uppercased()).font(.system(size: 7, weight: .bold)).foregroundStyle(theme.inkSecondary)
+                        Text($0.uppercased()).font(theme.font(.printSans(7, .bold))).foregroundStyle(theme.inkSecondary)
                     }
                 }
                 ForEach(months) { m in
@@ -379,11 +484,11 @@ struct PDFFunding: View {
                         Text(Formatters.money(m.savings, code: code))
                         Text(Formatters.money(m.gap, code: code)).foregroundStyle(m.gap > 0 ? theme.warning : theme.positive)
                     }
-                    .font(.system(size: 9))
+                    .font(theme.font(.printSans(9, .regular)))
                     .monospacedDigit()
                 }
             }
-            Text("Planning tool, not financial advice.").font(.system(size: 7)).foregroundStyle(theme.inkSecondary)
+            Text("Planning tool, not financial advice.").font(theme.font(.printSans(7, .regular))).foregroundStyle(theme.inkSecondary)
         }
     }
 }
@@ -396,7 +501,7 @@ struct PDFReviews: View {
             ForEach(reviews) { review in
                 VStack(alignment: .leading, spacing: 6) {
                     Text("\(review.kind.displayName) · \(Formatters.monthDay(review.periodStart)) – \(Formatters.monthDay(review.periodEnd))")
-                        .font(.system(size: 11, weight: .bold))
+                        .font(theme.font(.printSans(11, .bold)))
                     HStack(alignment: .top, spacing: 8) {
                         PDFBlock(label: "Wins", text: review.wins, lines: 5)
                         PDFBlock(label: "Lessons", text: review.lessons, lines: 5)

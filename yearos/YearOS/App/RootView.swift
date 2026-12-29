@@ -14,7 +14,7 @@ struct RootView: View {
 
     var body: some View {
         content
-            .frame(minWidth: 900, minHeight: 560)
+            .frame(minWidth: 900, minHeight: 600)
             .themed(environment.themeStore.current, accentOverride: currentPlan?.themeAccent ?? "")
             .environment(coordinator)
             .focusedSceneValue(\.windowCoordinator, coordinator)
@@ -48,7 +48,7 @@ struct RootView: View {
             )
             .id("new-\(year)")
         } else if let plan = currentPlan, plan.isOnboarded {
-            MainSplitView(plan: plan, allPlans: plans)
+            PlannerWindow(plan: plan, allPlans: plans)
                 .id(plan.id)
         } else {
             OnboardingFlowView(

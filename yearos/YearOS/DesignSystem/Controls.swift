@@ -1,25 +1,57 @@
 import SwiftUI
 import YearOSCore
 
-/// The themed checkbox used for actions, objectives and priorities.
-struct CheckButton: View {
+// MARK: - Checkbox
+
+/// A 14-point square: a 1-point ink stroke, sharp corners, and an accent fill
+/// with a cream check that draws in when done. Never a circle.
+struct SquareCheckbox: View {
     @Environment(\.theme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var isOn: Bool
+    var size: CGFloat = 14
+
+    var body: some View {
+        ZStack {
+            Rectangle()
+                .fill(isOn ? theme.accent : Color.clear)
+            Rectangle()
+                .strokeBorder(isOn ? theme.accent : theme.ink, lineWidth: 1)
+            CheckShape()
+                .trim(from: 0, to: isOn ? 1 : 0)
+                .stroke(theme.onAccent, style: StrokeStyle(lineWidth: 1.6, lineCap: .square, lineJoin: .miter))
+                .padding(size * 0.22)
+                .animation(reduceMotion ? nil : .easeOut(duration: 0.22), value: isOn)
+        }
+        .frame(width: size, height: size)
+        .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: isOn)
+        .accessibilityHidden(true)
+    }
+}
+
+/// The check mark's path, drawn left to right so `trim` animates it in.
+struct CheckShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        var p = Path()
+        p.move(to: CGPoint(x: rect.minX, y: rect.midY + rect.height * 0.05))
+        p.addLine(to: CGPoint(x: rect.minX + rect.width * 0.38, y: rect.maxY - rect.height * 0.05))
+        p.addLine(to: CGPoint(x: rect.maxX, y: rect.minY + rect.height * 0.08))
+        return p
+    }
+}
+
+/// The checkbox used for actions, objectives, priorities and goals.
+struct CheckButton: View {
+    var isOn: Bool
     var title: String
     var tint: Color?
-    var size: CGFloat = 18
+    var size: CGFloat = 14
     var action: () -> Void
 
     var body: some View {
-        let symbols = theme.spec.decorations.checkboxStyle.symbols
         Button(action: action) {
-            Image(systemName: isOn ? symbols.on : symbols.off)
-                .font(.system(size: size, weight: .medium))
-                .foregroundStyle(isOn ? (tint ?? theme.accent) : theme.inkSecondary)
-                .scaleEffect(isOn && !reduceMotion ? 1.0 : 0.96)
-                .animation(reduceMotion ? nil : .spring(response: 0.22, dampingFraction: 0.55), value: isOn)
-                .frame(width: size + 8, height: size + 8)
+            SquareCheckbox(isOn: isOn, size: min(max(size, 12), 18))
+                .frame(width: 26, height: 26)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -28,6 +60,28 @@ struct CheckButton: View {
         .accessibilityIdentifier("check-\(title)")
         .help(isOn ? "Mark not done" : "Mark done")
     }
+}
+
+// MARK: - Paper inputs
+
+/// The paper underline every input sits on: strong hairline, accent when focused.
+struct PaperUnderline: ViewModifier {
+    @Environment(\.theme) private var theme
+    var focused: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .padding(.bottom, theme.space(0.75))
+            .overlay(alignment: .bottom) {
+                Rectangle()
+                    .fill(focused ? theme.accent : theme.hairlineStrong)
+                    .frame(height: focused ? 1.5 : 1)
+            }
+    }
+}
+
+extension View {
+    func paperUnderline(focused: Bool) -> some View { modifier(PaperUnderline(focused: focused)) }
 }
 
 /// A one-line field that adds an item on Return and clears itself.
@@ -41,10 +95,11 @@ struct InlineAddField: View {
 
     var body: some View {
         HStack(spacing: theme.space(1)) {
-            Image(systemName: "plus.circle.fill")
+            Text("+")
+                .font(theme.font(.answer))
                 .foregroundStyle(theme.accent)
                 .accessibilityHidden(true)
-            TextField(placeholder, text: $text)
+            TextField(placeholder, text: $text, prompt: Text(placeholder).foregroundStyle(theme.inkTertiary))
                 .textFieldStyle(.plain)
                 .font(theme.font(.body))
                 .focused($focused)
@@ -52,16 +107,8 @@ struct InlineAddField: View {
                 .accessibilityIdentifier(identifier)
                 .accessibilityLabel(placeholder)
         }
-        .padding(.horizontal, theme.space(1.5))
-        .padding(.vertical, theme.space(1))
-        .background(
-            RoundedRectangle(cornerRadius: min(theme.cornerRadius, 10), style: .continuous)
-                .fill(theme.surfaceSecondary)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: min(theme.cornerRadius, 10), style: .continuous)
-                .strokeBorder(focused ? theme.accent : theme.hairline, lineWidth: 1)
-        )
+        .padding(.vertical, theme.space(0.75))
+        .paperUnderline(focused: focused)
     }
 
     private func submit() {
@@ -73,8 +120,8 @@ struct InlineAddField: View {
     }
 }
 
-/// A multi-line text field styled for editorial pages. Edits write straight
-/// to the binding, which autosaves.
+/// A multi-line text field on paper: no box, no fill, a hairline underline.
+/// Edits write straight to the binding, which autosaves.
 struct EditorialTextField: View {
     @Environment(\.theme) private var theme
     var label: String
@@ -82,23 +129,25 @@ struct EditorialTextField: View {
     var placeholder: String = ""
     var role: ResolvedTheme.FontRole = .body
     var minLines: Int = 1
+    var showsLabel = false
+    @FocusState private var focused: Bool
 
     var body: some View {
-        TextField(label, text: $text, prompt: Text(placeholder).foregroundStyle(theme.inkSecondary.opacity(0.7)), axis: .vertical)
-            .textFieldStyle(.plain)
-            .font(theme.font(role))
-            .lineLimit(minLines...)
-            .padding(theme.space(1.25))
-            .background(
-                RoundedRectangle(cornerRadius: min(theme.cornerRadius, 10), style: .continuous)
-                    .fill(theme.surfaceSecondary.opacity(0.6))
-            )
-            .accessibilityLabel(label)
+        VStack(alignment: .leading, spacing: theme.space(0.5)) {
+            if showsLabel { QuietLabel(text: label) }
+            TextField(label, text: $text, prompt: Text(placeholder).foregroundStyle(theme.inkTertiary), axis: .vertical)
+                .textFieldStyle(.plain)
+                .font(theme.font(role))
+                .lineLimit(minLines...)
+                .focused($focused)
+                .paperUnderline(focused: focused)
+                .accessibilityLabel(label)
+        }
     }
 }
 
 /// A Decimal amount field. Money is edited as a plain number and shown with
-/// the plan's currency code beside it.
+/// the plan's currency code beside it, right-aligned in tabular figures.
 struct MoneyField: View {
     @Environment(\.theme) private var theme
     var label: String
@@ -106,6 +155,7 @@ struct MoneyField: View {
     var currencyCode: String
     var width: CGFloat = 110
     var identifier: String = ""
+    @FocusState private var focused: Bool
 
     var body: some View {
         HStack(spacing: 4) {
@@ -114,10 +164,13 @@ struct MoneyField: View {
                 .foregroundStyle(theme.inkSecondary)
                 .accessibilityHidden(true)
             TextField(label, value: $value, format: .number.precision(.fractionLength(0...2)))
-                .textFieldStyle(.roundedBorder)
+                .textFieldStyle(.plain)
+                .font(theme.font(.body))
                 .multilineTextAlignment(.trailing)
                 .monospacedDigit()
+                .focused($focused)
                 .frame(width: width)
+                .paperUnderline(focused: focused)
                 .accessibilityLabel("\(label), \(currencyCode)")
                 .accessibilityIdentifier(identifier)
         }
@@ -126,51 +179,61 @@ struct MoneyField: View {
 
 /// A Double field for goal metrics.
 struct NumberField: View {
+    @Environment(\.theme) private var theme
     var label: String
     @Binding var value: Double
     var width: CGFloat = 90
+    @FocusState private var focused: Bool
 
     var body: some View {
         TextField(label, value: $value, format: .number.precision(.fractionLength(0...2)))
-            .textFieldStyle(.roundedBorder)
+            .textFieldStyle(.plain)
+            .font(theme.font(.body))
             .multilineTextAlignment(.trailing)
             .monospacedDigit()
+            .focused($focused)
             .frame(width: width)
+            .paperUnderline(focused: focused)
             .accessibilityLabel(label)
     }
 }
 
 /// Edits an optional Double (such as a goal's target) with a plain field.
 struct OptionalNumberField: View {
+    @Environment(\.theme) private var theme
     var label: String
     @Binding var value: Double?
     var width: CGFloat = 90
+    @FocusState private var focused: Bool
 
     var body: some View {
         TextField(label, value: Binding(
             get: { value ?? 0 },
             set: { value = $0 == 0 ? nil : $0 }
         ), format: .number.precision(.fractionLength(0...2)))
-        .textFieldStyle(.roundedBorder)
+        .textFieldStyle(.plain)
+        .font(theme.font(.body))
         .multilineTextAlignment(.trailing)
         .monospacedDigit()
+        .focused($focused)
         .frame(width: width)
+        .paperUnderline(focused: focused)
         .accessibilityLabel(label)
     }
 }
 
-/// "Edited 3 minutes ago", for autosaved pages.
+/// "Saved · edited 3 minutes ago", for autosaved pages.
 struct EditedStamp: View {
     @Environment(\.theme) private var theme
     var date: Date
 
     var body: some View {
         HStack(spacing: 4) {
-            Image(systemName: "checkmark.icloud")
+            Image(systemName: "checkmark")
                 .accessibilityHidden(true)
-            Text("Saved · edited ") + Text(date, style: .relative) + Text(" ago")
+            Text("Saved · edited \(date, style: .relative) ago")
         }
-        .font(theme.font(.caption))
+        .font(theme.font(.micro))
         .foregroundStyle(theme.inkSecondary)
     }
 }

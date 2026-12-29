@@ -33,7 +33,7 @@ final class ThemeStore {
         persist()
     }
 
-    /// Changes one part of the current theme, e.g. `update { $0.light.accent = "#FF0080" }`.
+    /// Changes one part of the current theme, e.g. `update { $0.light.accent = "#4A0E18" }`.
     func update(_ change: (inout ThemeSpec) -> Void) {
         var copy = current
         change(&copy)

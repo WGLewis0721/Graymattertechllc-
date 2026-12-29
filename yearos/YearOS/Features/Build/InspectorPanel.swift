@@ -195,7 +195,7 @@ struct GoalInspector: View {
                         Text("\(done) of \(actions.count) linked actions done").font(theme.font(.caption)).foregroundStyle(theme.inkSecondary)
                     }
                     ForEach(actions.prefix(12)) { a in
-                        Label("\(Formatters.monthDay(a.date)) · \(a.title)", systemImage: a.isDone ? "checkmark.circle.fill" : "circle")
+                        Label("\(Formatters.monthDay(a.date)) · \(a.title)", systemImage: a.isDone ? "checkmark.square.fill" : "square")
                             .font(theme.font(.callout))
                     }
                 }

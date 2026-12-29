@@ -20,29 +20,25 @@ struct ColorsPanel: View {
                 Text("Dark Mode colors").tag(true)
             }
             .pickerStyle(.segmented)
-            group("Surfaces and text") {
-                row("Background", \.background)
-                row("Cards", \.surface)
-                row("Inputs and stripes", \.surfaceSecondary)
-                row("Text", \.ink)
-                row("Secondary text", \.inkSecondary)
-                row("Borders", \.hairline)
-            }
-            group("Brand") {
-                row("Accent", \.accent)
-                row("Text on accent", \.onAccent)
-                row("Positive", \.positive)
-                row("Warning", \.warning)
-            }
-            group("Life areas") {
-                ForEach(LifeArea.allCases) { area in
-                    row(area.fullName, \.areas[area])
+            ForEach(Self.groups, id: \.0) { group in
+                self.group(group.0) {
+                    ForEach(ThemePalette.keyPaths.filter { group.1.contains($0.key) }, id: \.key) { entry in
+                        row(entry.label, entry.path)
+                    }
                 }
             }
             Text("Tip: the contrast list under the preview tells you if any text becomes hard to read.")
                 .font(theme.font(.caption)).foregroundStyle(theme.inkSecondary)
         }
     }
+
+    static let groups: [(String, [String])] = [
+        ("Paper and ink", ["background", "surface", "surfaceSecondary", "ink", "inkSecondary", "inkTertiary", "hairline", "hairlineStrong"]),
+        ("Accent", ["accent", "accentHover", "accentPressed", "accentSoft", "onAccent"]),
+        ("Tan", ["gold", "goldButton", "goldDeep", "onGold"]),
+        ("Bands", ["band", "bandAccent", "onBand", "bandMuted"]),
+        ("Signals and photographs", ["positive", "warning", "photoOverlay"])
+    ]
 
     private func group<C: View>(_ title: String, @ViewBuilder _ content: () -> C) -> some View {
         VStack(alignment: .leading, spacing: theme.space(1)) {
@@ -74,14 +70,15 @@ struct HexColorRow: View {
             Text(label).frame(maxWidth: .infinity, alignment: .leading)
             TextField("Hex", text: $text)
                 .textFieldStyle(.roundedBorder)
-                .font(.system(.body, design: .monospaced))
+                .themeFont(.body)
+                .monospaced()
                 .frame(width: 100)
                 .onSubmit {
                     if let normalized = ColorMath.normalizedHex(text) { onChange(normalized) } else { text = hex }
                 }
                 .accessibilityLabel("\(label) hex code")
             ColorPicker(label, selection: Binding(
-                get: { Color(hex: hex) },
+                get: { Color(hex: hex) }, // style-audit: allow (edits the theme's own colors)
                 set: { color in if let h = color.hexString { onChange(h) } }
             ), supportsOpacity: false)
             .labelsHidden()
@@ -135,7 +132,7 @@ struct TypePanel: View {
                 GroupLabel(text: "Text size", trailing: "\(Int((t.textScale * 100).rounded()))%")
                 Slider(value: binding(\.textScale), in: 0.85...1.5, step: 0.05) {
                     Text("Text size")
-                } minimumValueLabel: { Text("A").font(.caption) } maximumValueLabel: { Text("A").font(.title2) }
+                } minimumValueLabel: { Text("A").themeFont(.helper) } maximumValueLabel: { Text("A").themeFont(.sectionTitle) }
                 Text("Makes every screen easier to read. macOS doesn't offer system-wide Dynamic Type for Mac apps, so this is where text size lives.")
                     .font(theme.font(.caption)).foregroundStyle(theme.inkSecondary)
             }
@@ -231,18 +228,11 @@ struct DecorationsPanel: View {
             .card()
             VStack(alignment: .leading, spacing: theme.space(1)) {
                 GroupLabel(text: "Checking things off")
-                Picker("Checkbox", selection: binding(\.checkboxStyle)) {
-                    Text("Circle").tag(CheckboxStyle.circle)
-                    Text("Square").tag(CheckboxStyle.square)
-                    Text("Heart").tag(CheckboxStyle.heart)
-                    Text("Star").tag(CheckboxStyle.star)
-                }
-                .pickerStyle(.segmented)
                 Picker("Celebration", selection: binding(\.celebration)) {
                     ForEach(CelebrationChoice.allCases, id: \.self) { Text($0.rawValue.capitalized).tag($0) }
                 }
                 .pickerStyle(.segmented)
-                Text("Celebrations are skipped when Reduce Motion is on.").font(theme.font(.caption)).foregroundStyle(theme.inkSecondary)
+                Text("Off by default. Celebrations are skipped when Reduce Motion is on.").font(theme.font(.caption)).foregroundStyle(theme.inkSecondary)
             }
             .card()
             VStack(alignment: .leading, spacing: theme.space(1)) {
@@ -312,7 +302,7 @@ struct StickersPanel: View {
                 LazyVGrid(columns: Array(repeating: GridItem(.fixed(40)), count: 8), spacing: 6) {
                     ForEach(quickPicks, id: \.self) { emoji in
                         Button(emoji) { add(emoji) }
-                            .font(.system(size: 24))
+                            .themeFont(.printSans(24, .regular))
                             .buttonStyle(.plain)
                             .accessibilityLabel("Add \(emoji) sticker")
                     }

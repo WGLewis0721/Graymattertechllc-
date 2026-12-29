@@ -3,9 +3,19 @@ import SwiftData
 import SwiftUI
 import YearOSCore
 
-/// Review: weekly, monthly, quarterly and annual reviews, and progress charts.
+/// Sections 15 and 16: weekly and monthly reviews, or quarterly and annual
+/// reviews, as editorial journal pages, with progress charts.
 struct ReviewView: View {
+    enum Scope {
+        case weeklyMonthly, quarterlyAnnual
+
+        var kinds: [ReviewKind] { self == .weeklyMonthly ? [.weekly, .monthly] : [.quarterly, .annual] }
+        var section: PlannerSection { self == .weeklyMonthly ? .weeklyMonthlyReviews : .quarterlyAnnualReviews }
+        var headline: String { self == .weeklyMonthly ? "Look back, *adjust*" : "Keep what *worked*" }
+    }
+
     var plan: YearPlan
+    var scope: Scope = .weeklyMonthly
     @Query private var reviews: [Review]
     @Environment(\.modelContext) private var context
     @Environment(\.theme) private var theme
@@ -16,27 +26,29 @@ struct ReviewView: View {
         case review(UUID)
     }
 
-    init(plan: YearPlan) {
+    init(plan: YearPlan, scope: Scope = .weeklyMonthly) {
         self.plan = plan
+        self.scope = scope
         let planID = plan.id
         _reviews = Query(filter: #Predicate<Review> { $0.planID == planID }, sort: \Review.periodStart, order: .reverse)
     }
 
     var body: some View {
         HStack(spacing: 0) {
-            VStack(alignment: .leading, spacing: theme.space(1)) {
-                Menu {
-                    ForEach(ReviewKind.allCases, id: \.self) { kind in
-                        Button("\(kind.displayName) review") { start(kind) }
+            VStack(alignment: .leading, spacing: theme.space(1.5)) {
+                PageHeader(section: scope.section, headline: scope.headline, deck: nil)
+                    .padding([.horizontal, .top], theme.space(3))
+                HStack(spacing: theme.space(2)) {
+                    ForEach(scope.kinds, id: \.self) { kind in
+                        Button("New \(kind.displayName.lowercased())") { start(kind) }
+                            .buttonStyle(OutlineButtonStyle())
                     }
-                } label: {
-                    Label("Start a review", systemImage: "plus")
                 }
+                .padding(.horizontal, theme.space(3))
                 .accessibilityIdentifier("review-start")
-                .padding(theme.space(1.5))
                 List(selection: $selection) {
-                    Label("Progress charts", systemImage: "chart.xyaxis.line").tag(ReviewSelection.progress)
-                    ForEach(ReviewKind.allCases, id: \.self) { kind in
+                    Text("Progress, by the numbers").tag(ReviewSelection.progress)
+                    ForEach(scope.kinds, id: \.self) { kind in
                         let list = reviews.filter { $0.kind == kind }
                         if !list.isEmpty {
                             Section(kind.displayName) {
@@ -44,7 +56,7 @@ struct ReviewView: View {
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(periodLabel(review))
                                         if let energy = review.energyScore {
-                                            Text("Energy \(energy)/10").font(.caption).foregroundStyle(.secondary)
+                                            Text("Energy \(energy) of 10").font(theme.font(.micro)).foregroundStyle(theme.inkSecondary)
                                         }
                                     }
                                     .tag(ReviewSelection.review(review.id))
@@ -63,9 +75,9 @@ struct ReviewView: View {
                 .listStyle(.sidebar)
                 .scrollContentBackground(.hidden)
             }
-            .frame(width: 250)
-            .background(theme.surfaceSecondary.opacity(0.4))
-            Divider()
+            .frame(width: 290)
+            .background(theme.surface)
+            Rectangle().fill(theme.hairline).frame(width: 1)
             Group {
                 switch selection {
                 case .review(let id):
@@ -152,7 +164,7 @@ struct ProgressChartsView: View {
                                 .foregroundStyle(by: .value("Series", "Dream-life cost"))
                         }
                     }
-                    .chartForegroundStyleScale(["Income": theme.positive, "Dream-life cost": theme.accent])
+                    .chartForegroundStyleScale(["Income": theme.gold, "Dream-life cost": theme.accent])
                     .chartXScale(domain: 1...12)
                 }
             }

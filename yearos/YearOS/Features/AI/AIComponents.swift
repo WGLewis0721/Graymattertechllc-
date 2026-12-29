@@ -24,13 +24,13 @@ struct AIDisclosureSheet: View {
                            subtitle: "This sends the text below from this Mac directly to \(environment.ai.provider.host) with your own API key. Nothing else leaves your Mac: no other plan data, no files, no analytics. Your key stays in the macOS Keychain. The reply comes back as a draft for you to edit; nothing is saved until you accept it.")
             ScrollView {
                 Text(environment.ai.disclosure(system: request.system, user: request.user))
-                    .font(.system(.caption, design: .monospaced))
+                    .themeFont(.helper).monospaced()
                     .textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(theme.space(1.5))
             }
             .frame(minHeight: 220, maxHeight: 340)
-            .background(RoundedRectangle(cornerRadius: 8).fill(theme.surfaceSecondary))
+            .background(Rectangle().fill(theme.surface))
             Toggle("Don't show this before every request (you can still view prompts in each preview)", isOn: $dontAskAgain)
                 .toggleStyle(.checkbox)
             HStack {

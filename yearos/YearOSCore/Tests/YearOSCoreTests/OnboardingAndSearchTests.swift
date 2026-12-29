@@ -22,20 +22,68 @@ final class OnboardingTests: XCTestCase {
 
     func testQuestionsInOrderWithYearInterpolation() {
         let qs = OnboardingScript.questions(year: 2027, neutralWording: false)
-        XCTAssertEqual(qs.map(\.key), [.identity, .fiveBiggest, .innerGoals, .leavingBehind, .currentRoutine, .careerGoals])
+        XCTAssertEqual(qs.count, 20)
+        XCTAssertEqual(qs.map(\.number), Array(1...20))
+        XCTAssertEqual(Set(qs.map(\.key)).count, 20, "Every question writes its own answer")
+        XCTAssertEqual(qs[0].section, "The Vision")
         XCTAssertEqual(qs[0].prompt, "Describe the woman you want to become by December 31, 2027.")
+        XCTAssertEqual(qs[0].helper, "How does she live, think, work and carry herself?")
+        XCTAssertEqual(qs[0].starter, "I want to become,")
+        XCTAssertEqual(qs[0].photo, "q01-vision")
         XCTAssertEqual(qs[1].prompt, "What are the five biggest things you want to accomplish in 2027?")
-        XCTAssertEqual(qs[2].prompt, "What are your spiritual, mental, physical, and emotional goals for 2027?")
+        XCTAssertEqual(qs[1].helper, "One per line works well. Big, small, private: all of it counts.")
+        XCTAssertEqual(qs[1].placeholder, "Write freely. A few honest lines are enough.")
+        XCTAssertEqual(qs[3].section, "The Expiration List")
         XCTAssertEqual(qs[3].prompt, "What are you leaving behind in 2026?")
-        XCTAssertEqual(qs[4].prompt, "What does your current health, fitness, nutrition, and sleep routine look like?")
-        XCTAssertEqual(qs[5].prompt, "What are your business or career goals for 2027?")
-        XCTAssertEqual(qs[1].fields.count, 5)
-        XCTAssertEqual(qs[2].fields.map(\.label), ["Spiritual", "Mental", "Physical", "Emotional"])
-        XCTAssertEqual(qs[4].fields.map(\.label), ["Health", "Fitness", "Nutrition", "Sleep"])
-        XCTAssertNotNil(qs[5].amountField)
+        XCTAssertEqual(qs[3].helper, "Habits, excuses, behaviors, beliefs or situations.")
+        XCTAssertEqual(qs[3].starter, "In 2026 I'm leaving behind")
+        XCTAssertEqual(qs[8].section, "Business")
+        XCTAssertEqual(qs[8].prompt, "What do you currently do for a living?")
+        XCTAssertEqual(qs[8].helper, "Include the skills, expertise, professional experience or knowledge you already have.")
+        XCTAssertEqual(qs[8].photo, "q09-business")
+        XCTAssertNotNil(qs[9].amountField)
+        XCTAssertTrue(qs.allSatisfy { !$0.helper.isEmpty && !$0.photo.isEmpty && !$0.section.isEmpty })
         let neutral = OnboardingScript.questions(year: 2030, neutralWording: true)
         XCTAssertEqual(neutral[0].prompt, "Describe the person you want to become by December 31, 2030.")
         XCTAssertEqual(neutral[3].prompt, "What are you leaving behind in 2029?")
+    }
+
+    func testStarterPhraseAloneIsNotAnAnswer() {
+        let q = OnboardingScript.questions(year: 2027, neutralWording: false)[0]
+        XCTAssertFalse(q.isMeaningful("I want to become, "))
+        XCTAssertFalse(q.isMeaningful("   "))
+        XCTAssertTrue(q.isMeaningful("I want to become, calm and rich."))
+        var a = OnboardingAnswers()
+        a.identity = q.initialText
+        XCTAssertFalse(a.isAnswered(q))
+    }
+
+    func testResumeStepMapsTheSixQuestionFlow() {
+        XCTAssertEqual(OnboardingScript.resumeStep(fromStored: 0), 0)
+        XCTAssertEqual(OnboardingScript.resumeStep(fromStored: 1), 1)
+        XCTAssertEqual(OnboardingScript.resumeStep(fromStored: 5), 12)
+        XCTAssertEqual(OnboardingScript.resumeStep(fromStored: 7), 21)
+        XCTAssertEqual(OnboardingScript.resumeStep(fromStored: OnboardingScript.storedValue(forStep: 9)), 9)
+    }
+
+    func testOldAnswersMigrateWithoutLoss() {
+        var old = OnboardingAnswers()
+        old.health = "Annual checkup"
+        old.sleep = "Six hours"
+        old.fiveBiggest = ["Save $10,000", "Run a half", "", "", ""]
+        let next = old.migratedToTwentyQuestions()
+        XCTAssertEqual(next.value(forKey: AnswerKey.routine), "Health: Annual checkup\nSleep: Six hours")
+        XCTAssertEqual(next.health, "Annual checkup", "Earlier fields are kept")
+        XCTAssertEqual(next.value(forKey: AnswerKey.fiveBiggest), "Save $10,000\nRun a half")
+        var edited = next
+        edited.setValue("One\nTwo\nThree\nFour\nFive\nSix", forKey: AnswerKey.fiveBiggest)
+        XCTAssertEqual(edited.fiveBiggest, ["One", "Two", "Three", "Four", "Five; Six"])
+        let data = try! JSONEncoder().encode(edited)
+        XCTAssertEqual(try! JSONDecoder().decode(OnboardingAnswers.self, from: data), edited)
+        let legacyJSON = #"{"identity":"Calm","fiveBiggest":["A","","","",""]}"#
+        let legacy = try! JSONDecoder().decode(OnboardingAnswers.self, from: Data(legacyJSON.utf8))
+        XCTAssertEqual(legacy.identity, "Calm")
+        XCTAssertTrue(legacy.extra.isEmpty)
     }
 
     func testAnswerKeysRoundTrip() {
@@ -57,9 +105,13 @@ final class OnboardingTests: XCTestCase {
 
     func testQuestionTextForKeys() {
         XCTAssertEqual(OnboardingScript.questionText(forAnswerKey: AnswerKey.spiritual, year: 2027, neutralWording: false),
-                       "What are your spiritual, mental, physical, and emotional goals for 2027? — Spiritual")
+                       "What are your spiritual and emotional goals for 2027?")
         XCTAssertEqual(OnboardingScript.questionText(forAnswerKey: AnswerKey.identity, year: 2027, neutralWording: true),
                        "Describe the person you want to become by December 31, 2027.")
+        XCTAssertEqual(OnboardingScript.questionText(forAnswerKey: AnswerKey.biggest(3), year: 2027, neutralWording: false),
+                       "What are the five biggest things you want to accomplish in 2027?")
+        XCTAssertEqual(OnboardingScript.questionText(forAnswerKey: AnswerKey.health, year: 2027, neutralWording: false),
+                       "Your current routine — Health")
     }
 
     func testTemplateGeneratesCompletePlan() {
@@ -107,7 +159,7 @@ final class OnboardingTests: XCTestCase {
         let today = cal.date(year: 2027, month: 5, day: 3, hour: 9)
         let draft = PlanTemplateGenerator.generate(from: OnboardingAnswers(), year: 2027, today: today, calendar: cal)
         XCTAssertTrue(draft.headlineGoals.isEmpty)
-        XCTAssertEqual(draft.monthlyObjectives.count, 60)
+        XCTAssertEqual(draft.monthlyObjectives.count, LifeArea.allCases.count * 12)
         XCTAssertEqual(draft.weeklyPriorities.count, 1)
         XCTAssertEqual(draft.dailyActions.count, 1)
         XCTAssertEqual(draft.dailyActions[0].date, cal.date(year: 2027, month: 5, day: 3))
@@ -122,8 +174,9 @@ final class OnboardingTests: XCTestCase {
         XCTAssertEqual(next.identity, a.identity)
         XCTAssertEqual(next.leavingBehind, a.leavingBehind)
         XCTAssertEqual(next.fiveBiggest, ["", "", "", "", ""])
-        XCTAssertTrue(a.isAnswered(.fiveBiggest))
-        XCTAssertFalse(OnboardingAnswers().isAnswered(.identity))
+        let qs = OnboardingScript.questions(year: 2027, neutralWording: false)
+        XCTAssertTrue(a.isAnswered(qs[1]))
+        XCTAssertFalse(OnboardingAnswers().isAnswered(qs[0]))
     }
 
     func testAreaClassifierAndTargetExtractor() {

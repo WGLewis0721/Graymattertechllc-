@@ -14,12 +14,11 @@ struct YearOSApp: App {
                 .modelContainer(environment.container)
                 .defaultAppStorage(Prefs.store)
         }
-        .defaultSize(width: 1240, height: 760)
+        .defaultSize(width: 1360, height: 860)
         .windowResizability(.contentMinSize)
+        .windowStyle(.hiddenTitleBar)
         .commands {
             YearOSCommands()
-            SidebarCommands()
-            ToolbarCommands()
             InspectorCommands()
         }
 
@@ -53,7 +52,7 @@ struct YearOSApp: App {
                 .modelContainer(environment.container)
                 .defaultAppStorage(Prefs.store)
         } label: {
-            Label(Brand.appName, systemImage: "checkmark.circle.fill")
+            Label(Brand.appName, systemImage: "checkmark.square")
         }
         .menuBarExtraStyle(.window)
     }

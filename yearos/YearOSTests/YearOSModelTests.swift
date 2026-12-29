@@ -101,6 +101,38 @@ final class YearOSModelTests: XCTestCase {
         let identity = plan.answer(for: AnswerKey.identity)
         XCTAssertEqual(identity?.answerText, answers.identity)
         XCTAssertEqual(identity?.questionText, "Describe the woman you want to become by December 31, 2027.")
+        // The six pillar pages and the ordinary Tuesday are written too.
+        for area in LifeArea.allCases {
+            XCTAssertFalse(PlanBuilder.pageText(AnswerKey.pillarStandard(area), plan: plan).isEmpty, area.rawValue)
+        }
+        XCTAssertEqual(OrdinaryDay.parse(PlanBuilder.pageText(AnswerKey.tuesdaySchedule, plan: plan)).rows.count, 10)
+        XCTAssertEqual(PlanBuilder.pageText(AnswerKey.standing, plan: plan), "Time after work\nFear of charging what I'm worth\nNo savings cushion")
+        XCTAssertEqual(plan.goal(sourceKey: AnswerKey.brand)?.area, .brand)
+    }
+
+    func testPlansSavedBeforeSixPillarsUpgradeWithoutLosingAnything() {
+        let (container, context) = makeStore()
+        _ = container
+        let plan = PlanBuilder.startDraftPlan(year: 2027, carryForward: nil, context: context, neutralWording: false)
+        // A plan as the six-question version saved it: answers, goals, no pillar pages.
+        PlanBuilder.setAnswer("Calm and solvent", key: AnswerKey.identity, plan: plan, context: context, neutralWording: false)
+        PlanBuilder.setAnswer("Six hours", key: AnswerKey.sleep, plan: plan, context: context, neutralWording: false)
+        let brand = PlanOps.addGoal("Grow my Instagram audience to 20k followers", area: .business, horizon: .annual, plan: plan, context: context)
+        let business = PlanOps.addGoal("Sign ten clients", area: .business, horizon: .annual, plan: plan, context: context)
+        plan.onboardingCompletedAt = .nowMillis
+        PlanBuilder.upgradeToSixPillars(plan, context: context)
+
+        XCTAssertEqual(brand.area, .brand)
+        XCTAssertEqual(business.area, .business)
+        XCTAssertEqual(plan.identityStatement, "Calm and solvent")
+        XCTAssertEqual(plan.routineSleep, "Six hours")
+        XCTAssertEqual(plan.answer(for: AnswerKey.routine)?.answerText, "Sleep: Six hours")
+        XCTAssertEqual(PlanBuilder.pageText(AnswerKey.pillarTarget(.brand), plan: plan), brand.title)
+        XCTAssertFalse(PlanBuilder.pageText(AnswerKey.tuesdaySchedule, plan: plan).isEmpty)
+        // Running it again changes nothing.
+        PlanBuilder.setPageText("My own standard", key: AnswerKey.pillarStandard(.body), plan: plan, context: context)
+        PlanBuilder.upgradeToSixPillars(plan, context: context)
+        XCTAssertEqual(PlanBuilder.pageText(AnswerKey.pillarStandard(.body), plan: plan), "My own standard")
     }
 
     func testEditingAnAnswerUpdatesThePlanAndHeadlineGoal() {
@@ -274,11 +306,11 @@ final class YearOSModelTests: XCTestCase {
         _ = container
         let plan = DemoData.createDemoPlan(year: 2027, context: context)
         for paper in PaperSize.allCases {
-            let data = PlannerPDF.render(plan: plan, theme: .blushBow, paper: paper)
+            let data = PlannerPDF.render(plan: plan, theme: .linenAndEspresso, paper: paper)
             XCTAssertEqual(String(decoding: data.prefix(4), as: UTF8.self), "%PDF")
             let document = try XCTUnwrap(PDFDocument(data: data))
-            // Cover, Define, 3 annual, 4 quarterly, 12 monthly, 2 budget, at least 1 review.
-            XCTAssertGreaterThanOrEqual(document.pageCount, 24)
+            // Cover, identity, 3 annual, Tuesday, 6 pillars, 4 quarterly, 12 monthly, 2 budget, at least 1 review.
+            XCTAssertGreaterThanOrEqual(document.pageCount, 31)
             let bounds = try XCTUnwrap(document.page(at: 0)).bounds(for: .mediaBox)
             XCTAssertEqual(bounds.size.width, paper.size.width, accuracy: 1)
             XCTAssertEqual(bounds.size.height, paper.size.height, accuracy: 1)

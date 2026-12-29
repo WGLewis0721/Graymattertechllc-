@@ -74,7 +74,7 @@ struct OnboardingFinishView: View {
     private var aiBox: some View {
         if environment.ai.isAvailable {
             HStack(alignment: .top, spacing: theme.space(2)) {
-                Image(systemName: "sparkles").font(.title2).foregroundStyle(theme.accent).accessibilityHidden(true)
+                Image(systemName: "sparkles").themeFont(.sectionTitle).foregroundStyle(theme.accent).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: theme.space(1)) {
                     Text(usedAI ? "Drafted with AI. Review it below." : "Want a smarter first draft?").font(theme.font(.headline))
                     Text("AI can write specific quarterly goals, monthly objectives and first-week priorities from your answers. You'll see exactly what's sent first, and you can edit or drop every item.")
