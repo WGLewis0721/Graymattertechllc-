@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: 'Cormorant Garamond'; src: url('assets/fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; }
+      @font-face { font-family: 'Cormorant Garamond'; src: url('assets/fonts/cormorant-garamond-latin-600-italic.woff2') format('woff2'); font-weight: 600; font-style: italic; }
+      :root { --ground: #09080c; --ink: #F4EDE0; --accent: #E8B04B; --font-display: 'Cormorant Garamond', serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1920px; height: 1080px; }
+      .foot { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+      #dip { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 50; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="61" data-width="1920" data-height="1080">
+      <video id="g1" class="clip foot" src="assets/gemini1080.mp4" data-start="0.0" data-duration="10.0" data-media-start="0.0" data-track-index="1" muted playsinline></video>
+      <video id="g2" class="clip foot" src="assets/gemini1080.mp4" data-start="14.0" data-duration="5.0" data-media-start="10.2" data-track-index="1" muted playsinline></video>
+      <video id="g3" class="clip foot" src="assets/gemini1080.mp4" data-start="24.0" data-duration="4.6" data-media-start="15.3" data-track-index="1" muted playsinline></video>
+      <video id="g4" class="clip foot" src="assets/gemini1080.mp4" data-start="28.6" data-duration="6.4" data-media-start="22.0" data-track-index="1" muted playsinline></video>
+      <video id="g5" class="clip foot" src="assets/gemini1080.mp4" data-start="43.0" data-duration="6.0" data-media-start="30.6" data-track-index="1" muted playsinline></video>
+      <video id="g6" class="clip foot" src="assets/gemini1080.mp4" data-start="53.0" data-duration="3.5" data-media-start="36.8" data-track-index="1" muted playsinline></video>
+      <div id="scatter" data-composition-id="scatter" data-composition-src="compositions/scatter.html" data-start="10.0" data-duration="4.0" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="rewrite" data-composition-id="rewrite" data-composition-src="compositions/rewrite.html" data-start="19.0" data-duration="5.0" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="onefolder" data-composition-id="onefolder" data-composition-src="compositions/onefolder.html" data-start="35.0" data-duration="8.0" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="ledger" data-composition-id="ledger" data-composition-src="compositions/ledger.html" data-start="49.0" data-duration="4.0" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="56.5" data-duration="4.5" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="dip" class="clip" data-start="0" data-duration="61" data-track-index="3"></div>
+      <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="61" data-track-index="4"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.set('#dip', { opacity: 1 }, 0);
+      // dip cuts: outgoing frame darkens for 3 frames before the cut into a graphic
+      [10.0, 19.0, 49.0].forEach(t => { tl.fromTo('#dip', { opacity: 0 }, { opacity: .45, duration: .125, ease: 'none' }, t - .125); tl.set('#dip', { opacity: 0 }, t); });
+      tl.fromTo('#dip', { opacity: 1 }, { opacity: 0, duration: .6, ease: 'power2.out' }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

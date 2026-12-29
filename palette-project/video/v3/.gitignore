@@ -1,0 +1,8 @@
+out/
+src/
+hf/assets/gemini1080.mp4
+hf/assets/mix.wav
+hf/.hyperframes/
+hf/renders/
+mix_raw.f32
+*.mp3

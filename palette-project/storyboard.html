@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palette storyboard</title>
+<meta name="claude:search" content="Storyboard and product mock-ups for Palette, a Rust desktop app that gives every AI agent one shared folder of skills and SaaS connections. Includes a scrubbable animation of 24 app windows collapsing onto a painter's palette and becoming the app icon, 17 storyboard frames for a 90-second commercial with voiceover and music cues, and four app screens. Dark ink and gold look, like a film pitch deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: one long film-deck column; stage first, then frames grid, then app screens */
+  --ink:#0E0B14; --ink2:#17121F; --line:#2A2336; --paper:#F4EDE0; --mute:#A79FB5;
+  --gold:#E8B04B; --cobalt:#2F5BEA; --rose:#E8567C; --mint:#3FD6A3; --ochre:#B5651D;
+  --display:"Cormorant Garamond",Georgia,serif; --body:"Instrument Sans",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 16px/1.55 var(--body)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 24px;border-bottom:1px solid var(--line)}
+.kicker{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1{font:600 clamp(40px,7vw,76px)/1 var(--display);margin:10px 0 12px;text-wrap:balance}
+h1 em{color:var(--gold);font-style:italic}
+.lede{max-width:62ch;color:var(--mute);font-size:18px}
+nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font:500 13px var(--mono)}
+nav a{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+nav a:hover,nav a:focus-visible{border-color:var(--gold);outline:none}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+h2{font:600 clamp(28px,4vw,42px)/1.1 var(--display);margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 22px;max-width:64ch}
+.stagebox{background:#000;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.ctl{display:flex;gap:12px;align-items:center;padding:12px 14px;background:var(--ink2);border-top:1px solid var(--line);flex-wrap:wrap}
+button{font:500 13px var(--mono);background:var(--gold);color:#1a1205;border:0;border-radius:6px;padding:8px 14px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--paper);outline-offset:2px}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--gold)}
+.tc{font:500 13px var(--mono);color:var(--gold);min-width:92px}
+.cap{font:500 15px var(--body);color:var(--paper);flex-basis:100%}
+.cap b{color:var(--gold);font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.08em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card svg{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.card .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.card .h{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--gold)}
+.card .h span:last-child{color:var(--mute)}
+.card .vo{color:var(--paper)}
+.card .vo::before{content:"VO  ";font:500 11px var(--mono);color:var(--mute)}
+.card .cue{color:var(--mute);font-size:13px}
+.act{grid-column:1/-1;font:600 22px var(--display);color:var(--gold);margin-top:10px;border-top:1px solid var(--line);padding-top:14px}
+.screens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:20px}
+.win{background:#15101d;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.bar{display:flex;gap:6px;align-items:center;padding:10px 12px;background:#1d1728;border-bottom:1px solid var(--line);font:500 12px var(--mono);color:var(--mute)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#3a3248;display:inline-block}
+.bar span{margin-left:8px}
+.pad{padding:16px}
+.cap2{margin:10px 2px 0;color:var(--mute);font-size:14px}
+.dabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.dab{border-radius:50%;display:grid;place-items:center;font:500 11px var(--mono);color:#0E0B14;text-align:center;line-height:1.1}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th{text-align:left;font:500 11px var(--mono);color:var(--mute);padding:6px 8px;border-bottom:1px solid var(--line);letter-spacing:.06em;text-transform:uppercase}
+td{padding:7px 8px;border-bottom:1px solid #211a2c}
+td.r,th.r{text-align:right}
+.pill{font:500 11px var(--mono);padding:2px 8px;border-radius:99px;display:inline-block}
+.ok{background:#12372c;color:var(--mint)} .warn{background:#3d2d10;color:var(--gold)} .bad{background:#3d1522;color:var(--rose)}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}
+.row .n{width:84px;color:var(--mute);font-family:var(--mono);font-size:12px}
+.track{flex:1;height:12px;background:#221b2d;border-radius:6px;overflow:hidden;position:relative}
+.track>div{height:100%;border-radius:6px}
+.ghost{position:absolute;inset:0;border-right:2px dashed var(--mute);opacity:.7}
+.big{font:600 44px/1 var(--display);color:var(--mint)}
+.tree{font:400 13px/1.7 var(--mono);color:var(--paper);background:#0c0911;border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;white-space:pre}
+.tree b{color:var(--gold);font-weight:500} .tree s{color:var(--mute);text-decoration:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+footer{padding:30px 0 60px;color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kicker">Commercial pitch · 90 seconds · 16:9</div>
+  <h1>Palette, <em>the bridge</em></h1>
+  <p class="lede">One folder every agent can read. This page is the animatic of the key beat, the 17 storyboard frames with their voiceover and cues, and the four screens of the app.</p>
+  <nav><a href="#animatic">Animatic</a><a href="#frames">Storyboard</a><a href="#screens">App screens</a><a href="#tree">The folder</a></nav>
+</div></header>
+
+<section id="animatic"><div class="wrap">
+  <h2>The collapse</h2>
+  <p class="sub">Shots 6 to 12, 0:28 to 1:04. Twenty-four fictional apps with their bills fall into a circling palette, then the palette becomes the icon. Drag the slider to scrub.</p>
+  <div class="stagebox">
+    <canvas id="stage" width="960" height="540" aria-label="Animation of 24 app windows collapsing onto a palette and becoming the Palette app icon"></canvas>
+    <div class="ctl">
+      <button id="play" type="button">Pause</button>
+      <input id="scrub" type="range" min="0" max="12" step="0.01" value="0" aria-label="Scrub animation">
+      <span class="tc" id="tc">0:28:00</span>
+      <div class="cap" id="cap"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="frames"><div class="wrap">
+  <h2>Storyboard</h2>
+  <p class="sub">Frames are composition sketches for timing and framing. Final shots come from Higgsfield (cave, studio, loft) and a programmatic build (windows, meters, app, end card). Full script in 03-SCRIPT-AND-PRODUCTION.md.</p>
+  <div class="grid" id="shots"></div>
+</div></section>
+
+<section id="screens"><div class="wrap">
+  <h2>The app</h2>
+  <p class="sub">Four screens. The ledger and the token meter are the reasons people pay in week one.</p>
+  <div class="screens">
+    <div>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>Palette · Home</span></div><div class="pad">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font:600 24px var(--display)">Your palette</b><span class="pill ok">24 outlets healthy</span></div>
+        <div class="dabs" id="dabs"></div>
+        <p class="cap2" style="margin-top:14px">Dab size is how much your agents used it this month. The ring is connection health.</p>
+      </div></div>
+      <p class="cap2">1 · Home. All outlets as paint on one palette.</p>
+    </div>
+    <div>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>Palette · Token budget</span></div><div class="pad">
+        <div style="display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap"><div><div class="big">−71%</div><div style="color:var(--mute);font-size:13px">tokens vs. each agent keeping its own skills<br>(sample data)</div></div></div>
+        <div style="margin-top:14px">
+          <div class="row"><span class="n">Claude</span><div class="track"><div style="width:34%;background:var(--cobalt)"></div><span class="ghost" style="right:0;left:auto;width:0"></span></div><span>0.8M</span></div>
+          <div class="row"><span class="n">Codex</span><div class="track"><div style="width:26%;background:var(--mint)"></div></div><span>0.6M</span></div>
+          <div class="row"><span class="n">Gemini</span><div class="track"><div style="width:18%;background:var(--gold)"></div></div><span>0.4M</span></div>
+          <div class="row"><span class="n">Grok</span><div class="track"><div style="width:9%;background:var(--rose)"></div></div><span>0.2M</span></div>
+          <div class="row"><span class="n">Local</span><div class="track"><div style="width:6%;background:var(--ochre)"></div></div><span>0.1M</span></div>
+        </div>
+        <p class="cap2">Skills compile once and are shared, so no agent re-reads tool schemas. Real numbers come from the measured meter, not this mock.</p>
+      </div></div>
+      <p class="cap2">2 · Token budget. Per agent, per outlet, with the cost you avoided.</p>
+    </div>
+    <div>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>Palette · Subscription ledger</span></div><div class="pad">
+        <table>
+          <thead><tr><th>Outlet</th><th class="r">$/mo</th><th>Renews</th><th>Agent use</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>Ledgerly</td><td class="r">49</td><td>Jan 3</td><td>412 calls</td><td><span class="pill ok">keep</span></td></tr>
+            <tr><td>Pixelwright</td><td class="r">36</td><td>Jan 9</td><td>57 calls</td><td><span class="pill ok">keep</span></td></tr>
+            <tr><td>Queuebot</td><td class="r">79</td><td>Jan 12</td><td>3 calls</td><td><span class="pill warn">review</span></td></tr>
+            <tr><td>Heatmap</td><td class="r">99</td><td>Jan 14</td><td>0 calls</td><td><span class="pill bad">cancel?</span></td></tr>
+            <tr><td>Notewell</td><td class="r">12</td><td>Jan 20</td><td>188 calls</td><td><span class="pill ok">keep</span></td></tr>
+            <tr><td>Signoff</td><td class="r">59</td><td>Feb 1</td><td>0 calls</td><td><span class="pill bad">cancel?</span></td></tr>
+          </tbody>
+        </table>
+        <p class="cap2">Sample rows. Total across all 24 in the commercial: $940 a month.</p>
+      </div></div>
+      <p class="cap2">3 · Ledger. Renewals, spend, and what agents actually used.</p>
+    </div>
+    <div>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>Palette · Outlet · Ledgerly</span></div><div class="pad">
+        <div style="display:flex;justify-content:space-between;align-items:center"><b style="font:600 24px var(--display)">Ledgerly</b><span class="pill ok">Certified · 100% documented API</span></div>
+        <div class="two" style="margin-top:12px">
+          <div><div style="font:500 11px var(--mono);color:var(--mute)">COVERAGE</div>
+            <div class="row"><span class="n">API</span><div class="track"><div style="width:100%;background:var(--mint)"></div></div><span>100</span></div>
+            <div class="row"><span class="n">UI actions</span><div class="track"><div style="width:84%;background:var(--gold)"></div></div><span>84</span></div>
+            <div class="row"><span class="n">File I/O</span><div class="track"><div style="width:100%;background:var(--mint)"></div></div><span>100</span></div></div>
+          <div><div style="font:500 11px var(--mono);color:var(--mute)">AGENT ACCESS</div>
+            <div class="row"><span class="n">Claude</span><span class="pill ok">read + write</span></div>
+            <div class="row"><span class="n">Codex</span><span class="pill ok">read + write</span></div>
+            <div class="row"><span class="n">Grok</span><span class="pill warn">read only</span></div></div>
+        </div>
+        <p class="cap2">Last action: "Reconciled 41 invoices" · Claude · 2 min ago · undo available</p>
+      </div></div>
+      <p class="cap2">4 · Outlet. Coverage score, permissions and receipts for every agent action.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="tree"><div class="wrap">
+  <h2>The folder is the product</h2>
+  <p class="sub">Every agent already reads files. Palette writes the same small, indexed folder for all of them and keeps it fresh.</p>
+  <div class="tree"><b>~/Palette/</b>
+├── <b>PALETTE.md</b>            <s># 1-page index, every agent reads this first</s>
+├── <b>outlets/</b>
+│   └── ledgerly/
+│       ├── OUTLET.md        <s># ~150-token summary</s>
+│       ├── skills/          <s># compiled once, shared by all agents</s>
+│       ├── capabilities.json
+│       └── .receipts/       <s># what each agent did, undoable</s>
+├── <b>vault/</b>                <s># encrypted; agents never see keys</s>
+├── <b>budget/</b>               <s># token + dollar ledgers</s>
+└── <b>adapters/</b>
+    ├── CLAUDE.md  → ../PALETTE.md
+    ├── AGENTS.md  → ../PALETTE.md
+    └── GEMINI.md  → ../PALETTE.md</div>
+</div></section>
+
+<footer><div class="wrap">All app names in this page are fictional. Figures are illustrative until measured. Files: 01-STRATEGY.md, 02-ENCYCLOPEDIA.md, 03-SCRIPT-AND-PRODUCTION.md.</div></footer>
+
+<script>
+/* ---------- storyboard frames ---------- */
+const G='#E8B04B',C='#2F5BEA',R='#E8567C',M='#3FD6A3',O='#B5651D',P='#F4EDE0';
+const svg=(b,bg='#0E0B14')=>`<svg viewBox="0 0 160 90" role="img" aria-hidden="true"><rect width="160" height="90" fill="${bg}"/>${b}</svg>`;
+const cols=[C,R,M,O,G];
+const wins=n=>Array.from({length:n},(_,i)=>{const x=6+(i%6)*25,y=8+Math.floor(i/6)*20;return `<rect x="${x}" y="${y}" width="22" height="16" rx="2" fill="#1d1728" stroke="${cols[i%5]}" stroke-width=".8"/><rect x="${x}" y="${y}" width="22" height="4" rx="2" fill="${cols[i%5]}"/>`}).join('');
+const M_={
+ cave:svg(`<rect width="160" height="90" fill="#1a0f0a"/><circle cx="80" cy="50" r="46" fill="${O}" opacity=".16"/><path d="M72 66v-18l-3-8m3 8l2-14m1 14l3-16m0 16l4-13m-2 14l5-6m-9 24h-4" stroke="${O}" stroke-width="3.2" stroke-linecap="round" fill="none"/><rect x="66" y="62" width="26" height="14" rx="6" fill="${O}"/>`,'#120a07'),
+ studio:svg(`<path d="M0 0h70l-30 90H0z" fill="${G}" opacity=".12"/><ellipse cx="96" cy="50" rx="34" ry="24" fill="#6b4220" transform="rotate(-18 96 50)"/><ellipse cx="82" cy="54" rx="6" ry="4.5" fill="#0E0B14" transform="rotate(-18 82 54)"/><circle cx="102" cy="40" r="4" fill="${R}"/><circle cx="112" cy="48" r="4" fill="${C}"/><circle cx="108" cy="60" r="4" fill="${G}"/><circle cx="94" cy="63" r="3.5" fill="${M}"/>`),
+ rings:svg(`<circle cx="80" cy="45" r="30" fill="none" stroke="${O}" stroke-width="9"/><circle cx="80" cy="45" r="30" fill="none" stroke="${G}" stroke-width="1" opacity=".6"/><text x="80" y="82" font-family="Georgia,serif" font-size="9" letter-spacing="3" fill="${G}" text-anchor="middle">PALETTE</text>`),
+ desk:svg(`<rect x="38" y="22" width="84" height="46" rx="3" fill="#0b2b3b" stroke="${C}" stroke-width="1"/><rect x="44" y="28" width="72" height="34" fill="#12161f"/><circle cx="80" cy="46" r="14" fill="${C}" opacity=".13"/><rect x="26" y="70" width="108" height="3" fill="#2A2336"/><circle cx="20" cy="30" r="9" fill="${G}" opacity=".22"/>`),
+ desk2:svg(`<rect x="38" y="22" width="84" height="46" rx="3" fill="#0b2b3b" stroke="${C}" stroke-width="1"/><rect x="44" y="28" width="72" height="34" fill="#12161f"/><rect x="62" y="44" width="1.6" height="9" fill="${P}"/><circle cx="60" cy="80" r="3" fill="${G}"/><circle cx="100" cy="80" r="3" fill="${C}"/><rect x="26" y="70" width="108" height="3" fill="#2A2336"/>`),
+ one:svg(`<rect x="30" y="18" width="100" height="56" rx="3" fill="#0b2b3b" stroke="${C}"/><rect x="48" y="26" width="46" height="34" rx="2" fill="#1d1728" stroke="${M}"/><rect x="48" y="26" width="46" height="7" rx="2" fill="${M}"/><text x="71" y="52" font-family="monospace" font-size="9" fill="${P}" text-anchor="middle">$29/mo</text>`),
+ windows:svg(wins(24)+`<text x="152" y="86" font-family="monospace" font-size="6" fill="${R}" text-anchor="end">$940 / mo</text>`),
+ term:svg(`<rect x="4" y="6" width="74" height="78" fill="#0c0911" stroke="#2A2336"/><rect x="82" y="6" width="74" height="78" fill="#0c0911" stroke="#2A2336"/>${Array.from({length:12},(_,i)=>`<rect x="8" y="${12+i*6}" width="${30+(i*13)%38}" height="2.6" fill="${cols[i%5]}" opacity=".8"/>`).join('')}${Array.from({length:12},(_,i)=>`<rect x="86" y="${12+i*6}" width="${20+(i*17)%48}" height="2.6" fill="${P}" opacity=".5"/>`).join('')}`),
+ meter:svg(`<rect x="22" y="34" width="116" height="22" rx="11" fill="#221b2d"/><rect x="22" y="34" width="9" height="22" rx="5" fill="${R}"/><text x="80" y="22" font-family="monospace" font-size="8" fill="${R}" text-anchor="middle">0 TOKENS LEFT</text><text x="80" y="76" font-family="monospace" font-size="6" fill="#A79FB5" text-anchor="middle">Context limit reached</text>`),
+ drop:svg(`<circle cx="80" cy="38" r="3" fill="${G}"/><path d="M80 12v22" stroke="${G}" stroke-width="1.4" opacity=".6"/><ellipse cx="80" cy="72" rx="26" ry="5" fill="${G}" opacity=".35"/>`,'#000'),
+ collapse:svg(`<circle cx="80" cy="45" r="30" fill="none" stroke="${O}" stroke-width="7" opacity=".7"/>${Array.from({length:14},(_,i)=>{const a=i/14*6.283+.4,r=30+(i%4)*9;return `<rect x="${80+Math.cos(a)*r-5}" y="${45+Math.sin(a)*r*.7-3.5}" width="10" height="7" rx="1.5" fill="#1d1728" stroke="${cols[i%5]}" stroke-width=".8" transform="rotate(${i*26} ${80+Math.cos(a)*r} ${45+Math.sin(a)*r*.7})"/>`}).join('')}<path d="M44 20a46 34 0 0 1 72 0" stroke="${G}" stroke-width=".8" fill="none" stroke-dasharray="2 2"/>`),
+ icon:svg(`<rect x="52" y="17" width="56" height="56" rx="14" fill="#17121F" stroke="${G}" stroke-width="1.4"/><circle cx="80" cy="45" r="16" fill="none" stroke="${O}" stroke-width="5"/><circle cx="80" cy="33" r="3.2" fill="${R}"/><circle cx="91" cy="41" r="3.2" fill="${C}"/><circle cx="88" cy="55" r="3.2" fill="${M}"/><circle cx="72" cy="55" r="3.2" fill="${G}"/><circle cx="69" cy="40" r="3.2" fill="${O}"/>`),
+ app:svg(`<rect x="10" y="8" width="140" height="74" rx="4" fill="#15101d" stroke="#2A2336"/><rect x="10" y="8" width="140" height="8" fill="#1d1728"/>${[[40,40,10,C],[62,52,14,R],[88,38,12,M],[110,54,9,G],[126,36,7,O],[76,60,6,G],[50,62,6,M]].map(([x,y,r,c])=>`<circle cx="${x+4}" cy="${y+4}" r="${r}" fill="${c}"/>`).join('')}<text x="18" y="76" font-family="monospace" font-size="5" fill="${G}">~/Palette</text>`),
+ hub:svg(`<circle cx="80" cy="45" r="11" fill="#17121F" stroke="${G}"/><circle cx="80" cy="45" r="5" fill="${O}"/>${[0,1,2,3,4,5].map(i=>{const a=i/6*6.283-1.57,x=80+Math.cos(a)*38,y=45+Math.sin(a)*30;return `<line x1="80" y1="45" x2="${x}" y2="${y}" stroke="${G}" stroke-width=".8" opacity=".7"/><circle cx="${x}" cy="${y}" r="6" fill="${cols[i%5]}"/>`}).join('')}<rect x="6" y="76" width="42" height="5" rx="2.5" fill="#221b2d"/><rect x="6" y="76" width="12" height="5" rx="2.5" fill="${M}"/>`),
+ montage:svg(`<rect x="4" y="8" width="49" height="34" fill="#12161f" stroke="${C}"/><rect x="56" y="8" width="49" height="34" fill="#12161f" stroke="${R}"/><rect x="108" y="8" width="48" height="34" fill="#12161f" stroke="${M}"/><rect x="30" y="48" width="49" height="34" fill="#12161f" stroke="${G}"/><rect x="82" y="48" width="49" height="34" fill="#12161f" stroke="${O}"/>${[[40,13],[92,13],[144,13],[66,53],[118,53]].map(([x,y])=>`<path d="M${x-12} ${y+22}l4 4 8-9" stroke="${G}" stroke-width="1.6" fill="none"/>`).join('')}`),
+ loft:svg(`<rect x="0" y="0" width="160" height="90" fill="#2a1c0f"/><rect x="10" y="8" width="38" height="56" fill="${G}" opacity=".35"/><rect x="74" y="20" width="76" height="40" rx="2" fill="#0E0B14" stroke="${G}"/><circle cx="104" cy="40" r="10" fill="${R}" opacity=".8"/><circle cx="122" cy="38" r="8" fill="${C}" opacity=".8"/><ellipse cx="46" cy="66" rx="5" ry="9" fill="#0E0B14"/><circle cx="46" cy="54" r="4" fill="#0E0B14"/>`),
+ end:svg(`<rect x="62" y="12" width="36" height="36" rx="9" fill="#17121F" stroke="${G}"/><circle cx="80" cy="30" r="10" fill="none" stroke="${O}" stroke-width="3.5"/><circle cx="80" cy="23" r="2.2" fill="${R}"/><circle cx="87" cy="30" r="2.2" fill="${C}"/><circle cx="80" cy="37" r="2.2" fill="${M}"/><text x="80" y="64" font-family="Georgia,serif" font-size="12" letter-spacing="4" fill="${G}" text-anchor="middle">PALETTE</text><text x="80" y="76" font-family="Georgia,serif" font-style="italic" font-size="6" fill="${P}" text-anchor="middle">The bridge to your magnum opus.</text><circle cx="108" cy="67" r="1.4" fill="${G}"/>`)
+};
+const shots=[
+ {act:'Act I · The bridge'},
+ ['1','0:00','XWS lock-off to ECU','cave','"Before there were masterpieces..."','Drone + heartbeat · fire crackle · handprint thump'],
+ ['2','0:05','Match cut, MCU, rack focus','studio','"...there was always one thing between the artist and the work."','Strings enter · brush Foley'],
+ ['3','0:09','Dissolves, push-in macro','rings','"The palette."','Piano, three ascending notes'],
+ ['4','0:14','Graphic match, dolly out','desk','"It never made the art. It made the art possible."','Strings swell · room tone'],
+ ['5','0:20','WS slow dolly-in','desk2','"And now your brushes can think."','Held cello · breath tone'],
+ {act:'Act II · The storm'},
+ ['6','0:28','Smash cut, one window','one','"But every brush came with a bill."','Music cuts · single ping'],
+ ['7','0:32','Pull-back wide, dolly zoom','windows','"Twenty-four tools..."','Ping cascade · riser starts'],
+ ['8','0:38','Split screen','term','"...five agents, each learning the same tools from scratch."','Typing hail · whooshes'],
+ ['9','0:44','ECU token meter','meter','"And somehow, you\'re out of tokens by noon."','Riser stops dead'],
+ ['10','0:48','Black, one gold drop','drop','(silence)','Two seconds of silence · one heartbeat'],
+ {act:'Act III · The turn'},
+ ['11','0:52','Orbit, speed ramp','collapse','"What if all of it..."','Orchestra + taiko · whoosh per window'],
+ ['12','1:00','Graphic match to icon','icon','"...lived in one place?"','THE HIT · shimmer'],
+ ['13','1:04','Push through icon into app','app','"Palette. One folder every agent can read."','Warm piano + strings'],
+ {act:'Act IV · The masterpiece'},
+ ['14','1:10','Hub and spoke, meter drops','hub','"Claude, Codex, Gemini, Grok, DeepSeek, your own open models. They all read the same skills."','Glass chimes per connection'],
+ ['15','1:16','Fast montage with checks','montage','"Every feature of the tools you pay for. Not just the slice an MCP can reach."','Full orchestra · soft clicks'],
+ ['16','1:21','Golden-hour arc','loft','"The palette was never the art."','Music holds at peak, resolves'],
+ ['17','1:26','Title card + button','end','"It\'s the bridge."','Final hit · one piano note · paint drip']
+];
+document.getElementById('shots').innerHTML=shots.map(s=>Array.isArray(s)
+ ?`<article class="card">${M_[s[3]]}<div class="b"><div class="h"><span>SHOT ${s[0]} · ${s[1]}</span><span>${s[2]}</span></div><div class="vo">${s[4]}</div><div class="cue">${s[5]}</div></div></article>`
+ :`<div class="act">${s.act}</div>`).join('');
+
+/* ---------- home dabs ---------- */
+const outlets=[['Ledgerly',86,C],['Mailwise',74,R],['Pixelwright',64,M],['Notewell',58,G],['Taskline',52,O],['Queuebot',30,R],['Datebook',46,C],['Invoicely',54,M],['Heatmap',22,G],['Docsmith',44,O],['Pipelane',40,C],['Parcelly',34,R]];
+document.getElementById('dabs').innerHTML=outlets.map(o=>`<div class="dab" style="width:${o[1]}px;height:${o[1]}px;background:${o[2]}">${o[0]}</div>`).join('');
+
+/* ---------- animatic ---------- */
+const cv=document.getElementById('stage'),c=cv.getContext('2d'),W=960,H=540,CX=W/2,CY=H/2;
+const names=['Ledgerly','Mailwise','Chatterbox','Taskline','Briefcase','Pixelwright','Clipboard','Formfill','Pipelane','Docsmith','Boardroom','Datebook','Invoicely','Stackwise','Notewell','Cloudcart','Heatmap','Signoff','Queuebot','Metriq','Helpdesk','Linkloop','Syncbox','Parcelly'];
+const price=[49,29,19,24,15,36,12,29,59,18,35,9,25,49,12,79,99,59,79,45,89,19,22,29];
+const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x), cl=(a,b,x)=>Math.min(1,Math.max(0,(x-a)/(b-a)));
+const caps=[[0,2,'6','But every brush came with a bill.'],[2,4.2,'7','Twenty-four tools. Prices ticking. Notifications multiplying.'],[4.2,8,'11','The collapse: windows spiral onto the circling palette.'],[8,9.6,'11','Each window becomes a dab of pigment.'],[9.6,11.2,'12','The palette tightens into the app icon. The hit.'],[11.2,12,'13','Palette. One folder every agent can read.']];
+const rr=(x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+function draw(t){
+  c.fillStyle='#0E0B14';c.fillRect(0,0,W,H);
+  const g=c.createRadialGradient(CX,CY,20,CX,CY,520);g.addColorStop(0,'rgba(232,176,75,.08)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+  const ringA=ease(cl(7,8.6,t))*(1-ease(cl(9.6,10.6,t)));
+  const iconA=ease(cl(9.6,10.8,t));
+  /* palette ring */
+  if(ringA>0){c.save();c.globalAlpha=ringA;c.lineWidth=26;c.strokeStyle='#8a5a2b';c.beginPath();c.arc(CX,CY,130,0,7);c.stroke();c.lineWidth=2;c.strokeStyle='#E8B04B';c.beginPath();c.arc(CX,CY,143,0,7);c.stroke();c.fillStyle='#0E0B14';c.beginPath();c.arc(CX-105,CY+80,16,0,7);c.fill();c.restore()}
+  /* windows */
+  for(let i=0;i<24;i++){
+    const col=i%6,row=Math.floor(i/6),x0=44+col*152+70,y0=40+row*118+48; // window centre
+    const a=ease(cl(i*.06,i*.06+.5,t));
+    const p=ease(cl(4+i*.07,8.2,t));
+    const dx=x0-CX,dy=y0-CY,r0=Math.hypot(dx,dy),th0=Math.atan2(dy,dx);
+    const r=r0+(130-r0)*p, th=th0+p*Math.PI*3;
+    const x=CX+Math.cos(th)*r, y=CY+Math.sin(th)*r*(1-.25*p);
+    const s=1-.92*Math.pow(p,1.4);
+    const w=140*s,h=94*s,color=cols[i%5];
+    if(a<=0||iconA>.98)continue;
+    c.save();c.globalAlpha=a*(1-iconA);c.translate(x,y);c.rotate(p*6.2*(i%2?1:-1));
+    if(s>.18){
+      rr(-w/2,-h/2,w,h,6*s);c.fillStyle='#1d1728';c.fill();c.lineWidth=1.2;c.strokeStyle=color;c.stroke();
+      rr(-w/2,-h/2,w,22*s,6*s);c.fillStyle=color;c.fill();
+      if(s>.5){c.fillStyle='#0E0B14';c.font=`600 ${12*s}px Instrument Sans,sans-serif`;c.textAlign='left';c.fillText(names[i],-w/2+8*s,-h/2+15*s);
+        c.fillStyle='#F4EDE0';c.font=`500 ${20*s}px JetBrains Mono,monospace`;c.textAlign='center';c.fillText('$'+price[i],0,10*s);
+        if(t<4.6){c.fillStyle='#E8567C';c.beginPath();c.arc(w/2-4*s,-h/2+2*s,9*s,0,7);c.fill();c.fillStyle='#fff';c.font=`600 ${10*s}px JetBrains Mono,monospace`;c.fillText(String(1+(i*7)%9),w/2-4*s,-h/2+5.5*s)}}
+    }else{c.fillStyle=color;c.beginPath();c.arc(0,0,11,0,7);c.fill()}
+    c.restore();
+  }
+  /* total ticker */
+  const tot=Math.round(1184*ease(cl(.4,3.6,t))), tA=1-ease(cl(4.4,5.6,t));
+  if(tA>0){c.save();c.globalAlpha=tA;c.textAlign='right';c.fillStyle='#E8567C';c.font='600 30px JetBrains Mono,monospace';c.fillText('$'+tot.toLocaleString()+' / month',W-24,34);c.restore()}
+  /* icon */
+  if(iconA>0){c.save();c.globalAlpha=iconA;const s=.7+.3*ease(cl(9.6,10.9,t));c.translate(CX,CY-14);c.scale(s,s);
+    rr(-120,-120,240,240,58);const gr=c.createLinearGradient(0,-120,0,120);gr.addColorStop(0,'#241b30');gr.addColorStop(1,'#120e19');c.fillStyle=gr;c.fill();c.lineWidth=3;c.strokeStyle='#E8B04B';c.stroke();
+    c.lineWidth=26;c.strokeStyle='#8a5a2b';c.beginPath();c.arc(0,0,66,0,7);c.stroke();
+    cols.forEach((k,i)=>{const a=i/5*6.283-1.57;c.fillStyle=k;c.beginPath();c.arc(Math.cos(a)*66,Math.sin(a)*66,13,0,7);c.fill()});
+    c.restore();
+    c.save();c.globalAlpha=ease(cl(10.4,11.4,t));c.fillStyle='#E8B04B';c.textAlign='center';c.font='600 34px Cormorant Garamond,serif';c.letterSpacing='10px';c.fillText('PALETTE',CX,CY+168);c.restore();
+    const flash=Math.max(0,1-Math.abs(t-9.9)*3.5);if(flash>0){c.fillStyle=`rgba(255,240,200,${flash*.5})`;c.fillRect(0,0,W,H)}
+  }
+}
+const scrub=document.getElementById('scrub'),tc=document.getElementById('tc'),cap=document.getElementById('cap'),pb=document.getElementById('play');
+let t=0,playing=true,last=performance.now();
+function show(){draw(t);const s=28+t*(36/12),f=Math.floor((s%1)*24);tc.textContent=`0:${String(Math.floor(s)).padStart(2,'0')}:${String(f).padStart(2,'0')}`.replace('0:60','1:00');
+  scrub.value=t;const k=caps.find(x=>t>=x[0]&&t<x[1])||caps[caps.length-1];cap.innerHTML=`<b>SHOT ${k[2]}</b>  ${k[3]}`}
+function tick(n){const d=(n-last)/1000;last=n;if(playing){t+=d;if(t>12.8)t=0}show();requestAnimationFrame(tick)}
+scrub.addEventListener('input',()=>{t=+scrub.value;playing=false;pb.textContent='Play';show()});
+pb.addEventListener('click',()=>{playing=!playing;pb.textContent=playing?'Pause':'Play'});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){playing=false;t=5.5;pb.textContent='Play'}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{show();requestAnimationFrame(tick)});
+show();
+</script>
+</body>
+</html>

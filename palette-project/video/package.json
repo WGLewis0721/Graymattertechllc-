@@ -1,0 +1,1 @@
+{"name":"palette-film","private":true,"type":"module","version":"1.0.0","description":"Three.js procedural film: Palette - The Bridge","dependencies":{"@fontsource/cormorant-garamond":"^5.3.1","@fontsource/instrument-sans":"^5.3.1","@fontsource/jetbrains-mono":"^5.3.1","playwright":"^1.66.0","three":"^0.187.0"}}

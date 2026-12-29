@@ -1,0 +1,15 @@
+node_modules/
+frames/
+preview/
+bench/
+*.wav
+render.log
+out/*1080p*
+out/poster.jpg
+frames2/
+prev*/
+bench/
+mix.wav
+score.wav
+out/*v2-1080p*
+render*.log
