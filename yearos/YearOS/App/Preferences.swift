@@ -62,6 +62,8 @@ struct LaunchOptions {
     var isUITesting = false
     var isUnitTesting = false
     var seedDemo = false
+    /// A small, fully onboarded plan, so UI tests see every control without scrolling.
+    var seedMinimal = false
     var seedLargeData = false
     var exportDirectory: URL?
 
@@ -71,6 +73,7 @@ struct LaunchOptions {
         options.isUITesting = args.contains("-uiTesting")
         options.isUnitTesting = info.environment["XCTestConfigurationFilePath"] != nil && !options.isUITesting
         options.seedDemo = args.contains("-seedDemo")
+        options.seedMinimal = args.contains("-seedMinimal")
         options.seedLargeData = args.contains("-seedLargeData")
         if let i = args.firstIndex(of: "-exportDirectory"), i + 1 < args.count {
             options.exportDirectory = URL(fileURLWithPath: args[i + 1], isDirectory: true)

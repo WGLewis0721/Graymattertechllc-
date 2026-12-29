@@ -11,13 +11,13 @@ struct YearOSCommands: Commands {
         CommandGroup(replacing: .newItem) {
             Button("New Action") { coordinator?.newAction() }
                 .keyboardShortcut("n")
-                .disabled(coordinator?.plan == nil)
+                .disabled(coordinator?.hasPlan != true)
             Button("New Goal") { coordinator?.newGoal() }
                 .keyboardShortcut("n", modifiers: [.command, .shift])
-                .disabled(coordinator?.plan == nil)
+                .disabled(coordinator?.hasPlan != true)
             Button("Quick Add…") { coordinator?.isQuickAddPresented = true }
                 .keyboardShortcut("k")
-                .disabled(coordinator?.plan == nil)
+                .disabled(coordinator?.hasPlan != true)
             Divider()
             Button("New Window") { openWindow(id: "main") }
                 .keyboardShortcut("n", modifiers: [.command, .option])
@@ -29,10 +29,10 @@ struct YearOSCommands: Commands {
             Divider()
             Button("Export Planner PDF…") { coordinator?.exportPDF() }
                 .keyboardShortcut("e")
-                .disabled(coordinator?.plan == nil)
+                .disabled(coordinator?.hasPlan != true)
             Button("Export JSON…") { coordinator?.exportJSON() }
                 .keyboardShortcut("e", modifiers: [.command, .shift])
-                .disabled(coordinator?.plan == nil)
+                .disabled(coordinator?.hasPlan != true)
             Button("Import JSON…") { coordinator?.importJSON() }
                 .keyboardShortcut("i", modifiers: [.command, .shift])
                 .disabled(coordinator == nil)
@@ -40,20 +40,20 @@ struct YearOSCommands: Commands {
                 Button("Planner PDF…") { coordinator?.sharePDF() }
                 Button("JSON Export…") { coordinator?.shareJSON() }
             }
-            .disabled(coordinator?.plan == nil)
+            .disabled(coordinator?.hasPlan != true)
         }
 
         CommandGroup(replacing: .printItem) {
             Button("Print Section…") { coordinator?.printCurrentSection() }
                 .keyboardShortcut("p")
-                .disabled(coordinator?.plan == nil)
+                .disabled(coordinator?.hasPlan != true)
         }
 
         CommandGroup(after: .textEditing) {
             Divider()
             Button("Search Everything…") { coordinator?.isSearchPresented = true }
                 .keyboardShortcut("f")
-                .disabled(coordinator?.plan == nil)
+                .disabled(coordinator?.hasPlan != true)
         }
 
         CommandGroup(after: .sidebar) {
@@ -70,7 +70,7 @@ struct YearOSCommands: Commands {
                 coordinator?.isFocusModeActive = true
             }
             .keyboardShortcut("f", modifiers: [.command, .shift])
-            .disabled(coordinator?.plan == nil)
+            .disabled(coordinator?.hasPlan != true)
             Divider()
         }
 
@@ -79,11 +79,11 @@ struct YearOSCommands: Commands {
                 if let key = item.shortcut {
                     Button(item.title) { coordinator?.show(item) }
                         .keyboardShortcut(key)
-                        .disabled(coordinator?.plan == nil)
+                        .disabled(coordinator?.hasPlan != true)
                 } else {
                     Button(item.title) { coordinator?.show(item) }
                         .keyboardShortcut(",", modifiers: [.command, .shift])
-                        .disabled(coordinator?.plan == nil)
+                        .disabled(coordinator?.hasPlan != true)
                 }
             }
             Divider()
@@ -91,7 +91,7 @@ struct YearOSCommands: Commands {
                 coordinator?.focusDate = AppCalendar.today
             }
             .keyboardShortcut("t", modifiers: [.command, .shift])
-            .disabled(coordinator?.plan == nil)
+            .disabled(coordinator?.hasPlan != true)
         }
 
         CommandGroup(replacing: .help) {

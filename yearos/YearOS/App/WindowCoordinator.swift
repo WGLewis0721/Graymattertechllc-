@@ -140,6 +140,8 @@ final class WindowCoordinator {
 
     var toast: Toast?
     var celebrationTrigger = 0
+    /// Observed by the menu bar, so commands enable as soon as a plan is open.
+    private(set) var hasPlan = false
 
     @ObservationIgnored weak var plan: YearPlan?
     @ObservationIgnored var context: ModelContext?
@@ -150,6 +152,7 @@ final class WindowCoordinator {
         self.plan = plan
         self.context = context
         self.environment = environment
+        hasPlan = true
     }
 
     // MARK: Navigation

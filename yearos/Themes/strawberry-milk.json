@@ -1,0 +1,51 @@
+{
+  "name": "Strawberry Milk",
+  "author": "YearOS examples",
+  "light": {
+    "background": "#FFF5F8",
+    "surface": "#FFFFFF",
+    "surfaceSecondary": "#FFE8F0",
+    "ink": "#2B1420",
+    "inkSecondary": "#6B4757",
+    "hairline": "#F6D3E0",
+    "accent": "#C4306F",
+    "onAccent": "#FFFFFF",
+    "positive": "#2E7D4F",
+    "warning": "#A3470A",
+    "areas": { "body": "#D9480F", "business": "#1C6FD1", "brain": "#7048E8", "bank": "#2B8A3E", "being": "#B0427E" }
+  },
+  "dark": {
+    "background": "#1D1017",
+    "surface": "#27161F",
+    "surfaceSecondary": "#331D29",
+    "ink": "#FFF0F6",
+    "inkSecondary": "#E3BCCD",
+    "hairline": "#4B2D3C",
+    "accent": "#FF86BC",
+    "onAccent": "#2A0A18",
+    "positive": "#6FD69A",
+    "warning": "#F5A524",
+    "areas": { "body": "#FF8A4C", "business": "#6AA8FF", "brain": "#A78BFA", "bank": "#5BD18B", "being": "#FFA3CF" }
+  },
+  "typography": { "displayDesign": "serif", "displayWeight": "bold", "bodyDesign": "rounded", "italicDisplay": true, "uppercaseLabels": true, "textScale": 1.05 },
+  "shape": { "cornerRadius": 20, "borderWidth": 1, "cardStyle": "outlined", "density": "airy" },
+  "decorations": {
+    "pattern": "hearts",
+    "patternOpacity": 0.05,
+    "patternScale": 1.1,
+    "stickers": [
+      { "content": "🍓", "placement": "topTrailing", "size": 54, "rotation": 12, "opacity": 0.95 },
+      { "content": "🎀", "placement": "bottomLeading", "sections": ["today", "define"], "size": 40, "rotation": -10, "opacity": 0.9 },
+      { "content": "sf:sparkles", "placement": "top", "sections": ["budget"], "size": 30, "opacity": 0.7, "color": "#C4306F" }
+    ],
+    "celebration": "hearts",
+    "checkboxStyle": "heart",
+    "headerEmoji": "🍓"
+  },
+  "areaSymbols": { "being": "heart.fill" },
+  "copy": {
+    "tagline": "Sweet plans, serious follow-through.",
+    "greeting": "Hi, gorgeous",
+    "celebrationMessage": "Every action done. That's my girl."
+  }
+}

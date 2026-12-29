@@ -232,7 +232,8 @@ struct BigNumber: View {
                 .textCase(theme.uppercaseLabels ? .uppercase : nil)
                 .foregroundStyle(theme.inkSecondary)
         }
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(caption): \(value)")
     }
 }
 

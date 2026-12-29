@@ -59,6 +59,18 @@ final class AppEnvironment {
                 DemoData.addStressTestActions(count: 5000, to: plan, context: container.mainContext)
             }
         }
+        if launch.seedMinimal {
+            let context = container.mainContext
+            let plan = PlanBuilder.startDraftPlan(year: PlanBuilder.suggestedYear(), carryForward: nil, context: context,
+                                                  neutralWording: false)
+            var answers = OnboardingAnswers()
+            answers.identity = "I keep my promises to myself."
+            answers.fiveBiggest[0] = "Save $10,000"
+            PlanBuilder.store(answers, in: plan, context: context, neutralWording: false)
+            let draft = PlanTemplateGenerator.generate(from: answers, year: plan.year, today: Date(), calendar: AppCalendar.current)
+            PlanBuilder.finishOnboarding(plan: plan, draft: draft, context: context)
+            Prefs.store.set(plan.id.uuidString, forKey: Prefs.selectedPlanID)
+        }
         purgeOldTrash()
     }
 

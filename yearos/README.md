@@ -35,7 +35,7 @@ Widgets and iCloud sync need the app signed by an Apple Developer team:
 ### Tests
 
 ```sh
-swift test --package-path yearos/YearOSCore      # 74 tests of the planner rules (macOS or Linux)
+swift test --package-path yearos/YearOSCore      # 75 tests of the planner rules (macOS or Linux)
 xcodebuild -project yearos/YearOS.xcodeproj -scheme YearOS -destination 'platform=macOS' test
 ```
 

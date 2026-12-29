@@ -221,6 +221,8 @@ struct ToastOverlay: View {
                     .font(theme.font(.callout))
                     .foregroundStyle(theme.onAccent)
                     .lineLimit(2)
+                    .accessibilityLabel(toast.message)
+                    .accessibilityIdentifier("toast-message")
                 if let undo = toast.undo {
                     Button("Undo") {
                         undo()
