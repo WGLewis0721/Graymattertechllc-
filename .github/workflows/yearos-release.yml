@@ -1,0 +1,184 @@
+name: YearOS release
+on:
+  push:
+    tags: ['yearos-v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag, for example yearos-v1.0.1'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yearos-release-${{ github.event.inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Build and publish
+    runs-on: macos-15
+    timeout-minutes: 60
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Release metadata
+        id: meta
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          case "$TAG" in yearos-v*) ;; *) echo "::error::The tag must start with yearos-v"; exit 1 ;; esac
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=${TAG#yearos-v}" >> "$GITHUB_OUTPUT"
+
+      - name: Select the newest stable Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -vi -E 'beta|rc' | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: Core package tests
+        run: swift test --package-path yearos/YearOSCore
+
+      - name: Build the universal Release app
+        run: |
+          mkdir -p build
+          set +e
+          xcodebuild -project yearos/YearOS.xcodeproj -scheme YearOS -configuration Release \
+            -destination 'generic/platform=macOS' -derivedDataPath build/Release \
+            ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
+            MARKETING_VERSION="${{ steps.meta.outputs.version }}" CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
+            build > build/release.log 2>&1
+          status=$?
+          grep -E "(error:|\*\* BUILD)" build/release.log | sed "s#$GITHUB_WORKSPACE/##" | sort -u | head -n 200
+          exit $status
+
+      - name: Package
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          VERSION="${{ steps.meta.outputs.version }}"
+          APP=build/Release/Build/Products/Release/YearOS.app
+          codesign --verify --deep --strict "$APP"
+          lipo -info "$APP/Contents/MacOS/YearOS"
+          test -d "$APP/Contents/PlugIns/YearOSWidgetsExtension.appex"
+          mkdir -p dist
+          ditto -c -k --keepParent "$APP" dist/YearOS-macOS.zip
+          (cd dist && shasum -a 256 YearOS-macOS.zip > YearOS-macOS.zip.sha256)
+          sed "s/__YEAROS_RELEASE_TAG__/$TAG/" yearos/scripts/install.sh > dist/install.sh
+          chmod +x dist/install.sh
+          SHA=$(awk '{print $1}' dist/YearOS-macOS.zip.sha256)
+          SIZE=$(stat -f %z dist/YearOS-macOS.zip)
+          BASE="https://github.com/${GITHUB_REPOSITORY}/releases/download/$TAG"
+          cat > dist/yearos-release.json <<EOF
+          {
+            "name": "YearOS",
+            "version": "$VERSION",
+            "tag": "$TAG",
+            "platform": "macOS",
+            "minimumSystemVersion": "14.0",
+            "architectures": ["arm64", "x86_64"],
+            "download": "$BASE/YearOS-macOS.zip",
+            "sha256": "$SHA",
+            "sizeBytes": $SIZE,
+            "installer": "$BASE/install.sh",
+            "installCommand": "curl -fsSL $BASE/install.sh | bash",
+            "uninstallCommand": "curl -fsSL $BASE/install.sh | bash -s -- --uninstall",
+            "signing": "ad-hoc (not notarized); the installer clears the quarantine flag",
+            "source": "https://github.com/${GITHUB_REPOSITORY}/tree/$TAG/yearos"
+          }
+          EOF
+          cat dist/yearos-release.json
+          cat > dist/notes.md <<EOF
+          **YearOS $VERSION**: a personal operating system for one calendar year, for macOS 14 Sonoma or later (Apple Silicon and Intel).
+
+          ### Install
+          Paste this into Terminal, or give it to your AI agent:
+          \`\`\`sh
+          curl -fsSL $BASE/install.sh | bash
+          \`\`\`
+          The installer downloads \`YearOS-macOS.zip\`, checks its SHA-256, puts YearOS in /Applications (or ~/Applications), clears the download quarantine flag and opens the app. It's non-interactive and safe to re-run. Add \`-s -- --no-launch\` to skip opening it, or \`-s -- --uninstall\` to remove it.
+
+          For agents: \`yearos-release.json\` describes this release in machine-readable form, and the installer's last line is \`YEAROS_INSTALL_RESULT status=ok …\`.
+
+          ### Manual install
+          Download \`YearOS-macOS.zip\`, unzip it and drag **YearOS** into Applications. The build isn't notarized, so the first time you open it, go to **System Settings → Privacy & Security** and click **Open Anyway**.
+
+          SHA-256 of YearOS-macOS.zip: \`$SHA\`
+          EOF
+
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          cd dist
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" YearOS-macOS.zip YearOS-macOS.zip.sha256 install.sh yearos-release.json --clobber --repo "$GITHUB_REPOSITORY"
+            gh release edit "$TAG" --notes-file notes.md --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" YearOS-macOS.zip YearOS-macOS.zip.sha256 install.sh yearos-release.json \
+              --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "YearOS ${{ steps.meta.outputs.version }}" \
+              --notes-file notes.md --latest
+          fi
+
+  verify:
+    name: Install on a clean Mac
+    needs: publish
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - name: Install with the one-line installer
+        run: |
+          URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${{ needs.publish.outputs.tag }}/install.sh"
+          curl -fsSL "$URL" | bash -s -- --dir "$HOME/Applications" --no-launch | tee install.log
+          grep -q "YEAROS_INSTALL_RESULT status=ok" install.log
+          test -d "$HOME/Applications/YearOS.app"
+          codesign --verify --deep --strict "$HOME/Applications/YearOS.app"
+          spctl --assess --type execute -vv "$HOME/Applications/YearOS.app" || echo "Gatekeeper assessment: not notarized (expected for an ad-hoc build)"
+
+      - name: Re-run is safe
+        run: |
+          curl -fsSL "https://github.com/${GITHUB_REPOSITORY}/releases/download/${{ needs.publish.outputs.tag }}/install.sh" \
+            | bash -s -- --dir "$HOME/Applications" --no-launch --quiet | tee reinstall.log
+          grep -q "YEAROS_INSTALL_RESULT status=ok" reinstall.log
+
+      - name: Launch it and take screenshots
+        run: |
+          mkdir -p shots
+          open "$HOME/Applications/YearOS.app" --args -uiTesting
+          for _ in $(seq 1 30); do pgrep -x YearOS >/dev/null && break; sleep 1; done
+          pgrep -x YearOS || { echo "::error::YearOS didn't start"; exit 1; }
+          sleep 8
+          pgrep -x YearOS || { echo "::error::YearOS quit unexpectedly after launch"; exit 1; }
+          screencapture -x shots/1-welcome.png || true
+          pkill -x YearOS; sleep 2
+          open "$HOME/Applications/YearOS.app" --args -uiTesting -seedDemo
+          sleep 10
+          pgrep -x YearOS || { echo "::error::YearOS quit unexpectedly with the sample plan"; exit 1; }
+          screencapture -x shots/2-today.png || true
+          for key in 2 3 4 5 6; do
+            osascript -e "tell application \"System Events\" to keystroke \"$key\" using command down" 2>/dev/null || true
+            sleep 3
+            screencapture -x "shots/3-section-$key.png" || true
+          done
+          pgrep -x YearOS || { echo "::error::YearOS quit while switching sections"; exit 1; }
+          pkill -x YearOS || true
+          ls -la shots
+
+      - name: Uninstall
+        run: |
+          curl -fsSL "https://github.com/${GITHUB_REPOSITORY}/releases/download/${{ needs.publish.outputs.tag }}/install.sh" \
+            | bash -s -- --uninstall --dir "$HOME/Applications" | tee uninstall.log
+          grep -q "YEAROS_INSTALL_RESULT status=ok action=uninstall" uninstall.log
+          test ! -d "$HOME/Applications/YearOS.app"
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yearos-install-screenshots
+          path: shots
+          if-no-files-found: ignore
+          retention-days: 30

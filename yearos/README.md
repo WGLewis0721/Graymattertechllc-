@@ -14,6 +14,22 @@ YearOS needs no account and no AI, and it never phones home. It's fully customiz
 
 ---
 
+## Install
+
+On a Mac with macOS 14 or later, paste this into Terminal (or hand it to your AI agent):
+
+```sh
+curl -fsSL https://github.com/WGLewis0721/Graymattertechllc-/releases/latest/download/install.sh | bash
+```
+
+The installer:
+- checks the download's checksum
+- installs YearOS into Applications
+- clears the "downloaded from the internet" block
+- opens the app
+
+It's safe to re-run, and re-running upgrades. See **[INSTALL.md](INSTALL.md)** for options, uninstalling, and how agents read the result.
+
 ## Build and run
 
 You need a Mac with **macOS 14 Sonoma or later** and **Xcode 16 or later**. Xcode 26 works too.

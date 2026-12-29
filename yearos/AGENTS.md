@@ -12,6 +12,19 @@ YearOS is a native macOS planner for one calendar year. It's written in Swift 6 
 
 The app is local-first. It has no account and no server, and AI is optional (bring your own key).
 
+## Installing it for someone
+
+```sh
+curl -fsSL https://github.com/WGLewis0721/Graymattertechllc-/releases/latest/download/install.sh | bash
+```
+
+- It's non-interactive and needs no sudo.
+- The last line of output is `YEAROS_INSTALL_RESULT status=ok version=… path=…`.
+- Options: `-s -- --no-launch`, `--dir PATH`, `--version TAG`, `--uninstall`.
+- Machine-readable release details are in `releases/latest/download/yearos-release.json`.
+
+Details are in `INSTALL.md`. To publish a new version, push a `yearos-v*` tag. The release workflow builds it, publishes it, and test-installs it on a clean Mac.
+
 ## First decide: theme or code?
 
 Most requests about how the app looks are **theme** changes. Theme changes need **no Swift edits**, and they can't break anything. A theme covers:
