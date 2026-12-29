@@ -211,6 +211,9 @@ const trackSiteEvent = (() => {
   const submitError = document.getElementById('form-submit-error');
   const submitButton = form.querySelector('[type="submit"]');
   const submitButtonLabel = submitButton ? submitButton.innerHTML : '';
+  const pendingMsg = document.getElementById('form-pending');
+  // The form service can deliver an inquiry and still never answer the browser.
+  const REPLY_WAIT_MS = 12000;
   let submitting = false;
 
   // Preselect the service dropdown when linked from a service page (?service=slug)
@@ -265,6 +268,19 @@ const trackSiteEvent = (() => {
       submitButton.innerHTML = 'Sending&hellip; <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>';
     }
 
+    // Stop the spinner without claiming success. The request keeps running, so a
+    // late answer still replaces this message with the real result.
+    const slowReply = setTimeout(() => {
+      if (!pendingMsg) return;
+      form.style.display = 'none';
+      pendingMsg.classList.add('show');
+      pendingMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, REPLY_WAIT_MS);
+    const clearSlowReply = () => {
+      clearTimeout(slowReply);
+      pendingMsg?.classList.remove('show');
+    };
+
     try {
       const response = await fetch(form.action, {
         method: 'POST',
@@ -277,6 +293,8 @@ const trackSiteEvent = (() => {
       }
 
     } catch (error) {
+      clearSlowReply();
+      form.style.display = '';
       submitting = false;
       trackSiteEvent('inquiry_submit_error');
       if (submitError) submitError.hidden = false;
@@ -287,6 +305,7 @@ const trackSiteEvent = (() => {
       return;
     }
 
+    clearSlowReply();
     trackSiteEvent('inquiry_submit_success');
     if (serviceField?.value === 'business-websites') trackSiteEvent('website_inquiry_success');
 
