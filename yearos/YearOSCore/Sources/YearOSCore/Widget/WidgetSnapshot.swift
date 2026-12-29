@@ -105,8 +105,20 @@ public enum AppGroup {
     public static let infoKey = "YearOSAppGroupIdentifier"
 
     public static func identifier(bundle: Bundle = .main) -> String? {
-        guard let value = bundle.object(forInfoDictionaryKey: infoKey) as? String,
-              !value.isEmpty, !value.contains("$(") else { return nil }
+        guard let value = bundle.object(forInfoDictionaryKey: infoKey) as? String else { return nil }
+        return validated(value)
+    }
+
+    /// Accepts only a group prefixed with a 10-character Apple team ID
+    /// (`ABCDE12345.com.example.shared`). Without a team the app is signed
+    /// to run locally, the group isn't provisioned, and touching its folder
+    /// would make macOS ask the user for permission on every launch, so the
+    /// widgets fall back to their placeholder instead.
+    public static func validated(_ value: String) -> String? {
+        guard !value.isEmpty, !value.contains("$(") else { return nil }
+        let parts = value.split(separator: ".")
+        guard parts.count >= 2, let team = parts.first, team.count == 10,
+              team.allSatisfy({ $0.isLetter || $0.isNumber }) else { return nil }
         return value
     }
 

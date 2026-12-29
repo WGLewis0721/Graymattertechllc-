@@ -1,0 +1,681 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5E0A50000000000000000019 /* YearOSCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5E0A50000000000000000017 /* YearOSCore */; };
+		5E0A5000000000000000001A /* YearOSCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5E0A50000000000000000018 /* YearOSCore */; };
+		5E0A5000000000000000001B /* YearOSWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5E0A50000000000000000007 /* YearOSWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5E0A50000000000000000029 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5E0A50000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5E0A50000000000000000003;
+			remoteInfo = YearOSWidgetsExtension;
+		};
+		5E0A5000000000000000002A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5E0A50000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5E0A50000000000000000002;
+			remoteInfo = YearOS;
+		};
+		5E0A5000000000000000002B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5E0A50000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5E0A50000000000000000002;
+			remoteInfo = YearOS;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		5E0A50000000000000000028 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				5E0A5000000000000000001B /* YearOSWidgetsExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		5E0A50000000000000000006 /* YearOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YearOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5E0A50000000000000000007 /* YearOSWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = YearOSWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5E0A50000000000000000008 /* YearOSTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = YearOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5E0A50000000000000000009 /* YearOSUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = YearOSUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5E0A5000000000000000000A /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Shared.xcconfig; sourceTree = "<group>"; };
+		5E0A5000000000000000000B /* YearOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = YearOS.entitlements; sourceTree = "<group>"; };
+		5E0A5000000000000000000C /* YearOSWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = YearOSWidgets.entitlements; sourceTree = "<group>"; };
+		5E0A5000000000000000000D /* YearOS-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "YearOS-Info.plist"; sourceTree = "<group>"; };
+		5E0A5000000000000000000E /* YearOSWidgets-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "YearOSWidgets-Info.plist"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		5E0A5000000000000000000F /* YearOS */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = YearOS;
+			sourceTree = "<group>";
+		};
+		5E0A50000000000000000010 /* YearOSWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = YearOSWidgets;
+			sourceTree = "<group>";
+		};
+		5E0A50000000000000000011 /* YearOSTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = YearOSTests;
+			sourceTree = "<group>";
+		};
+		5E0A50000000000000000012 /* YearOSUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = YearOSUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5E0A5000000000000000001D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5E0A50000000000000000019 /* YearOSCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5E0A50000000000000000020 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5E0A5000000000000000001A /* YearOSCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5E0A50000000000000000023 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5E0A50000000000000000026 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5E0A50000000000000000013 = {
+			isa = PBXGroup;
+			children = (
+				5E0A5000000000000000000F /* YearOS */,
+				5E0A50000000000000000010 /* YearOSWidgets */,
+				5E0A50000000000000000011 /* YearOSTests */,
+				5E0A50000000000000000012 /* YearOSUITests */,
+				5E0A50000000000000000014 /* Config */,
+				5E0A50000000000000000015 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5E0A50000000000000000014 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				5E0A5000000000000000000A /* Shared.xcconfig */,
+				5E0A5000000000000000000B /* YearOS.entitlements */,
+				5E0A5000000000000000000C /* YearOSWidgets.entitlements */,
+				5E0A5000000000000000000D /* YearOS-Info.plist */,
+				5E0A5000000000000000000E /* YearOSWidgets-Info.plist */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		5E0A50000000000000000015 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5E0A50000000000000000006 /* YearOS.app */,
+				5E0A50000000000000000007 /* YearOSWidgetsExtension.appex */,
+				5E0A50000000000000000008 /* YearOSTests.xctest */,
+				5E0A50000000000000000009 /* YearOSUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5E0A50000000000000000002 /* YearOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5E0A50000000000000000030 /* Build configuration list for PBXNativeTarget "YearOS" */;
+			buildPhases = (
+				5E0A5000000000000000001C /* Sources */,
+				5E0A5000000000000000001D /* Frameworks */,
+				5E0A5000000000000000001E /* Resources */,
+				5E0A50000000000000000028 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5E0A5000000000000000002C /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				5E0A5000000000000000000F /* YearOS */,
+			);
+			name = YearOS;
+			packageProductDependencies = (
+				5E0A50000000000000000017 /* YearOSCore */,
+			);
+			productName = YearOS;
+			productReference = 5E0A50000000000000000006;
+			productType = "com.apple.product-type.application";
+		};
+		5E0A50000000000000000003 /* YearOSWidgetsExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5E0A50000000000000000031 /* Build configuration list for PBXNativeTarget "YearOSWidgetsExtension" */;
+			buildPhases = (
+				5E0A5000000000000000001F /* Sources */,
+				5E0A50000000000000000020 /* Frameworks */,
+				5E0A50000000000000000021 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				5E0A50000000000000000010 /* YearOSWidgets */,
+			);
+			name = YearOSWidgetsExtension;
+			packageProductDependencies = (
+				5E0A50000000000000000018 /* YearOSCore */,
+			);
+			productName = YearOSWidgetsExtension;
+			productReference = 5E0A50000000000000000007;
+			productType = "com.apple.product-type.app-extension";
+		};
+		5E0A50000000000000000004 /* YearOSTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5E0A50000000000000000032 /* Build configuration list for PBXNativeTarget "YearOSTests" */;
+			buildPhases = (
+				5E0A50000000000000000022 /* Sources */,
+				5E0A50000000000000000023 /* Frameworks */,
+				5E0A50000000000000000024 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5E0A5000000000000000002D /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				5E0A50000000000000000011 /* YearOSTests */,
+			);
+			name = YearOSTests;
+			productName = YearOSTests;
+			productReference = 5E0A50000000000000000008;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		5E0A50000000000000000005 /* YearOSUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5E0A50000000000000000033 /* Build configuration list for PBXNativeTarget "YearOSUITests" */;
+			buildPhases = (
+				5E0A50000000000000000025 /* Sources */,
+				5E0A50000000000000000026 /* Frameworks */,
+				5E0A50000000000000000027 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5E0A5000000000000000002E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				5E0A50000000000000000012 /* YearOSUITests */,
+			);
+			name = YearOSUITests;
+			productName = YearOSUITests;
+			productReference = 5E0A50000000000000000009;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5E0A50000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					5E0A50000000000000000002 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					5E0A50000000000000000003 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					5E0A50000000000000000004 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 5E0A50000000000000000002;
+					};
+					5E0A50000000000000000005 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 5E0A50000000000000000002;
+					};
+				};
+			};
+			buildConfigurationList = 5E0A5000000000000000002F /* Build configuration list for PBXProject "YearOS" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 5E0A50000000000000000013;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				5E0A50000000000000000016 /* XCLocalSwiftPackageReference "YearOSCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5E0A50000000000000000015 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5E0A50000000000000000002 /* YearOS */,
+				5E0A50000000000000000003 /* YearOSWidgetsExtension */,
+				5E0A50000000000000000004 /* YearOSTests */,
+				5E0A50000000000000000005 /* YearOSUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5E0A5000000000000000001E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5E0A50000000000000000021 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5E0A50000000000000000024 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5E0A50000000000000000027 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5E0A5000000000000000001C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5E0A5000000000000000001F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5E0A50000000000000000022 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5E0A50000000000000000025 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5E0A5000000000000000002C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5E0A50000000000000000003;
+			targetProxy = 5E0A50000000000000000029 /* PBXContainerItemProxy */;
+		};
+		5E0A5000000000000000002D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5E0A50000000000000000002;
+			targetProxy = 5E0A5000000000000000002A /* PBXContainerItemProxy */;
+		};
+		5E0A5000000000000000002E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5E0A50000000000000000002;
+			targetProxy = 5E0A5000000000000000002B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		5E0A50000000000000000034 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5E0A5000000000000000000A /* Shared.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		5E0A50000000000000000035 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5E0A5000000000000000000A /* Shared.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		5E0A50000000000000000036 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Config/YearOS.entitlements";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/YearOS-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "$(APP_NAME)";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Shows your calendar events beside your daily actions, and adds scheduled actions to your calendar when you ask. Events stay on this Mac.";
+				INFOPLIST_KEY_NSCalendarsUsageDescription = "Shows your calendar events beside your daily actions. Events stay on this Mac.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
+				PRODUCT_MODULE_NAME = YearOS;
+				PRODUCT_NAME = "$(APP_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		5E0A50000000000000000037 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Config/YearOS.entitlements";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/YearOS-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "$(APP_NAME)";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Shows your calendar events beside your daily actions, and adds scheduled actions to your calendar when you ask. Events stay on this Mac.";
+				INFOPLIST_KEY_NSCalendarsUsageDescription = "Shows your calendar events beside your daily actions. Events stay on this Mac.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
+				PRODUCT_MODULE_NAME = YearOS;
+				PRODUCT_NAME = "$(APP_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		5E0A50000000000000000038 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Config/YearOSWidgets.entitlements";
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/YearOSWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "$(APP_NAME) Widgets";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		5E0A50000000000000000039 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "Config/YearOSWidgets.entitlements";
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/YearOSWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "$(APP_NAME) Widgets";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		5E0A5000000000000000003A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/$(APP_NAME).app/Contents/MacOS/$(APP_NAME)";
+			};
+			name = Debug;
+		};
+		5E0A5000000000000000003B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/$(APP_NAME).app/Contents/MacOS/$(APP_NAME)";
+			};
+			name = Release;
+		};
+		5E0A5000000000000000003C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = YearOS;
+			};
+			name = Debug;
+		};
+		5E0A5000000000000000003D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = YearOS;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5E0A5000000000000000002F /* Build configuration list for PBXProject "YearOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5E0A50000000000000000034 /* Debug */,
+				5E0A50000000000000000035 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5E0A50000000000000000030 /* Build configuration list for PBXNativeTarget "YearOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5E0A50000000000000000036 /* Debug */,
+				5E0A50000000000000000037 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5E0A50000000000000000031 /* Build configuration list for PBXNativeTarget "YearOSWidgetsExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5E0A50000000000000000038 /* Debug */,
+				5E0A50000000000000000039 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5E0A50000000000000000032 /* Build configuration list for PBXNativeTarget "YearOSTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5E0A5000000000000000003A /* Debug */,
+				5E0A5000000000000000003B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5E0A50000000000000000033 /* Build configuration list for PBXNativeTarget "YearOSUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5E0A5000000000000000003C /* Debug */,
+				5E0A5000000000000000003D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		5E0A50000000000000000016 /* XCLocalSwiftPackageReference "YearOSCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = YearOSCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		5E0A50000000000000000017 /* YearOSCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = YearOSCore;
+		};
+		5E0A50000000000000000018 /* YearOSCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = YearOSCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 5E0A50000000000000000001 /* Project object */;
+}

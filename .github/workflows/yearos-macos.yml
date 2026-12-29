@@ -1,0 +1,102 @@
+name: YearOS macOS app
+on:
+  pull_request:
+    paths: ['yearos/**', '.github/workflows/yearos-macos.yml']
+  push:
+    branches: [main, 'claude/**']
+    paths: ['yearos/**', '.github/workflows/yearos-macos.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: yearos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: Core package (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test --package-path yearos/YearOSCore
+
+  app:
+    name: Build and test (macOS)
+    runs-on: macos-15
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select the newest stable Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -vi -E 'beta|rc' | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+          swift --version
+
+      - name: Core package tests
+        run: swift test --package-path yearos/YearOSCore
+
+      - name: Build app and tests
+        run: |
+          set -o pipefail
+          mkdir -p build
+          xcodebuild -project yearos/YearOS.xcodeproj -scheme YearOS -destination 'platform=macOS' \
+            -derivedDataPath build/DerivedData build-for-testing 2>&1 | tee build/build.log | tail -n 60
+
+      - name: Unit tests
+        run: |
+          set -o pipefail
+          xcodebuild -project yearos/YearOS.xcodeproj -scheme YearOS -destination 'platform=macOS' \
+            -derivedDataPath build/DerivedData -resultBundlePath build/UnitTests.xcresult \
+            test-without-building -only-testing:YearOSTests 2>&1 | tee build/unit.log | tail -n 80
+
+      - name: Allow UI automation
+        run: sudo automationmodetool enable-automationmode-without-authentication || true
+
+      - name: UI tests
+        run: |
+          set -o pipefail
+          xcodebuild -project yearos/YearOS.xcodeproj -scheme YearOS -destination 'platform=macOS' \
+            -derivedDataPath build/DerivedData -resultBundlePath build/UITests.xcresult \
+            test-without-building -only-testing:YearOSUITests 2>&1 | tee build/ui.log | tail -n 80
+
+      - name: Release build (universal, Apple Silicon and Intel)
+        run: |
+          set -o pipefail
+          xcodebuild -project yearos/YearOS.xcodeproj -scheme YearOS -configuration Release \
+            -destination 'generic/platform=macOS' -derivedDataPath build/Release \
+            ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO build 2>&1 | tee build/release.log | tail -n 40
+          APP=$(find build/Release/Build/Products/Release -maxdepth 1 -name '*.app' | head -1)
+          lipo -info "$APP/Contents/MacOS/"*
+          codesign --display --entitlements - "$APP" || true
+          ls "$APP/Contents/PlugIns"
+
+      - name: Report errors
+        if: failure()
+        run: |
+          mkdir -p build
+          cat build/*.log 2>/dev/null | grep -E "(error|failed|Failing|XCTAssert)" | grep -v "^note:" | sort -u | head -n 150 > build/errors.txt || true
+          echo '### YearOS build errors' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat build/errors.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          while IFS= read -r line; do
+            if [[ "$line" =~ ^(/[^:]+):([0-9]+):([0-9]+):\ error:\ (.*)$ ]]; then
+              file="${BASH_REMATCH[1]#"$GITHUB_WORKSPACE/"}"
+              echo "::error file=${file},line=${BASH_REMATCH[2]},col=${BASH_REMATCH[3]}::${BASH_REMATCH[4]}"
+            fi
+          done < build/errors.txt
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yearos-logs
+          path: |
+            build/*.log
+            build/errors.txt
+            build/*.xcresult
+          if-no-files-found: ignore
+          retention-days: 7
