@@ -4,9 +4,9 @@
 
 The idea is execution, not wishing. YearOS works in three steps:
 
-1. You answer six questions about who you're becoming.
-2. It builds the year around that answer, with numbers: annual goals across body, business, brain, bank and being, then quarters, monthly objectives, weekly priorities and daily actions. It also prices the dream life and shows the funding gap.
-3. You execute it month by month, week by week and day by day, checking things off and reviewing as you go.
+1. You answer twenty questions about who you're becoming, one per page, beside a photograph. You can type or speak each answer.
+2. It builds a planner of sixteen numbered sections around your answers. There's the identity statement, the annual goals and an ordinary Tuesday. There are six pillars, each with a target and a standard: Body, Business, Brand, Brain, Bank and Being. Then come four quarters, the monthly pages, the price tag of the life you described, its monthly breakdown and funding, and the reviews.
+3. You live in Today and the monthly pages, checking things off and reviewing as you go.
 
 YearOS needs no account and no AI, and it never phones home. It's fully customizable by hand or with the AI of your choice: see **[CUSTOMIZE.md](CUSTOMIZE.md)**.
 
@@ -90,6 +90,38 @@ Release builds have the **hardened runtime** on. Debug builds leave it off, so t
 
 ---
 
+## Style system
+
+YearOS is an editorial planner. It uses cream paper, near-black ink, deep burgundy and tan, a fashion serif with italic accent words, and photographic split screens. Content sits on paper, separated by hairlines, whitespace and full-width dark bands.
+
+| Token | Light | Dark |
+|---|---|---|
+| Paper / deep paper | `#F7F2EA` / `#EFE6D8` | `#14100D` / `#1E1712` |
+| Ink / secondary / quiet | `#17120F` / `#5A4F47` / `#786A5D` | `#F7F2EA` / `#CBB8A6` / `#9C8A7A` |
+| Accent (burgundy) | `#4A0E18`, hover `#5E1622`, pressed `#380A12`, soft `#7A2436` | tan `#D9BE93` (burgundy band `#3A0B14`) |
+| Tan | `#C8A97E`, button `#D9BE93`, deep `#A8845A` | `#D9BE93` |
+| Hairlines | `#DCD0BE`, strong `#B9A88F` | `#3A2E24` |
+| Signals | success `#3E6B4F`, danger `#8E1F2F` | `#7FA88C`, `#D46A78` |
+
+- **Type:** New York (system serif) for display: cover 72, question 40, page headline 32, identity statement 28 italic, section heading 20, statistics 28, budget hero 64. SF Pro for everything else: body 13.5, helper 12, labels 11 semibold in quiet sentence case, microcopy 10.5. The wordmark is small serif capitals, letterspaced.
+- **Components:**
+  - Buttons are rectangular (2 points of radius at most), 13 pt medium, with an arrow after the label.
+  - Inputs are paper: no box, a hairline underline that turns burgundy on focus.
+  - Checkboxes are 14-point squares whose check draws in.
+  - Progress is a hairline with a burgundy segment.
+  - Tables are editorial, with hairline rows and right-aligned tabular money.
+  - Dark bands mark chapters.
+  - The statistics row is three serif numerals split by hairlines.
+- **Motion:**
+  - Pages crossfade with a slight shift (250 ms), and questions turn like workbook pages.
+  - The cover and ready photographs drift very slowly.
+  - Reduce Motion turns all of these off.
+  - There's no bounce, no confetti and no sound by default.
+- **Photographs:** real photographs from Pexels, listed in [docs/PHOTO_CREDITS.md](docs/PHOTO_CREDITS.md). Each can be replaced in Settings → Photographs.
+- **Enforced:** `python3 scripts/style-audit.py` fails CI on pink or blue colors, pill shapes, circle checkboxes, or any color, font or radius set outside the design system.
+
+**Screens** are in `docs/screenshots/after`, rendered at 1440 × 900 in light and dark: the cover, questions 1, 2, 4 and 9, the ready screen, Contents, Annual Goals, the Body pillar, An Ordinary Tuesday, a monthly page, the price tag, the budget breakdown, Today, Who I'm Becoming, Four Quarters, Reviews and Settings. The screens before the patch are in `docs/screenshots/before`, and [PATCH_NOTES.md](PATCH_NOTES.md) compares the two.
+
 ## Architecture
 
 ```
@@ -111,14 +143,16 @@ YearOSCore (Swift package, no UI)  ──►  YearOS app (SwiftUI + SwiftData)  
   - `PlanBuilder` maps onboarding answers to plan fields and verbatim `PromptAnswer`s, and applies drafts.
   - `ArchiveService` handles JSON export and import, `RecurrenceService` creates repeating actions only for the days on screen, and `PlannerPDF` builds the printable planner.
   - `ThemeStore`, `AIService` with `KeychainStore`, `NotificationService`, `CalendarService` and `WidgetSnapshotWriter` cover themes, AI, reminders, Calendar and widgets.
-- **Windows:** each window has a `WindowCoordinator` for its section, selection, sheets, toasts with undo, and celebrations. Menu commands reach the frontmost window through `FocusedValues`. You can open several windows (⌥⌘N), each showing a different section. The app restores window size, sidebar selection, Execute mode, and scroll position on Define and Budget.
-- **Design system:** `ResolvedTheme` is in the environment, and all colors and fonts come from it. `Components`, `Controls` and `Decorations` provide patterns, stickers and the celebration burst.
+- **Windows:** each window shows the planner chrome: a quiet top bar (All changes saved, Search, Contents, Today, More) and a numbered tab rail, 01 to 16, down the right edge. Its `WindowCoordinator` holds the current page, the selection, sheets and toasts with undo. Menu commands reach the frontmost window through `FocusedValues`. You can open several windows (⌥⌘N), each on a different page. The app restores window size, the current page and the monthly-pages mode.
+- **Design system:** `ResolvedTheme` is in the environment, and every color, font and radius comes from it. See *Style system* below.
 
 ### Keyboard
 
 | Shortcut | Action |
 |---|---|
-| ⌘1 – ⌘6 | Today, Define, Build, Execute, Budget, Review |
+| ⌘1 – ⌘6 | Today, Contents, Annual Goals, Monthly Pages, Monthly Breakdown, Reviews |
+| ⌥⌘[ / ⌥⌘] | Previous / next section (01–16) |
+| ⌘Return / ⌘[ | Continue / back, on the setup questions |
 | ⌘N / ⇧⌘N | New action / new goal |
 | ⌘K | Quick add (`Run #body tomorrow 7am 30m`, `goal: Save $10,000 #bank`) |
 | ⌘F | Search everything |
@@ -216,6 +250,7 @@ Calendar access is off until you turn it on, and events are only read on the Mac
 - The widgets show today's actions and priorities, but you can't check items off in a widget. You can check them off in the app, the menu bar extra (**Settings → Appearance**) or the morning notification.
 - Repeating actions are daily, or weekly on chosen weekdays. Edits apply to one instance at a time, and stopping a series keeps its history.
 - The budget is a plan, not a ledger. It doesn't import bank transactions, and the review's "budget versus plan" compares planned cost with planned income.
-- Life areas are fixed at five in v1. Their colors and icons are themeable; their names aren't.
+- The six pillars are fixed in v1. Their names aren't editable, and they're identified by number and name rather than by color.
+- Voice input needs on-device dictation for your language. Where macOS doesn't offer it, voice input stays off rather than sending audio anywhere.
 
 See [DECISIONS.md](DECISIONS.md) for every judgment call made while building it.

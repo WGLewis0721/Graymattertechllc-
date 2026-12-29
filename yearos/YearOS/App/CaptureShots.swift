@@ -5,18 +5,9 @@ import YearOSCore
 @MainActor
 enum CaptureShots {
     static func all(environment: AppEnvironment) -> [CaptureShot] {
-        var shots: [CaptureShot] = [
-            CaptureShot(name: "01-cover") { _ in
-                AnyView(OnboardingFlowView(draftPlan: nil, newYear: nil, carryForward: nil, onFinish: { _ in }, onCancel: nil))
-            }
-        ]
-        for (name, step) in [("02-question-01", 1), ("03-question-02", 2), ("04-question-04", 4), ("05-question-09", 9),
-                             ("06-ready", OnboardingScript.readyStep)] {
-            shots.append(CaptureShot(name: name) { _ in
-                let draft = CaptureHelpers.draftPlan(environment, step: OnboardingScript.storedValue(forStep: step))
-                return AnyView(OnboardingFlowView(draftPlan: draft, newYear: nil, carryForward: nil, onFinish: { _ in }, onCancel: nil))
-            })
-        }
+        // Planner pages first: the onboarding shots below create draft plans,
+        // which would otherwise show up in Settings → Plans.
+        var shots: [CaptureShot] = []
         let pages: [(String, PlannerPage)] = [
             ("07-contents", .contents),
             ("08-annual-goals", .section(.annualGoals)),
@@ -38,6 +29,16 @@ enum CaptureShots {
             }, afterAppear: { coordinator in
                 coordinator.selection = page
             }))
+        }
+        shots.append(CaptureShot(name: "01-cover") { _ in
+            AnyView(OnboardingFlowView(draftPlan: nil, newYear: nil, carryForward: nil, onFinish: { _ in }, onCancel: nil))
+        })
+        for (name, step) in [("02-question-01", 1), ("03-question-02", 2), ("04-question-04", 4), ("05-question-09", 9),
+                             ("06-ready", OnboardingScript.readyStep)] {
+            shots.append(CaptureShot(name: name) { _ in
+                let draft = CaptureHelpers.draftPlan(environment, step: OnboardingScript.storedValue(forStep: step))
+                return AnyView(OnboardingFlowView(draftPlan: draft, newYear: nil, carryForward: nil, onFinish: { _ in }, onCancel: nil))
+            })
         }
         return shots
     }

@@ -137,7 +137,7 @@ struct ProgressChartsView: View {
                     .chartYScale(domain: 0...1)
                     .chartYAxis { AxisMarks(format: FloatingPointFormatStyle<Double>.Percent()) }
                 }
-                ChartCard(title: "Actions by life area", table: byArea.map { ($0.area.displayName, "\($0.done) done of \($0.planned)") }) {
+                ChartCard(title: "Actions by pillar", table: byArea.map { ($0.area.displayName, "\($0.done) done of \($0.planned)") }) {
                     Chart(byArea) { a in
                         BarMark(x: .value("Area", a.area.displayName), y: .value("Done", a.done))
                             .foregroundStyle(theme.color(a.area))

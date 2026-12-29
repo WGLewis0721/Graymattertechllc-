@@ -4,23 +4,86 @@ import UniformTypeIdentifiers
 import YearOSCore
 
 /// Settings, shown both in the Settings window (⌘,) and as a planner page.
+/// The window uses native tabs; the planner page uses a quiet editorial tab row.
 struct SettingsView: View {
     var embedded = false
     @Environment(\.theme) private var theme
+    @State private var pane: Pane = .plans
+
+    enum Pane: String, CaseIterable, Identifiable {
+        case plans, appearance, photographs, ai, reminders, data
+        var id: String { rawValue }
+        var title: String {
+            switch self {
+            case .plans: "Plans"
+            case .appearance: "Appearance"
+            case .photographs: "Photographs"
+            case .ai: "AI"
+            case .reminders: "Reminders"
+            case .data: "Data"
+            }
+        }
+    }
 
     var body: some View {
-        TabView {
-            PlanSettingsPane().tabItem { Label("Plans", systemImage: "calendar") }
-            AppearanceSettingsPane().tabItem { Label("Appearance", systemImage: "paintpalette") }
-            PhotosSettingsPane().tabItem { Label("Photographs", systemImage: "photo") }
-            AISettingsPane().tabItem { Label("AI", systemImage: "sparkles") }
-            RemindersSettingsPane().tabItem { Label("Reminders", systemImage: "bell") }
-            DataSettingsPane().tabItem { Label("Data", systemImage: "externaldrive") }
+        if embedded {
+            embeddedBody
+        } else {
+            TabView {
+                ForEach(Pane.allCases) { pane in
+                    paneView(pane).tabItem { Text(pane.title) }
+                }
+            }
+            .padding(theme.space(1))
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
-        .padding(embedded ? theme.space(4) : theme.space(1))
-        .frame(maxWidth: embedded ? 960 : .infinity, maxHeight: .infinity, alignment: .top)
-        .scrollContentBackground(.hidden)
-        .background(theme.background)
+    }
+
+    private var embeddedBody: some View {
+        VStack(alignment: .leading, spacing: theme.space(2)) {
+            VStack(alignment: .leading, spacing: theme.space(1)) {
+                QuietLabel(text: "Your copy of \(Brand.appName)")
+                EditorialHeadline(text: "Settings, *kept simple*", role: .pageTitle)
+            }
+            HStack(spacing: theme.space(3)) {
+                ForEach(Pane.allCases) { item in
+                    Button {
+                        pane = item
+                    } label: {
+                        Text(item.title)
+                            .font(theme.font(.label))
+                            .foregroundStyle(pane == item ? theme.ink : theme.inkSecondary)
+                            .padding(.vertical, theme.space(0.75))
+                            .overlay(alignment: .bottom) {
+                                if pane == item { Rectangle().fill(theme.gold).frame(height: 2) }
+                            }
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(pane == item ? .isSelected : [])
+                }
+                Spacer()
+            }
+            .hairlineBelow()
+            paneView(pane)
+                .scrollContentBackground(.hidden)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        }
+        .padding(.horizontal, theme.space(7))
+        .padding(.top, theme.space(5))
+        .frame(maxWidth: 1040, maxHeight: .infinity, alignment: .topLeading)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder
+    private func paneView(_ pane: Pane) -> some View {
+        switch pane {
+        case .plans: PlanSettingsPane()
+        case .appearance: AppearanceSettingsPane()
+        case .photographs: PhotosSettingsPane()
+        case .ai: AISettingsPane()
+        case .reminders: RemindersSettingsPane()
+        case .data: DataSettingsPane()
+        }
     }
 }
 

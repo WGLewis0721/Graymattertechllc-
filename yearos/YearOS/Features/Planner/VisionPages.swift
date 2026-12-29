@@ -198,7 +198,7 @@ struct NowAndDecemberTable: View {
                 .font(theme.font(.sectionTitle))
                 .padding(.bottom, theme.space(1))
             HStack(spacing: theme.space(2)) {
-                Text("Pillar").frame(width: 78, alignment: .leading)
+                Text("Pillar").frame(width: 104, alignment: .leading)
                 Text("Current reality").frame(maxWidth: .infinity, alignment: .leading)
                 Text("December 31, \(String(plan.year))").frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -214,7 +214,7 @@ struct NowAndDecemberTable: View {
                             .foregroundStyle(theme.goldDeep)
                         Text(area.displayName).font(theme.font(.body))
                     }
-                    .frame(width: 78, alignment: .leading)
+                    .frame(width: 104, alignment: .leading)
                     cell(AnswerKey.pillarNow(area), placeholder: "Today")
                     cell(AnswerKey.pillarTarget(area), placeholder: "By December 31")
                 }

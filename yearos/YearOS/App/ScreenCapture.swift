@@ -30,15 +30,19 @@ enum ScreenCapture {
                 log.append("\(ok ? "ok" : "FAILED") \(name)")
             }
         }
+        log.append(contentsOf: notes)
         log.append("done")
         try? log.joined(separator: "\n").write(to: folder.appendingPathComponent("done.txt"), atomically: true, encoding: .utf8)
         NSApp.terminate(nil)
     }
 
+    /// Layout notes for each capture, written into done.txt.
+    private static var notes: [String] = []
+
     private static func render(_ shot: CaptureShot, dark: Bool, environment: AppEnvironment, to url: URL) async -> Bool {
         let coordinator = WindowCoordinator()
         let content = shot.view(coordinator)
-            .frame(width: size.width, height: size.height)
+            .frame(width: size.width, height: size.height, alignment: .top)
             .themed(environment.themeStore.current)
             .environment(coordinator)
             .environment(environment)
@@ -61,6 +65,8 @@ enum ScreenCapture {
 
         host.layoutSubtreeIfNeeded()
         host.display()
+        let insets = host.safeAreaInsets
+        notes.append("\(shot.name) dark=\(dark) bounds=\(host.bounds.size) fitting=\(host.fittingSize) safeArea=(\(insets.top), \(insets.left), \(insets.bottom), \(insets.right)) window=\(window.frame)")
         var written = false
         if let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) {
             host.cacheDisplay(in: host.bounds, to: rep)

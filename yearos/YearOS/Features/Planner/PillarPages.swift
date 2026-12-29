@@ -202,7 +202,7 @@ struct QuartersPage: View {
             EditorialTextField(label: "Quarter \(q) theme", text: PlanText.page(AnswerKey.quarterTheme(q), plan: plan, context: context),
                                placeholder: Self.defaultTheme(q), role: .answerSerif)
             VStack(alignment: .leading, spacing: 0) {
-                ForEach(goals) { goal in GoalLine(goal: goal) }
+                ForEach(goals) { goal in GoalLine(goal: goal, showsPillar: false) }
                 InlineAddField(placeholder: "Add a Q\(q) goal", identifier: "quarter-add-\(q)") { title in
                     let area = AreaClassifier.infer(title) ?? .business
                     _ = PlanOps.addGoal(title, area: area, horizon: .quarterly, plan: plan, context: context, quarter: q)

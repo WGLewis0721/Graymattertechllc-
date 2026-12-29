@@ -1,11 +1,11 @@
 # Make YearOS yours
 
-YearOS comes with a clean editorial look: warm paper, near-black ink and one magenta accent. You can change almost everything about how it looks. Pick whichever of these three ways suits you; you don't need to write any code.
+YearOS comes with an editorial look: cream paper, near-black ink, deep burgundy and tan, a fashion serif, and photographs beside the setup questions. You can change almost everything about how it looks. Pick whichever of these three ways suits you; you don't need to write any code.
 
 ## 1. By hand, in Theme Studio
 
 Open **Theme Studio** in any of these ways:
-- the paint palette button in the toolbar
+- **More → Theme Studio…** in the top bar
 - **View → Theme Studio…** (⌥⌘T)
 - **Settings → Appearance**
 
@@ -13,21 +13,23 @@ The live preview on the right updates as you go. You can change:
 
 | Tab | What you can change |
 |---|---|
-| Themes | Start from a preset: Editorial Magenta, Blush Bow, Midnight Glam, Matcha Morning, Lavender Haze, Sunset Citrus, Ink & Paper. Save your own, export and import theme files. |
-| Colors | Every color, for Light Mode and Dark Mode separately, including the color of each life area. |
+| Themes | Start from a preset: Paper & Burgundy, Linen & Espresso, Ink & Paper, Champagne & Cognac. Save your own, export and import theme files. |
+| Colors | Every color, for Light Mode and Dark Mode separately: paper, ink, the accent, tan, hairlines and the two band colors. Any color you love is fair game. |
 | Type | Headline and body fonts (any font installed on your Mac), weight, italic headlines, capital labels, text size. |
 | Shape | Corner roundness, border thickness, card style, spacing. |
-| Decorations | Background pattern (polka dots, hearts, stars, sparkles, flowers, grid, waves…), the checkbox shape (circle, square, heart, star), the check-off celebration (confetti, hearts, sparkles, stars, flowers), an emoji beside titles, your own tagline, greeting and "all done" message, and the life-area icons. |
+| Decorations | Background pattern (polka dots, hearts, stars, sparkles, flowers, grid, waves…), a celebration when the day is done (off by default), an emoji beside titles, and your own tagline, greeting and "all done" message. |
 | Stickers | Emoji or SF Symbol stickers in the corners of any section, with size, tilt and fade. |
 
 Under the preview, a contrast check tells you if any text has become hard to read.
+
+**Your own photographs:** every photograph beside the setup questions, and behind the cover and the ready screen, can be replaced in **Settings → Photographs**.
 
 ## 2. With any AI chat (ChatGPT, Claude, Gemini…)
 
 No API key needed.
 
 1. Open **Theme Studio → Ask your AI**.
-2. Describe the look you want, for example: *"Blush pink, cream and gold. Hearts in the background, bow stickers, a pretty serif, and hearts when I check something off."*
+2. Describe the look you want, for example: *"Ivory paper, espresso ink and champagne gold, with a Didot headline."* Or something entirely your own: *"Blush and gold with bows."* Themes can use any colors.
 3. Click **Copy prompt for my AI**. Paste it into your AI chat and send it.
 4. Copy the AI's whole reply, paste it into step 2 in Theme Studio, and click **Apply theme**.
 
@@ -39,7 +41,7 @@ If you've added an API key in **Settings → AI**, a third step, **Design it wit
 
 Paste this into any AI chat, then add your wish at the end:
 
-> Design a theme for my YearOS planner app. Reply with only a JSON object that uses these fields (all optional): `name`; `light` and `dark` palettes, each with `background`, `surface`, `surfaceSecondary`, `ink`, `inkSecondary`, `hairline`, `accent`, `onAccent`, `positive`, `warning` and `areas` (`body`, `business`, `brain`, `bank`, `being`), all as `#RRGGBB`; `typography` (`displayDesign`: serif, sansSerif, rounded or monospaced; `displayFontName`; `displayWeight`; `bodyDesign`; `bodyFontName`; `textScale` 0.85–1.5; `italicDisplay`; `uppercaseLabels`); `shape` (`cornerRadius` 0–32, `borderWidth` 0–4, `cardStyle`: outlined, filled or flat; `density`: compact, regular or airy); `decorations` (`pattern`: none, dots, grid, lines, hearts, stars, sparkles, flowers, checkers or waves; `patternOpacity` up to 0.1; `patternScale`; `stickers`: a list of objects with `content` (an emoji, or `sf:symbol.name`), `placement` (topLeading, top, topTrailing, bottomLeading, bottom or bottomTrailing), `sections` (today, define, build, execute, budget, review, settings), `size`, `rotation`, `opacity`; `celebration`: none, confetti, hearts, sparkles, stars or flowers; `checkboxStyle`: circle, square, heart or star; `headerEmoji`); `copy` (`tagline`, `greeting`, `celebrationMessage`). Text colors need 4.5:1 contrast against the background and cards, and the accent 3:1. My wish: …
+> Design a theme for my YearOS planner app. Reply with only a JSON object that uses these fields (all optional): `name`; `light` and `dark` palettes, each with `background` (paper), `surface`, `surfaceSecondary`, `ink`, `inkSecondary`, `inkTertiary`, `hairline`, `hairlineStrong`, `accent`, `accentHover`, `accentPressed`, `accentSoft`, `onAccent`, `gold`, `goldButton`, `goldDeep`, `onGold`, `band`, `bandAccent`, `onBand`, `bandMuted`, `positive`, `warning` and `photoOverlay`, all as `#RRGGBB` (`photoOverlay` with alpha, `#RRGGBBAA`); `typography` (`displayDesign`: serif, sansSerif, rounded or monospaced; `displayFontName`; `displayWeight`; `bodyDesign`; `bodyFontName`; `textScale` 0.85–1.5; `italicDisplay`; `uppercaseLabels`); `shape` (`cornerRadius` 0–32, `borderWidth` 0–4, `cardStyle`: outlined, filled or flat; `density`: compact, regular or airy); `decorations` (`pattern`: none, dots, grid, lines, hearts, stars, sparkles, flowers, checkers or waves; `patternOpacity` up to 0.1; `patternScale`; `stickers`: a list of objects with `content` (an emoji, or `sf:symbol.name`), `placement` (topLeading, top, topTrailing, bottomLeading, bottom or bottomTrailing), `sections` (today, contents, define, build, execute, budget, review, settings), `size`, `rotation`, `opacity`; `celebration`: none, confetti, hearts, sparkles, stars or flowers; `headerEmoji`); `copy` (`tagline`, `greeting`, `celebrationMessage`). Text colors need 4.5:1 contrast against the paper, the accent 3:1, and text on the accent 4.5:1. My wish: …
 
 Save the reply as a `.json` file and import it with **Theme Studio → Themes → Import theme file…**, or paste it into **Ask your AI → step 2**.
 

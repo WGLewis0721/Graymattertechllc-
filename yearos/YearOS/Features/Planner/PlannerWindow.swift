@@ -39,6 +39,9 @@ struct PlannerWindow: View {
                 TabRail(selection: $coordinator.selection)
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        // The top bar sits in the hidden title bar's space, beside the traffic lights.
+        .ignoresSafeArea(.container, edges: .top)
         .background(DecoratedBackground(section: coordinator.selection.sectionID))
         .inspector(isPresented: $coordinator.isInspectorPresented) {
             InspectorPanel(plan: plan)
