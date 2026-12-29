@@ -61,6 +61,8 @@ enum PaperSize: String, CaseIterable, Identifiable {
 struct LaunchOptions {
     var isUITesting = false
     var isUnitTesting = false
+    /// Running inside an Xcode preview.
+    var isPreview = false
     var seedDemo = false
     /// A small, fully onboarded plan, so UI tests see every control without scrolling.
     var seedMinimal = false
@@ -72,6 +74,7 @@ struct LaunchOptions {
         var options = LaunchOptions()
         options.isUITesting = args.contains("-uiTesting")
         options.isUnitTesting = info.environment["XCTestConfigurationFilePath"] != nil && !options.isUITesting
+        options.isPreview = info.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1"
         options.seedDemo = args.contains("-seedDemo")
         options.seedMinimal = args.contains("-seedMinimal")
         options.seedLargeData = args.contains("-seedLargeData")
@@ -85,5 +88,5 @@ struct LaunchOptions {
         return options
     }
 
-    var usesTemporaryStore: Bool { isUITesting || isUnitTesting }
+    var usesTemporaryStore: Bool { isUITesting || isUnitTesting || isPreview }
 }

@@ -326,10 +326,13 @@ struct PriorityInspector: View {
                     }
                     Picker("Goal", selection: Binding(get: { priority.linkedGoal?.id }, set: { id in
                         priority.linkedGoal = id.flatMap { gid in (plan.goals ?? []).first { $0.id == gid } }
+                        priority.touch()
+                        PlanOps.save(context)
                     })) {
                         Text("None").tag(UUID?.none)
                         ForEach(plan.allGoals) { g in Text("\(g.periodLabel) · \(g.title)").tag(Optional(g.id)) }
                     }
+                    .accessibilityIdentifier("priority-goal-picker")
                     TextField("Notes", text: $priority.detail, axis: .vertical).lineLimit(3...8)
                 }
                 .formStyle(.grouped)

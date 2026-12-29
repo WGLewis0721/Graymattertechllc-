@@ -360,6 +360,7 @@ struct PriorityRow: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Priority: \(priority.title), \(priority.area.displayName), \(progress.done) of \(progress.total) linked actions done")
+        .accessibilityIdentifier("priority-\(priority.title)")
         .accessibilityAction(named: priority.isDone ? "Mark not done" : "Mark done") {
             PlanOps.setStatus(priority, priority.isDone ? .inProgress : .done, context: context)
         }

@@ -94,17 +94,17 @@ final class YearOSUITests: XCTestCase {
         XCTAssertTrue(addPriority.waitForExistence(timeout: 5))
         addPriority.click()
         addPriority.typeText("Pitch three conferences #business\r")
-        let priority = text(app, beginningWith: "Priority: Pitch three conferences")
+        let priority = element(app, "priority-Pitch three conferences")
         XCTAssertTrue(priority.waitForExistence(timeout: 5))
         priority.click()
 
-        let goalPicker = app.popUpButtons["Goal"]
+        let goalPicker = app.popUpButtons["priority-goal-picker"]
         XCTAssertTrue(goalPicker.waitForExistence(timeout: 5))
         goalPicker.click()
         let option = app.menuItems.matching(NSPredicate(format: "title ENDSWITH %@", "Land a speaking gig")).firstMatch
         XCTAssertTrue(option.waitForExistence(timeout: 5))
         option.click()
-        expectation(for: NSPredicate(format: "value CONTAINS %@", "Land a speaking gig"), evaluatedWith: app.popUpButtons["Goal"])
+        expectation(for: NSPredicate(format: "value CONTAINS %@", "Land a speaking gig"), evaluatedWith: app.popUpButtons["priority-goal-picker"])
         waitForExpectations(timeout: 5)
     }
 
