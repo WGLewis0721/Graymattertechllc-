@@ -72,6 +72,12 @@ final class AppEnvironment {
             Prefs.store.set(plan.id.uuidString, forKey: Prefs.selectedPlanID)
         }
         purgeOldTrash()
+        if launch.captureScreens {
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                await ScreenCapture.run(environment: self)
+            }
+        }
     }
 
     private func purgeOldTrash() {

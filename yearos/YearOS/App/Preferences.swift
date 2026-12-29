@@ -68,6 +68,8 @@ struct LaunchOptions {
     var seedMinimal = false
     var seedLargeData = false
     var exportDirectory: URL?
+    /// Draw each screen to a PNG at 1440 × 900 and quit. See `ScreenCapture`.
+    var captureScreens = false
 
     static func current(_ info: ProcessInfo = .processInfo) -> LaunchOptions {
         let args = info.arguments
@@ -78,6 +80,7 @@ struct LaunchOptions {
         options.seedDemo = args.contains("-seedDemo")
         options.seedMinimal = args.contains("-seedMinimal")
         options.seedLargeData = args.contains("-seedLargeData")
+        options.captureScreens = args.contains("-captureScreens")
         if let i = args.firstIndex(of: "-exportDirectory"), i + 1 < args.count {
             options.exportDirectory = URL(fileURLWithPath: args[i + 1], isDirectory: true)
         }

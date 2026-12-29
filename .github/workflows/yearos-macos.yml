@@ -136,6 +136,30 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+      - name: Capture every screen at 1440 x 900, light and dark
+        run: |
+          APP=build/Release/Build/Products/Release/YearOS.app
+          OUT="$HOME/Library/Containers/com.example.yearos/Data/tmp/YearOS-Captures"
+          rm -rf "$OUT" screens-1440
+          "$APP/Contents/MacOS/YearOS" -uiTesting -seedDemo -captureScreens > build/capture.log 2>&1 &
+          PID=$!
+          for _ in $(seq 1 300); do [ -f "$OUT/done.txt" ] && break; sleep 1; done
+          sleep 2
+          kill "$PID" 2>/dev/null || true
+          mkdir -p screens-1440
+          cp "$OUT"/*.png screens-1440/ 2>/dev/null || true
+          cat "$OUT/done.txt" 2>/dev/null || { echo "::warning::Screen capture did not finish"; tail -n 40 build/capture.log; }
+          ls -la screens-1440
+
+      - name: Upload 1440 x 900 screens
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yearos-screens-1440
+          path: screens-1440
+          if-no-files-found: ignore
+          retention-days: 30
+
       - name: Report errors
         if: failure()
         run: |
