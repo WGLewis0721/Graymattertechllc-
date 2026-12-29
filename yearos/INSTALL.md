@@ -52,13 +52,11 @@ curl -fsSL https://github.com/WGLewis0721/Graymattertechllc-/releases/latest/dow
 
 ## Publishing a new release (maintainers)
 
-Push a tag that starts with `yearos-v`:
+Publish a GitHub release whose tag starts with `yearos-v`, either:
+- on GitHub: **Releases → Draft a new release**, type the tag (for example `yearos-v1.0.1`), pick the branch, then **Publish release**
+- or from a terminal: `gh release create yearos-v1.0.1 --target main --title "YearOS 1.0.1" --notes ""`
 
-```sh
-git tag yearos-v1.0.1 && git push origin yearos-v1.0.1
-```
-
-You can also run the **YearOS release** workflow by hand with a tag name. Either way, `.github/workflows/yearos-release.yml`:
+Publishing triggers `.github/workflows/yearos-release.yml` (you can also run it by hand with a tag name). The workflow:
 1. runs the core tests
 2. builds the universal Release app, with the tag's version number as the app version
 3. publishes the zip, its checksum, the installer and `yearos-release.json` as a GitHub Release

@@ -1,7 +1,7 @@
 name: YearOS release
 on:
-  push:
-    tags: ['yearos-v*']
+  release:
+    types: [published]
   workflow_dispatch:
     inputs:
       tag:
@@ -116,7 +116,13 @@ jobs:
           cd dist
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$TAG" YearOS-macOS.zip YearOS-macOS.zip.sha256 install.sh yearos-release.json --clobber --repo "$GITHUB_REPOSITORY"
-            gh release edit "$TAG" --notes-file notes.md --repo "$GITHUB_REPOSITORY"
+            BODY=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body)
+            if [ -z "$BODY" ]; then
+              gh release edit "$TAG" --notes-file notes.md --repo "$GITHUB_REPOSITORY"
+            else
+              { printf '%s\n\n---\n\n' "$BODY"; cat notes.md; } > merged-notes.md
+              gh release edit "$TAG" --notes-file merged-notes.md --repo "$GITHUB_REPOSITORY"
+            fi
           else
             gh release create "$TAG" YearOS-macOS.zip YearOS-macOS.zip.sha256 install.sh yearos-release.json \
               --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "YearOS ${{ steps.meta.outputs.version }}" \

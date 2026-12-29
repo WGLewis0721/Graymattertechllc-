@@ -93,6 +93,46 @@ jobs:
           path: build/YearOS-unsigned.zip
           retention-days: 30
 
+      - name: Install with the installer, launch and screenshot
+        run: |
+          mkdir -p dist shots
+          cp build/YearOS-unsigned.zip dist/YearOS-macOS.zip
+          (cd dist && shasum -a 256 YearOS-macOS.zip > YearOS-macOS.zip.sha256)
+          YEAROS_DOWNLOAD_BASE="file://$PWD/dist" bash yearos/scripts/install.sh --dir "$HOME/Applications" --no-launch | tee build/install.log
+          grep -q "YEAROS_INSTALL_RESULT status=ok" build/install.log
+          APP="$HOME/Applications/YearOS.app"
+          codesign --verify --deep --strict "$APP"
+          open "$APP" --args -uiTesting
+          for _ in $(seq 1 30); do pgrep -x YearOS >/dev/null && break; sleep 1; done
+          sleep 8
+          pgrep -x YearOS || { echo "::error::The installed app didn't stay running"; exit 1; }
+          screencapture -x shots/1-welcome.png || true
+          pkill -x YearOS; sleep 2
+          open "$APP" --args -uiTesting -seedDemo
+          sleep 10
+          pgrep -x YearOS || { echo "::error::The installed app quit with the sample plan"; exit 1; }
+          screencapture -x shots/2-today.png || true
+          for key in 2 3 4 5 6; do
+            osascript -e "tell application \"System Events\" to keystroke \"$key\" using command down" 2>/dev/null || true
+            sleep 3
+            screencapture -x "shots/3-section-$key.png" || true
+          done
+          pgrep -x YearOS || { echo "::error::The installed app quit while switching sections"; exit 1; }
+          pkill -x YearOS || true
+          YEAROS_DOWNLOAD_BASE="file://$PWD/dist" bash yearos/scripts/install.sh --uninstall --dir "$HOME/Applications" | tee build/uninstall.log
+          grep -q "action=uninstall" build/uninstall.log
+          test ! -d "$APP"
+          ls -la shots
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yearos-screenshots
+          path: shots
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Report errors
         if: failure()
         run: |

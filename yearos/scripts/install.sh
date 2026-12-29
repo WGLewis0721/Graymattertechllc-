@@ -90,7 +90,7 @@ main() {
       *) version="$DEFAULT_VERSION" ;;
     esac
   fi
-  if [ "$version" = "latest" ]; then
+  if [ "$version" = "latest" ] && [ -z "${YEAROS_DOWNLOAD_BASE:-}" ]; then
     log "Looking up the newest $APP_NAME release…"
     version="$(curl -fsSL --proto '=https' --tlsv1.2 "https://api.github.com/repos/$REPO/releases?per_page=30" \
       | grep -o '"tag_name": *"yearos-v[^"]*"' | head -n 1 | sed -E 's/.*"(yearos-v[^"]*)"/\1/')" || true
@@ -98,13 +98,19 @@ main() {
   fi
 
   base="https://github.com/$REPO/releases/download/$version"
+  protocols="=https"
+  if [ -n "${YEAROS_DOWNLOAD_BASE:-}" ]; then
+    # For testing a build before it's published, or for a mirror: a folder URL holding the zip and checksum.
+    base="${YEAROS_DOWNLOAD_BASE%/}"
+    protocols="=https,file"
+  fi
   work="$(mktemp -d "${TMPDIR:-/tmp}/yearos-install.XXXXXX")"
   trap 'rm -rf "$work"' EXIT
 
   log "Downloading $APP_NAME $version…"
-  curl -fSL --proto '=https' --tlsv1.2 --retry 3 -o "$work/$ASSET" "$base/$ASSET" 2>/dev/null \
+  curl -fSL --proto "$protocols" --tlsv1.2 --retry 3 -o "$work/$ASSET" "$base/$ASSET" 2>/dev/null \
     || fail "download failed from $base/$ASSET"
-  curl -fsSL --proto '=https' --tlsv1.2 --retry 3 -o "$work/$ASSET.sha256" "$base/$ASSET.sha256" \
+  curl -fsSL --proto "$protocols" --tlsv1.2 --retry 3 -o "$work/$ASSET.sha256" "$base/$ASSET.sha256" \
     || fail "checksum download failed"
 
   expected="$(awk '{print $1}' "$work/$ASSET.sha256")"

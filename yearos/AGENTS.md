@@ -23,7 +23,7 @@ curl -fsSL https://github.com/WGLewis0721/Graymattertechllc-/releases/latest/dow
 - Options: `-s -- --no-launch`, `--dir PATH`, `--version TAG`, `--uninstall`.
 - Machine-readable release details are in `releases/latest/download/yearos-release.json`.
 
-Details are in `INSTALL.md`. To publish a new version, push a `yearos-v*` tag. The release workflow builds it, publishes it, and test-installs it on a clean Mac.
+Details are in `INSTALL.md`. To publish a new version, publish a GitHub release whose tag starts with `yearos-v`. The release workflow builds it, attaches it, and test-installs it on a clean Mac.
 
 ## First decide: theme or code?
 
