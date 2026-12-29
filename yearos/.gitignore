@@ -1,0 +1,9 @@
+# Swift Package Manager and Xcode build output
+.build/
+.swiftpm/
+DerivedData/
+build/
+*.xcresult
+xcuserdata/
+*.xcuserstate
+.DS_Store
