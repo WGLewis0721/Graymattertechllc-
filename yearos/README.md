@@ -23,6 +23,15 @@ You need a Mac with **macOS 14 Sonoma or later** and **Xcode 16 or later**. Xcod
 
 That's it. The project is set to **Sign to Run Locally**, so no Apple Developer account is needed to build and use the app.
 
+### Or download a ready-built copy
+
+Every successful CI run publishes **YearOS-app-unsigned** (a zipped universal `.app`) under **Actions → YearOS macOS app → the run → Artifacts**:
+
+1. Download and unzip it, then drag **YearOS** into Applications.
+2. It isn't notarized, so the first time you open it, macOS blocks it. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to YearOS, then confirm.
+
+After that it opens normally. Widgets and iCloud need a build signed with your own team (below).
+
 ### Optional: sign with your team (for widgets and iCloud)
 
 Widgets and iCloud sync need the app signed by an Apple Developer team:

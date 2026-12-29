@@ -84,6 +84,14 @@ jobs:
           lipo -info "$APP/Contents/MacOS/"*
           codesign --display --entitlements - "$APP" || true
           ls "$APP/Contents/PlugIns"
+          ditto -c -k --keepParent "$APP" build/YearOS-unsigned.zip
+
+      - name: Upload the app
+        uses: actions/upload-artifact@v4
+        with:
+          name: YearOS-app-unsigned
+          path: build/YearOS-unsigned.zip
+          retention-days: 30
 
       - name: Report errors
         if: failure()
