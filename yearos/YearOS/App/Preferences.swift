@@ -36,7 +36,7 @@ enum Prefs {
 enum TodayGrouping: String, CaseIterable, Identifiable {
     case area, time
     var id: String { rawValue }
-    var displayName: String { self == .area ? "By life area" : "By time" }
+    var displayName: String { self == .area ? "By pillar" : "By time" }
 }
 
 enum AppearanceChoice: String, CaseIterable, Identifiable {

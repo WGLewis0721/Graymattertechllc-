@@ -61,7 +61,7 @@ Judgment calls made where the build spec was silent or where two of its requirem
 
 ## Interface
 
-- **The planner has no sidebar** (since the editorial patch). Navigation is a quiet top bar (All changes saved, Search, Contents, Today, More), the numbered tab rail 01–16 on the right edge, and the Go menu. The inspector and sheets are SwiftUI-native (`.inspector`, `List(selection:)`), so keyboard navigation, VoiceOver and state restoration come from the system.
+- **The planner has no sidebar** (since the editorial patch). Navigation is a quiet top bar (All changes saved, Search, Contents, Today, More), the numbered tab rail 01–16 on the right edge, and the Go menu. Sheets and lists are SwiftUI-native (`List(selection:)`), so keyboard navigation, VoiceOver and state restoration come from the system. The details panel is a plain side panel (⌥⌘I, Esc to close), not the system `.inspector`, which laid planner pages out at their ideal height and pushed the top bar off the window.
 - **⌘N is "New Action", as the spec requires.** That takes over the usual New Window shortcut, so New Window moves to ⌥⌘N (**File → New Window**).
 - **⌘F opens a search palette**, not the toolbar search field. SwiftUI on macOS 14 can't reliably focus `.searchable` from a command, and the palette groups results by type and jumps on Return.
 - **Space, Return and Delete act on the selected action in Today and Day lists.** Every drag has a menu equivalent (Move to Area, Move to Quarter, Move to day), so everything works by keyboard alone.

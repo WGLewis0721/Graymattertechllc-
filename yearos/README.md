@@ -152,6 +152,7 @@ YearOSCore (Swift package, no UI)  ──►  YearOS app (SwiftUI + SwiftData)  
 |---|---|
 | ⌘1 – ⌘6 | Today, Contents, Annual Goals, Monthly Pages, Monthly Breakdown, Reviews |
 | ⌥⌘[ / ⌥⌘] | Previous / next section (01–16) |
+| ⌥⌘I / Esc | Show / hide the details panel |
 | ⌘Return / ⌘[ | Continue / back, on the setup questions |
 | ⌘N / ⇧⌘N | New action / new goal |
 | ⌘K | Quick add (`Run #body tomorrow 7am 30m`, `goal: Save $10,000 #bank`) |

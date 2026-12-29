@@ -85,36 +85,37 @@ private struct GuideContent: View {
     @Environment(\.theme) private var theme
 
     private let sections: [(String, String)] = [
-        ("Define", "Who you're becoming: your identity statement, five biggest accomplishments, spiritual, mental, physical and emotional goals, what you're leaving behind, and your current routine. Everything edits in place."),
-        ("Build", "Annual goals in five life areas (body, business, brain, bank, being), split into quarterly goals. Drag goals between areas or quarters. The year at a glance shows every month."),
-        ("Execute", "Month calendars with objectives, weeks with up to five priorities, and days with actions. Drag actions between days, or drag a priority onto a day to plan an action for it. Focus mode shows only the next action."),
+        ("The planner", "Sixteen numbered sections, on the tabs down the right edge. Contents lists them all. Today and Contents are always in the top bar, and ⌥⌘[ and ⌥⌘] turn the pages."),
+        ("01 to 03: the vision", "Who I'm Becoming holds the identity statement, three words, the belief you're practicing, and what you're leaving behind. Annual Goals sets your goals beside “Now, and next December”. An Ordinary Tuesday is the ideal day, hour by hour."),
+        ("04 to 09: six pillars", "Body, Business, Brand, Brain, Bank and Being. Each has a December target, a standard you keep every day, where it stands now, and its goals by quarter."),
+        ("10 and 11: the calendar", "Four Quarters gives each quarter a theme and its goals. Monthly Pages shows month calendars with objectives, weeks with up to five priorities, and days with actions. Drag a priority onto a day to plan it."),
         ("Today", "Today's actions and this week's priorities. Space checks off the selected action, Return edits it, Delete moves it to the trash (Undo is right there). After the evening hour, close the day with a short review."),
-        ("Budget", "Price the dream life line by line, compare it with life today, list where income comes from, and see the monthly gap and how long growth takes to close it."),
-        ("Review", "Weekly, monthly, quarterly and annual reviews, with charts and data tables. Carry unfinished priorities into next week. The annual review starts next year's plan."),
-        ("Shortcuts", "⌘1–⌘6 sections · ⌘N new action · ⇧⌘N new goal · ⌘K quick add · ⌘F search · ⌘E export PDF · ⌘P print · ⌘[ and ⌘] previous and next · ⌥⌘T Theme Studio."),
+        ("12 to 14: the money", "The Price Tag shows what the life you described costs. Monthly Breakdown prices it line by line. Funding Strategy shows where the money comes from, the monthly gap, and how long growth takes to close it."),
+        ("15 and 16: the reviews", "Weekly and monthly reviews, then quarterly and annual ones, with charts and data tables. The annual review starts next year's plan."),
+        ("Shortcuts", "⌘1 Today · ⌘2 Contents · ⌘3 Annual Goals · ⌘4 Monthly Pages · ⌘5 Breakdown · ⌘6 Reviews · ⌘N new action · ⇧⌘N new goal · ⌘K quick add · ⌘F search · ⌘E export PDF · ⌘P print · ⌥⌘I details · ⌥⌘T Theme Studio."),
         ("Your data", "Everything stays on this Mac unless you turn on iCloud sync. No account. Export a JSON backup any time from File → Export JSON.")
     ]
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: theme.space(2.5)) {
-                SectionHeading(eyebrow: "Guide", title: "How \(Brand.appName) works",
-                               subtitle: "Define who you're becoming. Build the year around it, with numbers. Execute month by month, week by week, day by day.")
+                SectionHeading(eyebrow: "Guide", title: "How \(Brand.appName) *works*",
+                               subtitle: "Write down who you're becoming. Build the year around it, with numbers. Then live it, one ordinary day at a time.")
                 ForEach(sections, id: \.0) { section in
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(section.0).font(theme.font(.title))
+                        Text(section.0).font(theme.font(.sectionTitle))
                         Text(section.1).font(theme.font(.body)).foregroundStyle(theme.inkSecondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 VStack(alignment: .leading, spacing: theme.space(1)) {
-                    Text("Make it yours, with your AI").font(theme.font(.title))
-                    Text("Open Theme Studio and describe the look you want. Copy the prompt into any AI chat (ChatGPT, Claude, Gemini), paste its reply back, and the whole app restyles: colors, fonts, corners, patterns, stickers and celebrations. For deeper changes, Theme Studio also writes a prompt for a coding agent working in the source folder.")
+                    Text("Make it yours, with your AI").font(theme.font(.sectionTitle))
+                    Text("Open Theme Studio and describe the look you want. Copy the prompt into any AI chat (ChatGPT, Claude, Gemini), paste its reply back, and the whole app restyles: colors, fonts, corners and decorations. Your own photographs can replace the setup photographs in Settings → Photographs. For deeper changes, Theme Studio also writes a prompt for a coding agent working in the source folder.")
                         .font(theme.font(.body))
                         .fixedSize(horizontal: false, vertical: true)
-                    Button("Open Theme Studio", action: openStudio).buttonStyle(AccentButtonStyle())
+                    Button("Open Theme Studio", action: openStudio).buttonStyle(EditorialButtonStyle(kind: .accent))
                 }
-                .card()
+                .panel()
             }
             .padding(theme.space(4))
         }
