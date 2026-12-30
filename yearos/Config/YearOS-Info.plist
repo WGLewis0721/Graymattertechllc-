@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Voice input lets you speak an answer instead of typing it. Your words are transcribed on this Mac and never leave it.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Voice input turns what you say into text, on this Mac only.</string>
+	<key>YearOSAppGroupIdentifier</key>
+	<string>$(YEAROS_APP_GROUP)</string>
+</dict>
+</plist>

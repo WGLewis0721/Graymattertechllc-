@@ -1,0 +1,192 @@
+name: YearOS macOS app
+on:
+  pull_request:
+    paths: ['yearos/**', '.github/workflows/yearos-macos.yml']
+  push:
+    branches: [main]
+    paths: ['yearos/**', '.github/workflows/yearos-macos.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: yearos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: Core package (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test --package-path yearos/YearOSCore
+
+  app:
+    name: Build and test (macOS)
+    runs-on: macos-15
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select the newest stable Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -vi -E 'beta|rc' | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+          swift --version
+
+      - name: Style audit (no pink, pills, circles or hardcoded styles)
+        run: python3 yearos/scripts/style-audit.py -v
+
+      - name: Core package tests
+        run: swift test --package-path yearos/YearOSCore
+
+      - name: Build app and tests
+        run: |
+          mkdir -p build
+          set +e
+          xcodebuild -project yearos/YearOS.xcodeproj -scheme YearOS -destination 'platform=macOS' -derivedDataPath build/DerivedData build-for-testing > build/build.log 2>&1
+          status=$?
+          echo "Exit status: $status"
+          grep -E "(error:|\\*\\* .* FAILED)" build/build.log | sed "s#$GITHUB_WORKSPACE/##" | sort -u | head -n 300
+          tail -n 25 build/build.log
+          exit $status
+
+      - name: Unit tests
+        run: |
+          mkdir -p build
+          set +e
+          xcodebuild -project yearos/YearOS.xcodeproj -scheme YearOS -destination 'platform=macOS' -derivedDataPath build/DerivedData -resultBundlePath build/UnitTests.xcresult test-without-building -only-testing:YearOSTests > build/unit.log 2>&1
+          status=$?
+          echo "Exit status: $status"
+          grep -E "(error:|failed|passed \\(|Executed|\\*\\* TEST)" build/unit.log | sed "s#$GITHUB_WORKSPACE/##" | sort -u | head -n 300
+          tail -n 25 build/unit.log
+          exit $status
+
+      - name: Allow UI automation
+        run: sudo automationmodetool enable-automationmode-without-authentication || true
+
+      - name: UI tests
+        run: |
+          mkdir -p build
+          set +e
+          xcodebuild -project yearos/YearOS.xcodeproj -scheme YearOS -destination 'platform=macOS' -derivedDataPath build/DerivedData -resultBundlePath build/UITests.xcresult test-without-building -only-testing:YearOSUITests > build/ui.log 2>&1
+          status=$?
+          echo "Exit status: $status"
+          grep -E "(error:|failed|passed \\(|Executed|\\*\\* TEST)" build/ui.log | sed "s#$GITHUB_WORKSPACE/##" | sort -u | head -n 300
+          tail -n 25 build/ui.log
+          exit $status
+
+      - name: Release build (universal, Apple Silicon and Intel)
+        run: |
+          set -o pipefail
+          xcodebuild -project yearos/YearOS.xcodeproj -scheme YearOS -configuration Release \
+            -destination 'generic/platform=macOS' -derivedDataPath build/Release \
+            ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO build 2>&1 | tee build/release.log | tail -n 40
+          APP=$(find build/Release/Build/Products/Release -maxdepth 1 -name '*.app' | head -1)
+          lipo -info "$APP/Contents/MacOS/"*
+          codesign --display --entitlements - "$APP" || true
+          ls "$APP/Contents/PlugIns"
+          ditto -c -k --keepParent "$APP" build/YearOS-unsigned.zip
+
+      - name: Upload the app
+        uses: actions/upload-artifact@v4
+        with:
+          name: YearOS-app-unsigned
+          path: build/YearOS-unsigned.zip
+          retention-days: 30
+
+      - name: Install with the installer, launch and screenshot
+        run: |
+          mkdir -p dist shots
+          cp build/YearOS-unsigned.zip dist/YearOS-macOS.zip
+          (cd dist && shasum -a 256 YearOS-macOS.zip > YearOS-macOS.zip.sha256)
+          YEAROS_DOWNLOAD_BASE="file://$PWD/dist" bash yearos/scripts/install.sh --dir "$HOME/Applications" --no-launch | tee build/install.log
+          grep -q "YEAROS_INSTALL_RESULT status=ok" build/install.log
+          APP="$HOME/Applications/YearOS.app"
+          codesign --verify --deep --strict "$APP"
+          open "$APP" --args -uiTesting
+          for _ in $(seq 1 30); do pgrep -x YearOS >/dev/null && break; sleep 1; done
+          sleep 8
+          pgrep -x YearOS || { echo "::error::The installed app didn't stay running"; exit 1; }
+          screencapture -x shots/1-welcome.png || true
+          pkill -x YearOS; sleep 2
+          open "$APP" --args -uiTesting -seedDemo
+          sleep 10
+          pgrep -x YearOS || { echo "::error::The installed app quit with the sample plan"; exit 1; }
+          screencapture -x shots/2-today.png || true
+          for key in 2 3 4 5 6; do
+            osascript -e "tell application \"System Events\" to keystroke \"$key\" using command down" 2>/dev/null || true
+            sleep 3
+            screencapture -x "shots/3-section-$key.png" || true
+          done
+          osascript -e 'tell application "System Events" to keystroke "t" using {command down, option down}' 2>/dev/null || true
+          sleep 3
+          screencapture -x shots/4-theme-studio.png || true
+          pgrep -x YearOS || { echo "::error::The installed app quit while switching sections"; exit 1; }
+          pkill -x YearOS || true
+          YEAROS_DOWNLOAD_BASE="file://$PWD/dist" bash yearos/scripts/install.sh --uninstall --dir "$HOME/Applications" | tee build/uninstall.log
+          grep -q "action=uninstall" build/uninstall.log
+          test ! -d "$APP"
+          ls -la shots
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yearos-screenshots
+          path: shots
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Capture every screen at 1440 x 900, light and dark
+        run: |
+          APP=build/Release/Build/Products/Release/YearOS.app
+          OUT="$HOME/Library/Containers/com.example.yearos/Data/tmp/YearOS-Captures"
+          rm -rf "$OUT" screens-1440
+          "$APP/Contents/MacOS/YearOS" -uiTesting -seedDemo -captureScreens > build/capture.log 2>&1 &
+          PID=$!
+          for _ in $(seq 1 300); do [ -f "$OUT/done.txt" ] && break; sleep 1; done
+          sleep 2
+          kill "$PID" 2>/dev/null || true
+          mkdir -p screens-1440
+          cp "$OUT"/*.png screens-1440/ 2>/dev/null || true
+          cat "$OUT/done.txt" 2>/dev/null || { echo "::warning::Screen capture did not finish"; tail -n 40 build/capture.log; }
+          ls -la screens-1440
+
+      - name: Upload 1440 x 900 screens
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yearos-screens-1440
+          path: screens-1440
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Report errors
+        if: failure()
+        run: |
+          mkdir -p build
+          cat build/*.log 2>/dev/null | grep -E "(error|failed|Failing|XCTAssert)" | grep -v "^note:" | sort -u | head -n 150 > build/errors.txt || true
+          echo '### YearOS build errors' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat build/errors.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          while IFS= read -r line; do
+            if [[ "$line" =~ ^(/[^:]+):([0-9]+):([0-9]+):\ error:\ (.*)$ ]]; then
+              file="${BASH_REMATCH[1]#"$GITHUB_WORKSPACE/"}"
+              echo "::error file=${file},line=${BASH_REMATCH[2]},col=${BASH_REMATCH[3]}::${BASH_REMATCH[4]}"
+            fi
+          done < build/errors.txt
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yearos-logs
+          path: |
+            build/*.log
+            build/errors.txt
+            build/*.xcresult
+          if-no-files-found: ignore
+          retention-days: 7

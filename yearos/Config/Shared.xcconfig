@@ -1,0 +1,14 @@
+// Shared build settings for YearOS. Change these to rebrand or sign the app.
+//
+// APP_NAME         The name of the .app bundle and the menu bar title ("About …", "Quit …").
+//                  Also change Brand.appName in YearOSCore/Sources/YearOSCore/Brand.swift.
+// APP_BUNDLE_ID    A reverse-DNS identifier you own, e.g. com.yourname.yearos.
+// DEVELOPMENT_TEAM Your 10-character Apple Developer Team ID. Leave empty to "Sign to Run
+//                  Locally". Widgets and iCloud need a team (see README).
+
+APP_NAME = YearOS
+APP_BUNDLE_ID = com.example.yearos
+DEVELOPMENT_TEAM =
+
+// The app group shared by the app and its widgets. Starts with your Team ID when signed.
+YEAROS_APP_GROUP = $(TeamIdentifierPrefix)$(APP_BUNDLE_ID).shared
