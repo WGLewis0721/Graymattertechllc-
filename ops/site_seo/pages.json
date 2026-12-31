@@ -37,6 +37,7 @@
     "service-area.html",
     "articles/index.html",
     "articles/why-your-computer-freezes.html",
+    "articles/ai-basics-guide.html",
     "articles/ai-for-small-business-where-to-start.html",
     "articles/ai-receptionist-for-small-business.html",
     "articles/ai-agent-ready-website-forms.html",
@@ -64,7 +65,8 @@
   ],
   "noindex": [
     "pay.html",
-    "sops.html"
+    "sops.html",
+    "adopt-a-website.html"
   ],
   "outside_sitemap": [
     "publisher/index.html",
