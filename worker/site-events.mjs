@@ -1,6 +1,7 @@
 import { confirmationPath, sendConfirmation } from './inquiry-confirmation.mjs';
 
 const events = new Set([
+  'page_view',
   'business_profile_visit',
   'phone_click',
   'email_click',
@@ -15,7 +16,7 @@ const sources = new Set(['business_profile', 'other']);
 const productionOrigin = 'https://graymatterdigitalsolutions.com';
 
 export default {
-  fetch(request, env) {
+  fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (/^\/contact(?:\.html|\/)?$/.test(url.pathname)) {
       return new Response(null, { status: 301, headers: { Location: '/start-a-project' + url.search } });
@@ -36,6 +37,28 @@ export default {
       return new Response(null, { status: 400 });
     }
 
+    // Only forward validated labels. Never forward form data, IP, URLs or headers.
+    if (ctx && event !== 'release_check' && request.headers.get('Sec-GPC') !== '1' && request.headers.get('DNT') !== '1') {
+      const page = request.headers.get('X-GM-Page');
+      const category = ['home', 'services', 'pricing', 'portfolio', 'start-a-project', 'websites', 'articles', 'about'].includes(page) ? page : 'other';
+      ctx.waitUntil(fetch('https://us.i.posthog.com/i/v0/e/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          api_key: 'phc_kHcj4x6Y9HYm49u4PhBQKHqPcs5MgUs5i6zsSPR3FVRu',
+          event: 'graymatter_' + event,
+          distinct_id: crypto.randomUUID(),
+          properties: {
+            $process_person_profile: false, $geoip_disable: true,
+            site: url.hostname, source, page: category,
+            edge: request.cf?.colo || 'unknown',
+            protocol: request.cf?.httpProtocol || 'unknown',
+          },
+        }),
+      }).then(response => {
+        if (!response.ok) console.error('PostHog rejected site event', response.status);
+      }).catch(() => console.error('PostHog unavailable')));
+    }
     env.SITE_EVENTS.writeDataPoint({ blobs: [event, source], indexes: [event] });
     return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
   },

@@ -181,13 +181,14 @@ const trackSiteEvent = (() => {
     // Continue using the current page when session storage is unavailable.
   }
 
+  const page = window.location.pathname.split('/')[1].replace(/\.html$/, '') || 'home';
   function track(event) {
     fetch('/api/site-events', {
       method: 'POST',
       keepalive: true,
       credentials: 'omit',
       referrerPolicy: 'no-referrer',
-      headers: { 'X-GM-Event': event, 'X-GM-Source': source },
+      headers: { 'X-GM-Event': event, 'X-GM-Source': source, 'X-GM-Page': page },
     }).catch(() => {});
   }
 
@@ -197,6 +198,7 @@ const trackSiteEvent = (() => {
     if (href.startsWith('mailto:')) track('email_click');
     if (event.target.closest?.('[data-track="website-plan"]')) track('website_plan_click');
   });
+  track('page_view');
   if (firstVisit && profileVisit) track('business_profile_visit');
   return track;
 })();

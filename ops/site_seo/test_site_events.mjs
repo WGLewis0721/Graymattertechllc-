@@ -68,3 +68,26 @@ test('sends the old contact address to the project page', async () => {
     assert.equal(response.headers.get('Location'), '/start-a-project?service=ai-consulting');
   }
 });
+
+test('mirrors only allowed Cloudflare fields and respects privacy signals', async t => {
+  const payloads = [];
+  t.mock.method(globalThis, 'fetch', async (_, options) => {
+    payloads.push(JSON.parse(options.body));
+    return new Response(null, { status: 200 });
+  });
+  const env = { SITE_EVENTS: { writeDataPoint() {} } };
+  const pending = [];
+  const ctx = { waitUntil(task) { pending.push(task); } };
+  const request = post({ 'X-GM-Event': 'page_view', 'X-GM-Page': 'test@example.org' });
+  Object.defineProperty(request, 'cf', { value: { colo: 'ATL', httpProtocol: 'HTTP/2' } });
+  assert.equal(worker.fetch(request, env, ctx).status, 204);
+  worker.fetch(post({ 'Sec-GPC': '1' }), env, ctx);
+  worker.fetch(post({ DNT: '1' }), env, ctx);
+  worker.fetch(post({ 'X-GM-Event': 'release_check' }), env, ctx);
+  await Promise.all(pending);
+  assert.equal(payloads.length, 1);
+  assert.equal(payloads[0].event, 'graymatter_page_view');
+  assert.equal(payloads[0].properties.edge, 'ATL');
+  assert.equal(payloads[0].properties.page, 'other');
+  assert.equal(JSON.stringify(payloads).includes('@'), false);
+});
