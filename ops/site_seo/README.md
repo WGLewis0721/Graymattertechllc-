@@ -12,7 +12,10 @@ indexing policy is preserved.
 
 Use root-relative canonical routes in internal links, including `/` and `/articles/` for index pages. Keep legacy `.html` redirects for established URLs, but do not generate new links to them. The source validator rejects noncanonical internal page links.
 
-After changing the index group, regenerate sitemap.xml.
+When a public page changes materially, update its date in `LAST_MODIFIED` in
+`check.py`. Leave unchanged or unknown pages undated; do not stamp the whole
+sitemap with the build date. After changing dates or the index group, regenerate
+sitemap.xml.
 
     python ops/site_seo/check.py --write-sitemap
 
