@@ -15,7 +15,7 @@ Use root-relative canonical routes in internal links, including `/` and `/articl
 When a public page changes materially, update its date in `LAST_MODIFIED` in
 `check.py`. Leave unchanged or unknown pages undated; do not stamp the whole
 sitemap with the build date. After changing dates or the index group, regenerate
-sitemap.xml.
+sitemap.xml. The generator also includes each article's visible lead image. The source checks validate local image paths, descriptive alt text, social-preview MIME and dimensions, and matching structured metadata.
 
     python ops/site_seo/check.py --write-sitemap
 
