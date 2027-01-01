@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="480" viewBox="0 0 600 480" role="img" aria-label="One business connected to four technology service areas">
+  <title>One technology partner for the business</title>
+  <rect width="600" height="480" rx="24" fill="#EDF1F8"/>
+  <circle cx="505" cy="55" r="118" fill="#B8E1D0"/>
+  <circle cx="65" cy="465" r="93" fill="#F3C969"/>
+  <g font-family="Manrope,Arial,sans-serif">
+    <text x="300" y="49" fill="#152238" font-size="23" font-weight="800" text-anchor="middle">One technology partner</text>
+    <rect x="31" y="96" width="205" height="300" rx="24" fill="#152238"/>
+    <g fill="none" stroke="#B8E1D0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M77 175v-31h111v31M88 144v-11h89v11M102 133v-11h61v11M87 175h93M109 154v21M133 154v21M157 154v21"/>
+    </g>
+    <text x="133" y="215" fill="#fff" font-size="24" font-weight="800" text-anchor="middle">Your business</text>
+    <g font-size="17" font-weight="700" text-anchor="middle">
+      <rect x="57" y="239" width="153" height="39" rx="10" fill="#EDF1F8"/>
+      <text x="133" y="264" fill="#152238">Customers</text>
+      <rect x="57" y="289" width="153" height="39" rx="10" fill="#B8E1D0"/>
+      <text x="133" y="314" fill="#152238">People</text>
+      <rect x="57" y="339" width="153" height="39" rx="10" fill="#F3C969"/>
+      <text x="133" y="364" fill="#152238">Operations</text>
+    </g>
+    <path d="M236 245H275 M275 131V365 M275 131H307 M275 209H307 M275 287H307 M275 365H307" stroke="#2F64D6" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <g fill="#FFFFFF" stroke="#D5DBE4" stroke-width="2">
+      <rect x="307" y="99" width="262" height="64" rx="14"/>
+      <rect x="307" y="177" width="262" height="64" rx="14"/>
+      <rect x="307" y="255" width="262" height="64" rx="14"/>
+      <rect x="307" y="333" width="262" height="64" rx="14"/>
+    </g>
+    <g font-size="17" font-weight="800" fill="#152238">
+      <text x="370" y="126">Websites &amp; apps</text>
+      <text x="370" y="204">AI &amp; automation</text>
+      <text x="370" y="282">IT &amp; systems</text>
+      <text x="370" y="360">Security &amp; backup</text>
+    </g>
+    <g font-size="12.5" font-weight="600" fill="#526176">
+      <text x="370" y="145">Find, book and pay</text>
+      <text x="370" y="223">Less repetitive work</text>
+      <text x="370" y="301">Connected operations</text>
+      <text x="370" y="379">Protect and recover</text>
+    </g>
+    <g fill="none" stroke="#2F64D6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="322" y="115" width="32" height="27" rx="5"/><path d="M322 122h32M335 136h11"/>
+      <circle cx="338" cy="209" r="12"/><path d="M338 190v9M338 219v8M319 209h8M349 209h8M330 202l3 3 5-6"/>
+      <rect x="323" y="273" width="30" height="12" rx="3"/><rect x="323" y="290" width="30" height="12" rx="3"/><path d="M329 279h3M329 296h3"/>
+      <path d="M338 345l15 5v10c0 9-7 15-15 19-8-4-15-10-15-19v-10z M331 360l5 5 9-11"/>
+    </g>
+    <text x="300" y="439" fill="#152238" font-size="16" font-weight="700" text-anchor="middle">Plan &#183; Build &#183; Test &#183; Support</text>
+  </g>
+</svg>
