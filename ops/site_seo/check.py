@@ -21,6 +21,34 @@ LAST_MODIFIED = {
     "index.html": "2027-01-01",
     "services.html": "2027-01-01",
     "start-a-project.html": "2027-01-01",
+    "articles/index.html": "2027-01-01",
+    "articles/why-your-computer-freezes.html": "2027-01-01",
+    "articles/ai-basics-guide.html": "2027-01-01",
+    "articles/ai-for-small-business-where-to-start.html": "2027-01-01",
+    "articles/ai-receptionist-for-small-business.html": "2027-01-01",
+    "articles/ai-agent-ready-website-forms.html": "2027-01-01",
+    "articles/claude-prompting-guide-for-business.html": "2027-01-01",
+    "articles/chatgpt-prompts-for-small-business.html": "2027-01-01",
+    "articles/codex-prompting-guide.html": "2027-01-01",
+    "articles/grok-prompting-guide.html": "2027-01-01",
+    "articles/business-automation-first-steps.html": "2027-01-01",
+    "articles/small-business-website-or-app.html": "2027-01-01",
+    "articles/aeo-for-small-business-websites.html": "2027-01-01",
+    "articles/aeo-service-page-rewrite.html": "2027-01-01",
+    "articles/how-to-use-ai-job-notes-to-estimate.html": "2027-01-01",
+    "articles/how-to-use-ai-reply-to-google-reviews.html": "2027-01-01",
+    "articles/ai-labs-becoming-companies.html": "2027-01-01",
+    "articles/ai-slop-is-a-craft-problem.html": "2027-01-01",
+    "articles/claude-users-wish-they-knew.html": "2027-01-01",
+    "articles/laptop-models-catching-frontier-ai-labs.html": "2027-01-01",
+    "articles/ai-future-of-jobs-operational-friction.html": "2027-01-01",
+    "articles/future-of-private-ai-alabama.html": "2027-01-01",
+    "articles/next-ai-console-wars.html": "2027-01-01",
+    "articles/nvidia-apple-of-artificial-intelligence.html": "2027-01-01",
+    "articles/20-ai-concepts-every-business-owner-should-know.html": "2027-01-01",
+    "articles/your-next-customer-might-send-a-machine.html": "2027-01-01",
+    "articles/you-vibe-coded-something.html": "2027-01-01",
+    "articles/own-the-intelligence.html": "2027-01-01",
 }
 
 
@@ -38,6 +66,7 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.title = ""
         self.h1 = 0
+        self.h1_text = ""
         self.canonicals = []
         self.meta = {}
         self.ids = set()
@@ -60,7 +89,7 @@ class Page(HTMLParser):
         if tag == "meta":
             key = (attrs.get("name") or attrs.get("property") or "").lower()
             self.meta.setdefault(key, []).append(attrs.get("content") or "")
-        if tag == "title" or (tag == "script" and attrs.get("type") == "application/ld+json"):
+        if tag in ("title", "h1") or (tag == "script" and attrs.get("type") == "application/ld+json"):
             self.capture = tag
             self.chunks = []
 
@@ -73,6 +102,8 @@ class Page(HTMLParser):
             value = "".join(self.chunks).strip()
             if tag == "title":
                 self.title = value
+            elif tag == "h1":
+                self.h1_text = value
             else:
                 self.structured.append(value)
             self.capture = None
@@ -104,7 +135,20 @@ def check_page(page, expected, policy):
             errors.append(f"Expected og:url {expected}")
     for block in page.structured:
         try:
-            json.loads(block)
+            data = json.loads(block)
+            if isinstance(data, dict) and data.get("@type") == "BlogPosting":
+                if data.get("headline") != page.h1_text:
+                    errors.append("BlogPosting headline must match the visible H1")
+                if page.meta.get("description") != [data.get("description")]:
+                    errors.append("BlogPosting description must match the meta description")
+                if data.get("mainEntityOfPage") != expected:
+                    errors.append("BlogPosting mainEntityOfPage must match the canonical route")
+                if not data.get("datePublished") or not data.get("dateModified") or data["dateModified"] < data["datePublished"]:
+                    errors.append("BlogPosting dates must preserve publication and reflect later edits")
+                if page.meta.get("article:modified_time") != [data.get("dateModified")]:
+                    errors.append("Article modified time must match BlogPosting dateModified")
+                if page.meta.get("twitter:description") != page.meta.get("description"):
+                    errors.append("Twitter description must match the meta description")
         except json.JSONDecodeError as error:
             errors.append(f"Invalid JSON-LD: {error.msg}")
     return errors
