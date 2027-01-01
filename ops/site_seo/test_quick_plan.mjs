@@ -52,3 +52,17 @@ test('old preview choices map into the broader category, and the fallback reads 
   assert.match(Q.resolve('other','website','found').sentence,/^I run another business or organization and I want/);
   assert.equal(new Set(Q.businesses.map(x=>x[1])).size,Q.businesses.length);
 });
+
+
+test('homepage HTML mirrors the current industry choices and sitemap uses canonical routes',()=>{
+  const page=readFileSync(new URL('index.html',root),'utf8');
+  const select=page.match(/<select name="quick_business"[^>]*>([\s\S]*?)<\/select>/)[1];
+  const choices=[...select.matchAll(/<option value="([^"]+)">([^<]+)<\/option>/g)].map(x=>[x[1],x[2]]);
+  assert.equal(JSON.stringify(choices),JSON.stringify(Q.businesses.map(x=>[x[0],x[1]])));
+  const sitemap=readFileSync(new URL('sitemap.xml',root),'utf8');
+  assert.match(sitemap,/<loc>https:\/\/graymatterdigitalsolutions\.com\/start-a-project<\/loc>/);
+  assert.ok(![...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].some(x=>x[1].includes('?')));
+  const robots=readFileSync(new URL('robots.txt',root),'utf8');
+  assert.match(robots,/User-agent: OAI-SearchBot\s+Allow: \//);
+  assert.match(robots,/Sitemap: https:\/\/graymatterdigitalsolutions\.com\/sitemap\.xml/);
+});

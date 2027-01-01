@@ -1337,3 +1337,5 @@ details.faq-item[open] .faq-question i { transform: rotate(45deg); }
 .quick-plan-field[data-disabled="true"] { opacity:.62; }
 .quick-plan-field:focus-within { outline:3px solid #795A25; outline-offset:3px; }
 .quick-plan-field:not([data-disabled="true"]):hover { border-color:#795A25; }
+
+.quick-plan-intro { margin:-.35rem auto 1rem; max-width:62ch; font-size:.92rem; line-height:1.45; }
