@@ -27,10 +27,10 @@ test('every business, service and outcome maps to a real package and compatible 
   assert.ok(total>=400);
 });
 test('explicit online payment choice selects the published full platform upgrade',()=>{
-  const q=Q.resolve('detailers','booking','payments');
-  assert.equal(q.sentence,'I am a mobile detailer and I want online booking and quotes so that customers can book and pay online.');
+  const q=Q.resolve('local-services','booking','payments');
+  assert.equal(q.sentence,'I run a personal, home or auto service business and I want online booking and quotes so that customers can book and pay online.');
   assert.equal(F.pricing(q.plan,q.options).price.display,'Starting at $3,000');
-  assert.equal(F.pricing(Q.resolve('detailers','booking','book').plan,[]).price.display,'Starting at $1,500');
+  assert.equal(F.pricing(Q.resolve('local-services','booking','book').plan,[]).price.display,'Starting at $1,500');
 });
 test('private AI is scoped as an assistant fit check, not an unapproved fixed price',()=>{
   const q=Q.resolve('professional-services','private-ai','records');
@@ -40,9 +40,15 @@ test('private AI is scoped as an assistant fit check, not an unapproved fixed pr
 });
 test('reject unknown and incompatible values from URLs',()=>{
   assert.equal(Q.resolve('bad','booking','book'),null);
-  assert.equal(Q.resolve('detailers','backup','payments'),null);
+  assert.equal(Q.resolve('local-services','backup','payments'),null);
   assert.equal(Q.fromParams(new URLSearchParams('quick_business=detailers&quick_service=booking&quick_outcome=%3Cscript%3E')),null);
   const p=new URLSearchParams('quick_business=bad&quick_service=backup&quick_outcome=invalid');
   Q.writeParams(p,null);
   assert.equal(p.toString(),'');
+});
+
+test('old preview choices map into the broader category, and the fallback reads naturally',()=>{
+  assert.equal(Q.resolve('detailers','booking','book').businessId,'local-services');
+  assert.match(Q.resolve('other','website','found').sentence,/^I run another business or organization and I want/);
+  assert.equal(new Set(Q.businesses.map(x=>x[1])).size,Q.businesses.length);
 });

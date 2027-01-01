@@ -5,19 +5,26 @@
   const F = global.GM_FUNNEL;
   if (!F) return;
   const businesses = [
-    ['barbers-salons', 'barber or salon owner', ['booking','website','automation']],
-    ['detailers', 'mobile detailer', ['booking','website','automation']],
-    ['contractors', 'contractor', ['booking','automation','documents']],
-    ['cleaning-services', 'cleaning business owner', ['booking','website','automation']],
-    ['food-trucks', 'food truck owner', ['booking','website','app']],
-    ['churches-nonprofits', 'church or nonprofit leader', ['website','app','documents']],
-    ['real-estate', 'real estate professional', ['website','automation','documents']],
-    ['professional-services', 'professional services owner', ['documents','private-ai','automation']],
-    ['appointment-businesses', 'business owner who takes appointments', ['booking','automation','website']],
-    ['entrepreneurs', 'new business owner', ['website','booking','checkup']],
-    ['multi-location', 'business owner with multiple locations', ['app','documents','partner']],
-    ['other', 'business owner', ['website','automation','checkup']]
+    ['local-services', 'a personal, home or auto service business', ['booking','website','automation']],
+    ['construction-trades', 'a construction or trades business', ['booking','automation','documents']],
+    ['retail', 'a retail or e-commerce business', ['website','app','automation']],
+    ['food-hospitality', 'a food or hospitality business', ['booking','website','app']],
+    ['professional-services', 'a professional services firm', ['documents','private-ai','automation']],
+    ['health-wellness', 'a healthcare or wellness practice', ['booking','documents','automation']],
+    ['real-estate', 'a real estate or property business', ['website','automation','documents']],
+    ['manufacturing-logistics', 'a manufacturing, wholesale or logistics business', ['app','documents','partner']],
+    ['education', 'a school or education program', ['website','documents','app']],
+    ['churches-nonprofits', 'a church or nonprofit', ['website','app','documents']],
+    ['government', 'a government or public-sector organization', ['documents','security','partner']],
+    ['other', 'another business or organization', ['website','automation','checkup']]
   ];
+  // Old preview links remain usable without exposing overlapping categories.
+  const legacyBusiness = {
+    'barbers-salons':'local-services', 'detailers':'local-services',
+    'cleaning-services':'local-services', 'appointment-businesses':'local-services',
+    'contractors':'construction-trades', 'food-trucks':'food-hospitality',
+    'entrepreneurs':'other', 'multi-location':'other'
+  };
   // [ID, sentence fragment, existing starting point, compatible desired results].
   // Last field of each result is an optional, explicitly requested existing add-on.
   const services = [
@@ -55,14 +62,14 @@
       ['support','I have someone to turn to when technology gets in the way','Get support'],['growth','I can grow without hiring a full-time technology team','Make room to grow']]]
   ];
   function resolve(businessId, serviceId, outcomeId) {
-    const business = businesses.find(b => b[0] === businessId);
+    const business = businesses.find(b => b[0] === businessId) || businesses.find(b => b[0] === legacyBusiness[businessId]);
     const service = services.find(s => s[0] === serviceId);
     const outcome = service && service[3].find(o => o[0] === outcomeId);
     const plan = service && F.getPlan(service[2]);
     if (!business || !service || !outcome || !plan || (outcome[3] && !F.allows(plan.id, outcome[3]))) return null;
     return {
-      businessId, serviceId, outcomeId, business: business[1], service: service[1], outcome: outcome[1], hover: outcome[2],
-      sentence: 'I am a ' + business[1] + ' and I want ' + service[1] + ' so that ' + outcome[1] + '.',
+      businessId: business[0], serviceId, outcomeId, business: business[1], service: service[1], outcome: outcome[1], hover: outcome[2],
+      sentence: 'I run ' + business[1] + ' and I want ' + service[1] + ' so that ' + outcome[1] + '.',
       goal: plan.goal, plan: plan.id, options: outcome[3] ? [outcome[3]] : []
     };
   }
@@ -135,7 +142,7 @@
     selectOptions(outcome,'Choose your outcome…',row ? row[3] : []);
     update();
   }
-  selectOptions(business,'Choose your business…',businesses);
+  selectOptions(business,'Choose your industry…',businesses);
   selectBusiness();
   business.addEventListener('change',selectBusiness);
   service.addEventListener('change',selectService);
