@@ -1,6 +1,6 @@
 # Gray Matter Digital Technology Solutions
 
-> Small business websites, booking systems, AI consulting, workflow automation, business technology checkups and ongoing IT support. Based in Montgomery, Alabama.
+> Montgomery, Alabama IT and technology partner for small and mid-market businesses. Websites, booking systems, technology investment planning, workflow automation, multi-site integration, private AI feasibility, document search, business technology checkups and ongoing support.
 
 - Phone: +1-334-652-2601
 - Email: graymattertechllc@gmail.com
@@ -8,6 +8,11 @@
 - Founder: William Lewis. See [About](https://graymatterdigitalsolutions.com/about) for his published background, including AWS Solutions Architect Associate, SysOps Administrator Associate, Cloud Practitioner and Security+ CE credentials.
 - [Google Business Profile](https://share.google/yEAIrmzuSNhW6NefV)
 - [Facebook](https://www.facebook.com/graymattertechops)
+
+## Technology partnership for growing companies
+- [Technology partnership overview](https://graymatterdigitalsolutions.com/#technology-partnership): invest in people and technology; technology expertise for owners, new CEOs and leadership succession.
+- [Mid-market technology services](https://graymatterdigitalsolutions.com/services#mid-market-technology): multi-site integration, branch expansion systems, commercial infrastructure, workflow automation, and an assessment of whether private or local AI and document search are suitable.
+- [Build Your Plan](https://graymatterdigitalsolutions.com/start-a-project#build-my-plan): choose Handle My Technology for a technology checkup or ongoing partnership; choose Save Time and Money for workflow automation or a custom AI tool. Scope, price and timeline are confirmed before starting. No private AI appliance is represented as an available off-the-shelf product.
 
 ## Services
 - [ai consulting](https://graymatterdigitalsolutions.com/services/ai-consulting)
@@ -23,6 +28,15 @@
 - [technology partner](https://graymatterdigitalsolutions.com/services/technology-partner)
 - [work from anywhere](https://graymatterdigitalsolutions.com/services/work-from-anywhere)
 - [workflow automation](https://graymatterdigitalsolutions.com/services/workflow-automation)
+
+## Practical guides and founder perspectives
+- [Leadership, private AI and multi-site systems reading guide](https://graymatterdigitalsolutions.com/articles/#technology-reading)
+- [Technology investment and employee knowledge](https://graymatterdigitalsolutions.com/articles/ai-future-of-jobs-operational-friction)
+- [Private AI in Alabama and local document search](https://graymatterdigitalsolutions.com/articles/future-of-private-ai-alabama)
+- [Private AI operations and document access](https://graymatterdigitalsolutions.com/articles/own-the-intelligence)
+- [Workflow automation for multiple branches](https://graymatterdigitalsolutions.com/articles/business-automation-first-steps)
+- [AI for businesses: where to start](https://graymatterdigitalsolutions.com/articles/ai-for-small-business-where-to-start)
+- [SEO, AEO and GEO for business websites](https://graymatterdigitalsolutions.com/articles/aeo-for-small-business-websites)
 
 ## Project information
 - [Website pricing](https://graymatterdigitalsolutions.com/pricing): Essential Site from $750, Business Site from $1,500, Full Platform from $3,000. Final price and timeline depend on written scope. Third-party fees are separate.

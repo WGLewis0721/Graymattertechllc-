@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://graymatterdigitalsolutions.com/</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/start-a-project</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/services</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://graymatterdigitalsolutions.com/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://graymatterdigitalsolutions.com/start-a-project</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://graymatterdigitalsolutions.com/services</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://graymatterdigitalsolutions.com/about</loc></url>
   <url><loc>https://graymatterdigitalsolutions.com/process</loc></url>
   <url><loc>https://graymatterdigitalsolutions.com/cloud-consulting</loc></url>
@@ -35,32 +35,32 @@
   <url><loc>https://graymatterdigitalsolutions.com/agreement</loc></url>
   <url><loc>https://graymatterdigitalsolutions.com/portfolio</loc></url>
   <url><loc>https://graymatterdigitalsolutions.com/service-area</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/why-your-computer-freezes</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/ai-basics-guide</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/ai-for-small-business-where-to-start</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/ai-receptionist-for-small-business</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/ai-agent-ready-website-forms</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/claude-prompting-guide-for-business</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/chatgpt-prompts-for-small-business</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/codex-prompting-guide</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/grok-prompting-guide</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/business-automation-first-steps</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/small-business-website-or-app</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/aeo-for-small-business-websites</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/aeo-service-page-rewrite</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/how-to-use-ai-job-notes-to-estimate</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/how-to-use-ai-reply-to-google-reviews</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/ai-labs-becoming-companies</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/ai-slop-is-a-craft-problem</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/claude-users-wish-they-knew</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/laptop-models-catching-frontier-ai-labs</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/ai-future-of-jobs-operational-friction</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/future-of-private-ai-alabama</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/next-ai-console-wars</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/nvidia-apple-of-artificial-intelligence</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/20-ai-concepts-every-business-owner-should-know</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/your-next-customer-might-send-a-machine</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/you-vibe-coded-something</loc></url>
-  <url><loc>https://graymatterdigitalsolutions.com/articles/own-the-intelligence</loc></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/why-your-computer-freezes</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/illustrations/pc-performance-protection.svg</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/ai-basics-guide</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/articles/ai-basics-guide/ai-starter-choices.webp</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/ai-for-small-business-where-to-start</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/illustrations/article-ai-start.svg</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/ai-receptionist-for-small-business</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/illustrations/article-receptionist.svg</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/ai-agent-ready-website-forms</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/illustrations/article-agent-forms.svg</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/claude-prompting-guide-for-business</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/illustrations/article-claude.svg</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/chatgpt-prompts-for-small-business</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/illustrations/article-chatgpt.svg</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/codex-prompting-guide</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/illustrations/article-codex.svg</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/grok-prompting-guide</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/illustrations/article-grok.svg</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/business-automation-first-steps</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/illustrations/article-automation.svg</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/small-business-website-or-app</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/illustrations/article-web-app.svg</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/aeo-for-small-business-websites</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/illustrations/article-aeo.svg</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/aeo-service-page-rewrite</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/illustrations/article-aeo-page.svg</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/how-to-use-ai-job-notes-to-estimate</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/illustrations/article-estimate.svg</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/how-to-use-ai-reply-to-google-reviews</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/illustrations/article-reviews.svg</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/ai-labs-becoming-companies</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/illustrations/article-ai-labs.svg</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/ai-slop-is-a-craft-problem</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/illustrations/article-ai-slop.svg</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/claude-users-wish-they-knew</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/illustrations/article-claude-team-workflows.svg</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/laptop-models-catching-frontier-ai-labs</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/illustrations/article-local-ai-laptop.svg</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/ai-future-of-jobs-operational-friction</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/illustrations/article-invest-in-people-technology.svg</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/future-of-private-ai-alabama</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/illustrations/article-private-ai-alabama.svg</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/next-ai-console-wars</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/articles/next-ai-console-wars/siri-one-concept-hero-1600.webp</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/nvidia-apple-of-artificial-intelligence</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/articles/nvidia-apple-of-artificial-intelligence/jensen-armor-hero-1440.webp</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/20-ai-concepts-every-business-owner-should-know</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/illustrations/article-20-ai-concepts.svg</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/your-next-customer-might-send-a-machine</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/illustrations/article-agent-ready-website.svg</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/you-vibe-coded-something</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/articles/you-vibe-coded-something/vibe-coded-hero.webp</image:loc></image:image></url>
+  <url><loc>https://graymatterdigitalsolutions.com/articles/own-the-intelligence</loc><lastmod>2027-01-01</lastmod><image:image><image:loc>https://graymatterdigitalsolutions.com/assets/gray-matter/articles/own-the-intelligence/wand.webp</image:loc></image:image></url>
 </urlset>
