@@ -91,8 +91,8 @@
       'You approve the timeline.',
       'Then the work begins.'
     ],
-    priceFallback: 'Price confirmed after a quick fit check',
-    timelineFallback: 'Timeline confirmed after a quick fit check'
+    priceFallback: 'Written quote after scope review',
+    timelineFallback: 'Schedule confirmed after scope review'
   };
 
   var FIT_PRICE = { display: COPY.priceFallback, status: 'fit-check' };
@@ -106,7 +106,7 @@
       id: 'grow',
       legacyGoal: 'get-more-customers',
       title: 'Get More Customers',
-      description: 'Help people find you, trust you, and take action.',
+      description: 'Make it easier for customers to find you, book and pay.',
       cta: 'Grow Your Business',
       icon: 'fa-arrow-trend-up',
       planTitle: 'Your Plan to Grow Your Business',
@@ -116,7 +116,7 @@
       id: 'operate',
       legacyGoal: 'save-time',
       title: 'Save Time and Money',
-      description: 'Cut repetitive work, confusion, and unnecessary technology costs.',
+      description: 'Spend fewer hours on paperwork, follow-ups and repeated data entry.',
       cta: 'Save Time and Money',
       icon: 'fa-clock',
       planTitle: 'Your Plan to Save Time and Money',
@@ -492,7 +492,7 @@
       id: 'custom-app',
       goal: 'operate',
       name: 'Custom App or AI Tool',
-      result: 'Get a booking app, portal, or assistant built around how your business runs.',
+      result: 'Get a booking app, payment system, client portal or private AI tool scoped to your business.',
       icon: 'fa-code',
       service: 'custom-apps-ai',
       serviceName: 'Custom Apps & AI',
@@ -507,7 +507,7 @@
       id: 'process-system',
       goal: 'operate',
       name: 'Business Process System',
-      result: 'Turn scattered procedures into one organized system.',
+      result: 'Organize documents, forms, procedures and approvals so staff can find and use them.',
       icon: 'fa-folder-tree',
       service: 'process-documentation',
       serviceName: 'Process & Documentation Systems',

@@ -1,6 +1,6 @@
 # Gray Matter Digital Technology Solutions
 
-> Montgomery, Alabama IT and technology partner for small and mid-market businesses. Websites, booking systems, technology investment planning, workflow automation, multi-site integration, private AI feasibility, document search, business technology checkups and ongoing support.
+> Montgomery, Alabama technology partner for locally owned businesses, professional organizations and growing companies. Appointment scheduling, client intake, payment collection, paperwork and document workflows, follow-up automation, private AI feasibility, connected systems and ongoing IT support.
 
 - Phone: +1-334-652-2601
 - Email: graymattertechllc@gmail.com
@@ -11,10 +11,11 @@
 
 ## Technology partnership for growing companies
 - [Technology partnership overview](https://graymatterdigitalsolutions.com/#technology-partnership): invest in people and technology; technology expertise for owners, new CEOs and leadership succession.
-- [Mid-market technology services](https://graymatterdigitalsolutions.com/services#mid-market-technology): multi-site integration, branch expansion systems, commercial infrastructure, workflow automation, and an assessment of whether private or local AI and document search are suitable.
-- [Build Your Plan](https://graymatterdigitalsolutions.com/start-a-project#build-my-plan): choose Handle My Technology for a technology checkup or ongoing partnership; choose Save Time and Money for workflow automation or a custom AI tool. Scope, price and timeline are confirmed before starting. No private AI appliance is represented as an available off-the-shelf product.
+- [Technology services for growing businesses](https://graymatterdigitalsolutions.com/services#mid-market-technology): multi-site integration, branch expansion systems, commercial infrastructure, workflow automation, and an assessment of whether private or local AI and document search are suitable.
+- [Request a consultation](https://graymatterdigitalsolutions.com/start-a-project?consultation=1&step=send#build-my-plan): send a short description and optional preferred meeting time. The business confirms the appointment by email. No account or payment is required for the request. Scope, price and timeline are confirmed before work begins. A local private AI solution is assessed for suitability rather than offered as a ready-made appliance.
 
 ## Services
+- [Private AI and document search](https://graymatterdigitalsolutions.com/services/apps-and-ai#private-ai): assessed around approved records, hardware, permissions, source checks and data handling.
 - [ai consulting](https://graymatterdigitalsolutions.com/services/ai-consulting)
 - [apps and ai](https://graymatterdigitalsolutions.com/services/apps-and-ai)
 - [backup recovery](https://graymatterdigitalsolutions.com/services/backup-recovery)
@@ -39,7 +40,8 @@
 - [SEO, AEO and GEO for business websites](https://graymatterdigitalsolutions.com/articles/aeo-for-small-business-websites)
 
 ## Project information
-- [Website pricing](https://graymatterdigitalsolutions.com/pricing): Essential Site from $750, Business Site from $1,500, Full Platform from $3,000. Final price and timeline depend on written scope. Third-party fees are separate.
+- [Website pricing](https://graymatterdigitalsolutions.com/pricing): Essential Site from $750, Business Site from $1,500, Full Platform from $3,000. Final price and timeline depend on written scope. Website work starts with a 50% deposit after scope approval; the balance is due before launch, subject to agreed milestone terms. Third-party fees are separate unless included.
+- [Business Technology Checkup](https://graymatterdigitalsolutions.com/pricing#technology-checkup): $349 for a 90-minute session and written prioritized plan. Credited toward a project booked within 30 days. Other engagements receive individual written quotes, with payment and support terms before implementation.
 - [Service area](https://graymatterdigitalsolutions.com/service-area)
 - [Portfolio and labeled demonstrations](https://graymatterdigitalsolutions.com/portfolio)
 - [Process](https://graymatterdigitalsolutions.com/process)

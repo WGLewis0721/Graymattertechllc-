@@ -1186,3 +1186,20 @@ details.faq-item[open] .faq-question i { transform: rotate(45deg); }
 .art-group .art-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 .art-body ul { list-style: disc; }
 .art-body ol { list-style: decimal; }
+
+/* Outcome-first service menu and the shared five-question service summary. */
+.service-family { margin-top: 2.5rem; scroll-margin-top: 100px; }
+.service-family > h3 { font-size: clamp(1.25rem, 2.5vw, 1.7rem); margin-bottom: .35rem; }
+.service-family > p { max-width: 72ch; margin-bottom: 1.15rem; }
+.service-family .svc-card h4 { font-size: 1.15rem; line-height: 1.25; }
+.service-name { font-size: .86rem; font-weight: 650; color: var(--gm-ink-55); margin: 0; }
+.service-detail-link { display: inline-flex; gap: .4rem; align-items: center; font-weight: 650; margin-top: auto; color: var(--gm-blue); }
+.service-facts { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 1rem; margin: 1.25rem 0; }
+.service-facts > div { background: var(--gm-white); border: 1px solid var(--gm-line); border-radius: var(--gm-radius-card); padding: 1rem 1.15rem; }
+.service-facts dt { font-weight: 750; color: var(--gm-ink); margin-bottom: .4rem; font-size: .95rem; }
+.service-facts dd { margin: 0; font-size: .92rem; line-height: 1.55; color: var(--gm-ink-70); }
+.service-facts-action { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.service-facts-action span { font-size: .88rem; }
+.private-ai-facts { grid-template-columns: 1fr; }
+.pricing-method { padding-left: 1.4rem; margin: 1.25rem 0; }
+.pricing-method li { margin-bottom: .75rem; }
