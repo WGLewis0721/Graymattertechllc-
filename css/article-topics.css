@@ -17,3 +17,85 @@
 .article-topic-card .article-topics { margin:0; padding:0 1.25rem 1rem; }
 .article-topic-card .article-topic { font-size:.75rem; min-height:32px; }
 .article-topic-card[hidden], .art-group[hidden], .article-filter-status[hidden] { display:none !important; }
+
+
+/* Editorial spacing and old-gold interactions. Scoped to articles. */
+.article-directory, .art-body { --article-accent-ink: #795A25; --article-accent-wash: #F6EFDf; }
+.article-directory .page-header h1 { max-width: 19ch; margin: 0 auto 1.4rem; font-size: clamp(2.25rem, 4.7vw, 3.75rem); line-height: 1.15; text-wrap: balance; }
+.article-directory .page-header .lede { max-width: 65ch; line-height: 1.75; }
+.article-directory #technology-reading .section-title { margin-bottom: 1.5rem; }
+.article-directory #technology-reading .path-grid { gap: 1.75rem; margin-top: 1.75rem; }
+.article-directory #technology-reading .path-card {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+.article-directory #technology-reading .path-card h3 { font-size: 1.25rem; line-height: 1.35; }
+.article-directory #technology-reading .path-card > p { line-height: 1.65; }
+.article-directory #technology-reading .path-card > p:nth-child(2) { flex: 1; margin-bottom: .4rem; }
+.article-directory #technology-reading .path-card > p:has(a) { border-top: 1px solid var(--gm-line); }
+.article-directory #technology-reading .path-card > p > a {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: .9rem; padding: .8rem .3rem; min-height: 44px;
+  color: var(--gm-ink); text-decoration: underline; text-decoration-color: var(--gm-gray);
+  text-underline-offset: .22em; border-radius: 6px;
+}
+.article-directory #technology-reading .path-card > p > a::after { content: "→"; color: var(--article-accent-ink); flex: 0 0 auto; }
+.article-directory #technology-reading .path-card > p > a:is(:hover,:focus-visible) {
+  color: var(--article-accent-ink); background: var(--article-accent-wash); text-decoration-color: var(--article-accent-ink);
+}
+.article-directory .article-reading-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .85rem 1.75rem; margin-top: 1.6rem; }
+.article-directory .article-action {
+  display: inline-flex; align-items: center; gap: .65rem; min-height: 44px; padding: .65rem 1rem;
+  border: 1px solid var(--gm-line); border-radius: var(--gm-radius-control);
+  background: var(--gm-white); color: var(--gm-ink); font-weight: 600;
+}
+.article-directory .article-action:is(:hover,:focus-visible) {
+  color: var(--article-accent-ink); border-color: var(--gm-gold); background: var(--article-accent-wash);
+}
+.article-directory .article-filter { padding-bottom: 2rem; margin-bottom: 2.75rem; }
+.article-directory .article-filter .section-title { margin-bottom: 1rem; }
+.article-directory .article-topics { gap: .7rem; }
+.article-directory .article-filter .article-topic { min-height: 44px; padding: .55rem 1rem; font-size: .87rem; }
+.article-directory .article-filter .article-topic[aria-current="page"] { background: var(--gm-gold); border-color: var(--gm-gold); color: var(--gm-ink); }
+.article-directory .art-group + .art-group { margin-top: 3.75rem; padding-top: 2.75rem; border-top: 1px solid var(--gm-line); }
+.article-directory .art-group .art-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 1.75rem; }
+.article-directory .art-card { min-width: 0; transition: border-color .18s ease, box-shadow .18s ease; }
+.article-directory .art-card > a { display: block; height: auto; }
+.article-directory .art-card img { aspect-ratio: 1200 / 630; width: 100%; height: auto; object-fit: contain; background: var(--gm-paper); }
+.article-directory .art-card .art-tag { color: var(--article-accent-ink); margin: 1.2rem 1.5rem .35rem; }
+.article-directory .art-card h3 { padding: .25rem 1.5rem 1.5rem; font-size: 1.15rem; line-height: 1.45; }
+.article-directory .art-card > .article-topics { padding: 0 1.5rem 1.5rem; gap: .5rem; margin: auto 0 0; }
+.article-directory .art-card:hover, .article-directory .art-card:focus-within { border-color: var(--gm-gold); box-shadow: 0 8px 24px rgba(37,37,39,.07); }
+.article-directory .art-card > a:is(:hover,:focus-visible) h3 { color: var(--article-accent-ink); text-decoration: underline; text-underline-offset: .2em; }
+.article-directory .art-card > a:focus-visible { outline: 2px solid var(--article-accent-ink); outline-offset: -3px; border-radius: var(--gm-radius-card); }
+.article-directory .article-topic:is(:hover,:focus-visible), .art-body .article-topics a:is(:hover,:focus-visible) {
+  color: var(--article-accent-ink); border-color: var(--gm-gold); background: var(--article-accent-wash);
+}
+.article-directory .article-topic:focus-visible, .article-directory .article-action:focus-visible,
+.article-directory #technology-reading .path-card a:focus-visible, .art-body a:focus-visible {
+  outline: 2px solid var(--article-accent-ink); outline-offset: 3px;
+}
+.article-directory :is(.nav-links,.mobile-nav,.footer-col) a:not(.btn):is(:hover,:focus-visible) { color: var(--article-accent-ink); text-decoration: underline; text-underline-offset: .25em; }
+.art-body h1 { margin-bottom: 1.25rem; line-height: 1.18; }
+.art-body h2 { margin-top: 2.75rem; margin-bottom: 1rem; line-height: 1.3; }
+.art-body p, .art-body ul, .art-body ol { margin-bottom: 1.25rem; line-height: 1.8; }
+.art-body li { margin-bottom: .6rem; }
+.art-body img { margin: 1.75rem 0; }
+.art-body a:not(.btn):not(.article-topic) { text-underline-offset: .2em; }
+.art-body a:not(.btn):not(.article-topic):is(:hover,:focus-visible) { color: var(--article-accent-ink); text-decoration-color: var(--article-accent-ink); }
+.art-body blockquote { border-left-color: var(--gm-gold); padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+@media(max-width: 899px) {
+  .article-directory .art-group .art-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; }
+  .article-directory #technology-reading .path-grid { grid-template-columns: 1fr; }
+}
+@media(max-width: 599px) {
+  .article-directory .art-group .art-grid { grid-template-columns: minmax(0,1fr); }
+  .article-directory #technology-reading .path-card { padding: 1.4rem; }
+  .article-directory .section-pad { padding: 3rem 0; }
+  .article-directory .article-reading-actions { flex-direction: column; align-items: stretch; }
+  .article-directory .article-action { justify-content: space-between; }
+}
+@media(prefers-reduced-motion: reduce) { .article-directory .art-card { transition: none; } }
