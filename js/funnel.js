@@ -34,6 +34,7 @@
   const bar = root.querySelector('[data-funnel-bar]');
   const sendPanel = root.querySelector('[data-funnel-send]');
   const live = root.querySelector('[data-funnel-live]');
+  const intakeIntro = root.querySelector('[data-intake-intro]');
   if (!stage) return;
 
   const STORAGE_KEY = 'gm-funnel-v1';
@@ -461,8 +462,8 @@
       '<div class="funnel-step-head">' +
         backButton(back, plan ? 'Change plan' : 'Build a plan instead') +
         (plan ? stepLabel(4) : '') +
-        '<h3 tabindex="-1" data-step-heading>' + (plan ? 'Where Should the Quote Be Sent?' : 'Describe What You Need') + '</h3>' +
-        '<p>Gray Matter Digital Technology Solutions confirms scope, price and timeline in writing. Nothing starts until you approve them.</p>' +
+        '<h3 tabindex="-1" data-step-heading>' + (plan ? 'Where Should the Quote Be Sent?' : 'Request a Consultation') + '</h3>' +
+        '<p>' + (plan ? 'Gray Matter Digital Technology Solutions confirms scope, price and timeline in writing. Nothing starts until you approve them.' : 'Send a few details and a preferred time to talk. William Lewis will follow up to confirm availability. No payment or account required.') + '</p>' +
       '</div>' +
     '</div>';
   }
@@ -479,7 +480,12 @@
 
     stage.innerHTML = html;
     stage.querySelectorAll('[data-rail]').forEach(mountRail);
-    if (sendPanel) sendPanel.hidden = state.step !== 'send';
+    if (intakeIntro) intakeIntro.hidden = state.step === 'send';
+    if (sendPanel) {
+      sendPanel.hidden = state.step !== 'send';
+      const requestType = sendPanel.querySelector('[name="request_type"]');
+      if (requestType) requestType.value = state.plan ? 'Project inquiry' : 'Consultation request';
+    }
     renderBar();
     return html;
   }
@@ -629,6 +635,14 @@
   }
 
   root.addEventListener('click', function (event) {
+    const intakeMode = event.target.closest('[data-intake-mode]');
+    if (intakeMode && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && event.button === 0) {
+      event.preventDefault();
+      state.goal = null; state.plan = null; state.options = []; state.answers = {}; state.why = '';
+      next = 'review';
+      goTo(intakeMode.dataset.intakeMode === 'send' ? 'send' : 'outcome');
+      return;
+    }
     const goalBtn = event.target.closest('[data-goal]');
     if (goalBtn && root.contains(goalBtn)) { chooseGoal(goalBtn.dataset.goal); return; }
 

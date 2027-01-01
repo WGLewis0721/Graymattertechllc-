@@ -11,6 +11,7 @@ const maxBody = 2000;
 
 const services = new Map([
   ['business-technology-checkup', 'Business Technology Checkup'],
+  ['pc-performance-protection', 'PC Performance Protection'],
   ['business-websites', 'Website Solutions'],
   ['ai-consulting', 'AI Consulting'],
   ['custom-apps-ai', 'Custom Apps & AI'],
