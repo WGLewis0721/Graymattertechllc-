@@ -514,35 +514,41 @@ function gmEscape(str) {
 })();
 
 // === HERO FLOW: ROTATING BUSINESS GOAL ===
-// One line changes every few seconds to show the same pipeline serving
-// different goals. Nothing moves position; only the text cross-fades.
+// Restored from the original site: goal → Gray Matter → build → result.
+// Examples, not client testimonials. Crossfade text without shifting layout.
 (function() {
   const root = document.querySelector('[data-hero-flow]');
   if (!root) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const motion = document.querySelector('[data-brain-motion]');
   const goalEl = root.querySelector('[data-flow-goal]');
   const solutionEl = root.querySelector('[data-flow-solution]');
   const resultEl = root.querySelector('[data-flow-result]');
   if (!goalEl || !solutionEl || !resultEl) return;
-
+  const fields = [goalEl, solutionEl, resultEl];
   const scenes = [
     { goal: '“I need more bookings.”', solution: 'Website + Booking + Reminders', result: '“Customers book themselves.”' },
-    { goal: '“I answer the same price question all day.”', solution: 'Website + Services & Pricing', result: '“Customers know before they call.”' },
-    { goal: '“Customers can’t tell what I offer.”', solution: 'Website + Quote Request Form', result: '“Customers ask for a quote online.”' },
-    { goal: '“I take orders in my DMs.”', solution: 'Website + Online Payments', result: '“Customers pay without messaging me.”' }
+    { goal: '“I’m buried in admin work.”', solution: 'Workflow Automation + Forms', result: '“Less copying information.”' },
+    { goal: '“We keep losing track of job updates.”', solution: 'Custom Apps + Client Portal', result: '“Everyone sees the same updates.”' },
+    { goal: '“We can’t find the right documents.”', solution: 'Private AI + Document Search', result: '“Staff can find approved records.”' },
+    { goal: '“Everything is on one laptop.”', solution: 'Backup + Remote Access', result: '“Files are safer and reachable.”' },
+    { goal: '“Nobody can find my business.”', solution: 'Website + Google Setup', result: '“Customers can find my business.”' }
   ];
-
+  const canAnimate = () => !document.hidden && !reduced.matches && (!motion || motion.checked) &&
+    !root.matches(':hover') && !root.contains(document.activeElement);
   let i = 0;
   setInterval(() => {
-    i = (i + 1) % scenes.length;
-    const scene = scenes[i];
-    [goalEl, solutionEl, resultEl].forEach(el => { el.dataset.fading = 'true'; });
+    if (!canAnimate()) return;
+    fields.forEach(el => { el.dataset.fading = 'true'; });
     setTimeout(() => {
-      goalEl.textContent = scene.goal;
-      solutionEl.textContent = scene.solution;
-      resultEl.textContent = scene.result;
-      [goalEl, solutionEl, resultEl].forEach(el => { el.dataset.fading = 'false'; });
+      if (canAnimate()) {
+        i = (i + 1) % scenes.length;
+        const scene = scenes[i];
+        goalEl.textContent = scene.goal;
+        solutionEl.textContent = scene.solution;
+        resultEl.textContent = scene.result;
+      }
+      fields.forEach(el => { el.dataset.fading = 'false'; });
     }, 320);
   }, 4200);
 })();

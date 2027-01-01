@@ -1215,27 +1215,27 @@ details.faq-item[open] .faq-question i { transform: rotate(45deg); }
   background: linear-gradient(112deg, #FFFFFF 0%, #F5F5F7 75%, #EBEBED 100%);
 }
 .home-hero-brain .home-hero-grid {
-  max-width: 1536px;
-  padding-right: clamp(1.5rem, 7vw, 6rem);
-  padding-left: clamp(1.5rem, 7vw, 6rem);
-  gap: clamp(2rem, 3.5vw, 4.5rem);
+  max-width: 1680px;
+  padding-right: clamp(1.5rem, 5vw, 5.5rem);
+  padding-left: clamp(1.5rem, 5vw, 5.5rem);
+  gap: clamp(1.5rem, 2.7vw, 3.5rem);
 }
 @media(min-width: 1000px) {
-  .home-hero-brain .home-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 45%); }
+  .home-hero-brain .home-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 50%); }
 }
 @media(min-width: 900px) and (max-width: 999px) {
   .home-hero-brain .home-hero-grid { grid-template-columns: 1fr; }
 }
-.brain-art { width: 100%; max-width: 560px; margin: 0 auto; min-width: 0; }
-.brain-mark-shell { width: 100%; max-width: 548px; margin: 0 auto; }
+.brain-art { width: 100%; max-width: 670px; margin: 0 auto; min-width: 0; }
+.brain-mark-shell { width: 100%; max-width: 655px; margin: 0 auto; }
 .service-brain-svg { width: 100%; height: auto; display: block; overflow: visible; }
 .brain-track { fill: none; stroke: var(--brain-gray); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
 .brain-art.is-enhanced .brain-track { stroke: var(--brain-guide); pointer-events: none; }
 .brain-service-text {
   font-family: Inter,Arial,sans-serif;
-  font-size: calc(10.8px * var(--brain-font-scale, 1));
-  font-weight: 710;
-  letter-spacing: .20px;
+  font-size: calc(11.4px * var(--brain-font-scale, 1));
+  font-weight: 800;
+  letter-spacing: .1em;
   text-rendering: optimizeLegibility;
   fill: var(--brain-gray);
   paint-order: stroke fill;
@@ -1244,25 +1244,25 @@ details.faq-item[open] .faq-question i { transform: rotate(45deg); }
   stroke-linejoin: round;
   transition: fill .16s ease, font-size .16s ease, stroke-width .16s ease;
 }
-.brain-small-text { font-size: calc(9.6px * var(--brain-font-scale, 1)); letter-spacing: .16px; }
+.brain-monogram-text { font-size: calc(12.1px * var(--brain-font-scale, 1)); font-weight: 900; fill: var(--gm-ink); }
+.brain-small-text { font-size: calc(10.6px * var(--brain-font-scale, 1)); font-weight: 850; fill: var(--gm-ink); }
 .brain-separator-dot { fill: var(--gm-gold); stroke: #9E885E; stroke-width: .35; }
 .brain-service-link { cursor: pointer; outline: none; }
 .brain-service-link:is(:hover,:focus-visible,.is-active) .brain-service-text {
-  font-size: calc(12.3px * var(--brain-font-scale, 1)); fill: var(--brain-gold-ink);
+  font-size: calc(13px * var(--brain-font-scale, 1)); fill: var(--brain-gold-ink);
   stroke-width: 0;
-  font-weight: 800;
+  font-weight: 900;
 }
-.brain-service-link:is(:hover,:focus-visible,.is-active) .brain-small-text { font-size: calc(10.8px * var(--brain-font-scale, 1)); }
+.brain-service-link:is(:hover,:focus-visible,.is-active) .brain-monogram-text { font-size: calc(13.5px * var(--brain-font-scale, 1)); }
+.brain-service-link:is(:hover,:focus-visible,.is-active) .brain-small-text { font-size: calc(12px * var(--brain-font-scale, 1)); }
 
 .brain-service-link:focus-visible .brain-service-text { text-decoration: underline; }
 .brain-caption { text-align: center; margin: .45rem auto 0; }
 .brain-caption-label { font-family: Manrope,Inter,sans-serif; font-size: clamp(.92rem,1.4vw,1.1rem); font-weight: 750; color: var(--brain-gray); min-height: 1.6em; }
 .brain-art.brain-has-active .brain-caption-label { color: var(--brain-gold-ink); }
 .brain-controls { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .9rem; margin-top: .25rem; }
-.brain-pause, .brain-all, .brain-service-list summary { font-size: .84rem; font-weight: 650; min-height: 44px; padding: .55rem .75rem; color: var(--brain-gray); }
-.brain-pause { background: transparent; border: 1px solid #AEB3BB; border-radius: 999px; display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; font-family: inherit; }
-.brain-pause[hidden] { display: none; }
-.brain-pause:focus-visible, .brain-all:focus-visible, .brain-service-list a:focus-visible { outline: 2px solid var(--gm-blue); outline-offset: 3px; }
+.brain-all, .brain-service-list summary { font-size: .84rem; font-weight: 650; min-height: 44px; padding: .55rem .75rem; color: var(--brain-gray); }
+.brain-motion-option input:focus-visible, .brain-all:focus-visible, .brain-service-list a:focus-visible { outline: 2px solid var(--gm-blue); outline-offset: 3px; }
 .brain-all { display: inline-flex; align-items: center; gap: .3rem; text-decoration: underline; text-underline-offset: .2em; }
 .brain-service-list { margin-top: .2rem; }
 .brain-service-list summary { cursor: pointer; display: inline-block; text-decoration: underline; text-underline-offset: .2em; }
@@ -1273,10 +1273,31 @@ details.faq-item[open] .faq-question i { transform: rotate(45deg); }
   .home-hero-brain .home-hero-grid { padding-inline: clamp(1.25rem,5vw,3rem); gap: 1.75rem; }
 }
 @media(max-width: 600px) {
-  .brain-art { max-width: 420px; }
-  .brain-pause, .brain-all, .brain-service-list summary { font-size: .86rem; }
+  .brain-art { max-width: 520px; }
+  .brain-all, .brain-service-list summary { font-size: .86rem; }
   .brain-mark-shell { padding-inline: .25rem; }
 }
 @media(prefers-reduced-motion: reduce) {
   .brain-service-text { transition: none; }
+}
+
+/* The original revolving business-goal hero, now in a compact four-step
+   layout alongside the service brain. Reserve room for the longest scene. */
+.home-hero-brain .hero-sub { margin-bottom: 1.15rem; }
+.home-hero-brain .hero-terms { margin: 1.1rem 0 1.4rem; }
+.hero-flow-compact { max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .52rem; margin: 0; text-align: left; }
+.hero-flow-compact .flow-node { min-width: 0; min-height: 88px; padding: .7rem .82rem; border-radius: 10px; box-shadow: none; }
+.hero-flow-compact .flow-kicker { font-size: .64rem; letter-spacing: .06em; }
+.hero-flow-compact .flow-text { font-size: .84rem; font-weight: 700; line-height: 1.35; }
+.hero-flow-compact .flow-node.is-gm { text-align: left; }
+.hero-flow-compact .flow-node.is-solution { border-left-color: var(--gm-gold); }
+.hero-flow-compact .flow-node.is-result { border-left-color: var(--gm-gold); background: #F4F0E6; }
+.brain-motion-option { display: flex; align-items: center; justify-content: center; gap: .4rem; padding: .35rem; min-height: 44px; color: var(--gm-ink); font-size: .82rem; }
+.brain-motion-option[hidden] { display: none; }
+.brain-motion-option input { accent-color: var(--gm-ink); }
+@media(max-width: 400px) {
+  .hero-flow-compact .flow-node { min-height: 104px; padding: .65rem .7rem; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .hero-flow-compact .flow-swap { transition: none; }
 }
