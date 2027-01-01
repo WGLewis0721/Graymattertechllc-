@@ -44,14 +44,14 @@
     g: [
       service('Apps', 'apps-and-ai', 'Custom apps'),
       service('Quotes', 'business-websites', 'Quote requests'),
-      service('Follow-ups', 'workflow-automation'),
+      service('Follow-up', 'workflow-automation', 'Follow-ups'),
       service('Portals', 'apps-and-ai', 'Client portals'),
       service('Sites', 'business-websites', 'Websites')
     ],
     m: [
       service('Local AI', 'apps-and-ai#private-ai'),
-      service('Documents', 'apps-and-ai#private-ai', 'Document search'),
-      service('IT Support', 'technology-partner')
+      service('Docs', 'apps-and-ai#private-ai', 'Document search'),
+      service('Support', 'technology-partner', 'IT support')
     ],
     'left-foot': [service('SEO', 'business-websites', 'Website search visibility')],
     'm-leg': [service('IT Help', 'technology-partner', 'IT support')],
@@ -210,10 +210,30 @@
       'M'+xy(p.x-ux*span+nx*bend,p.y-uy*span+ny*bend)+
       ' Q'+xy(p.x-nx*bend,p.y-ny*bend)+' '+
       xy(p.x+ux*span+nx*bend,p.y+uy*span+ny*bend));
-    return turnOpacity;
+    const isActive = active === item.link || document.activeElement === item.link;
+    const halfWidth = item.width * (isActive ? .575 : .5) + 1.5;
+    const halfHeight = (track.small ? 10.6 : track.monogram ? 12.1 : 11.4) * track.scale * .54
+      + Math.abs(bend) * (halfWidth/span)**2 + 1;
+    return { turnOpacity, x:p.x, y:p.y, ux, uy, nx, ny, halfWidth, halfHeight, isActive };
+  }
+
+  // The guide paths deliberately meet at junctions. Keep complete words,
+  // never let them pile on top of each other: smoothly dim the lower-priority
+  // label as its oriented envelope meets a neighboring label.
+  function overlapDepth(a,b) {
+    const dx = b.x-a.x, dy = b.y-a.y;
+    let depth = Infinity;
+    for (const [x,y] of [[a.ux,a.uy],[a.nx,a.ny],[b.ux,b.uy],[b.nx,b.ny]]) {
+      const radius = q => q.halfWidth*Math.abs(x*q.ux+y*q.uy)+q.halfHeight*Math.abs(x*q.nx+y*q.ny);
+      const overlap = radius(a)+radius(b)-Math.abs(dx*x+dy*y);
+      if (overlap <= 0) return 0;
+      depth = Math.min(depth,overlap);
+    }
+    return depth;
   }
 
   function render() {
+    const layout = [];
     tracks.forEach((t, j) => {
       const at = v => t.guide.getPointAtLength(t.closed ? mod(v,t.length) : clamp(v,0,t.length));
       t.items.forEach((item) => {
@@ -230,10 +250,10 @@
             opacity = clamp(edge/5,0,1);
           }
         }
-        opacity *= curveLabel(t,item,center);
-        if (document.activeElement === item.link || active === item.link) opacity = 1;
-        item.link.style.opacity = opacity.toFixed(3);
-        item.link.style.pointerEvents = opacity > .65 ? '' : 'none';
+        const envelope = curveLabel(t,item,center);
+        opacity *= envelope.turnOpacity;
+        if (envelope.isActive) opacity = 1;
+        layout.push({ ...envelope, item, opacity, priority: envelope.isActive ? 4 : t.small ? 1 : t.monogram ? 3 : 2 });
         if (item.dot) {
           const dotCenter = t.closed ? mod(center + item.width/2 + item.gapAfter/2, t.length) : center + item.width/2 + item.gapAfter/2;
           const d = at(dotCenter);
@@ -242,6 +262,21 @@
           item.dot.style.opacity = t.closed || dotCenter <= t.length ? '1' : '0';
         }
       });
+    });
+    layout.sort((a,b) => b.priority-a.priority);
+    for (let i=0;i<layout.length;i++) {
+      const a=layout[i];
+      if (a.opacity < .25) continue;
+      for (let j=i+1;j<layout.length;j++) {
+        const b=layout[j];
+        if (b.isActive || b.opacity < .05) continue;
+        const depth=overlapDepth(a,b);
+        if (depth > 0) b.opacity *= clamp(1-depth/5,0,1);
+      }
+    }
+    layout.forEach(({item,opacity}) => {
+      item.link.style.opacity=opacity.toFixed(3);
+      item.link.style.pointerEvents=opacity>.65 ? '' : 'none';
     });
   }
 

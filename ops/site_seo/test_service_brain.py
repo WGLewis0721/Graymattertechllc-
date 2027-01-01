@@ -26,6 +26,7 @@ class ServiceBrainTests(unittest.TestCase):
         self.assertIn("letter-spacing: .1em",css)
         self.assertIn("brain-monogram-text",css)
         self.assertIn("curveLabel",script)
+        self.assertIn("overlapDepth",script)
         self.assertIn("startOffset: '50%'",script)
         self.assertIn("item.turn.next",script)
         for selector in ('data-hero-flow','data-flow-goal','data-flow-solution','data-flow-result'):
