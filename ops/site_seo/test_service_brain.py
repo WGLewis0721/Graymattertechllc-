@@ -18,5 +18,10 @@ class ServiceBrainTests(unittest.TestCase):
         self.assertIn('startOffset',script)
         self.assertIn('textPath',script)
         self.assertIn('service-brain.js',page)
+        self.assertIn("Gray matter is brain tissue",page)
+        css=(ROOT/'css/style.css').read_text()
+        self.assertIn("--brain-guide: transparent",css)
+        self.assertIn("calc(10.8px * var(--brain-font-scale, 1))",css)
+        self.assertIn("'dominant-baseline': 'central'",script)
 
 if __name__=='__main__': unittest.main()

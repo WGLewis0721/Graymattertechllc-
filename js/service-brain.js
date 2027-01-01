@@ -26,8 +26,8 @@
       service('Automation', 'workflow-automation', 'Workflow automation'),
       service('Paperwork', 'process-documentation', 'Document workflows'),
       service('AI Consulting', 'ai-consulting'),
-      service('Quote Requests', 'business-websites'),
-      service('Prospect Research', 'business-opportunity-finder', 'Business opportunity finder')
+      service('Quotes', 'business-websites', 'Quote requests'),
+      service('Prospects', 'business-opportunity-finder', 'Business opportunity finder')
     ],
     right: [
       service('Private AI', 'apps-and-ai#private-ai'),
@@ -42,10 +42,10 @@
     ],
     g: [
       service('Custom Apps', 'apps-and-ai'),
-      service('Quote Requests', 'business-websites'),
+      service('Quotes', 'business-websites', 'Quote requests'),
       service('Follow-ups', 'workflow-automation'),
       service('Client Portals', 'apps-and-ai'),
-      service('Websites', 'business-websites')
+      service('Sites', 'business-websites', 'Websites')
     ],
     m: [
       service('Local AI', 'apps-and-ai#private-ai'),
@@ -53,8 +53,8 @@
       service('IT Support', 'technology-partner')
     ],
     'left-foot': [service('SEO', 'business-websites', 'Website search visibility')],
-    'm-leg': [service('IT Support', 'technology-partner')],
-    'right-foot': [service('Backups', 'backup-recovery')],
+    'm-leg': [service('IT Help', 'technology-partner', 'IT Support')],
+    'right-foot': [service('Backup', 'backup-recovery', 'Backup and recovery')],
     'right-joint': [service('AI', 'ai-consulting', 'AI consulting')]
   };
 
@@ -100,7 +100,7 @@
     t.style.visibility = 'hidden';
     t.textContent = value;
     labelsGroup.append(t);
-    const width = t.getComputedTextLength() || value.length * 4.1;
+    const width = t.getComputedTextLength() || value.length * (small ? 5 : 5.6);
     t.remove();
     return width;
   }
@@ -162,9 +162,9 @@
       const total = widths.reduce((a, b) => a + b, 0);
       // Genuine arc-length layout. Short service names and independent dots
       // leave at least 9 SVG units between words, including the loop seam.
-      const minGap = small ? 2 : 9;
-      const scale = closed && total + minGap * list.length > length
-        ? (length - minGap * list.length) / total : 1;
+      const minGap = small ? 4 : 9;
+      const scale = total + minGap * list.length > length
+        ? Math.min(1, Math.max(0.65, (length - minGap * list.length) / total)) : 1;
       const scaled = widths.map(w => w * scale);
       const gap = Math.max(minGap, (length - scaled.reduce((a,b)=>a+b,0)) / list.length);
       const track = { key, closed, length, small, motionID, reversedID, guide, items: [], phase: 0, gap, scale };

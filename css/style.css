@@ -1210,7 +1210,7 @@ details.faq-item[open] .faq-question i { transform: rotate(45deg); }
    mark's centerlines, with typography forming the visible service tracks. */
 .home-hero-brain {
   --brain-gray: #545456;
-  --brain-guide: #BABAB8;
+  --brain-guide: transparent;
   --brain-gold-ink: #795A25;
   background: linear-gradient(112deg, #FFFFFF 0%, #F5F5F7 75%, #EBEBED 100%);
 }
@@ -1230,29 +1230,29 @@ details.faq-item[open] .faq-question i { transform: rotate(45deg); }
 .brain-mark-shell { width: 100%; max-width: 548px; margin: 0 auto; }
 .service-brain-svg { width: 100%; height: auto; display: block; overflow: visible; }
 .brain-track { fill: none; stroke: var(--brain-gray); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
-.brain-art.is-enhanced .brain-track { stroke: var(--brain-guide); stroke-width: 1.25; }
+.brain-art.is-enhanced .brain-track { stroke: var(--brain-guide); pointer-events: none; }
 .brain-service-text {
   font-family: Inter,Arial,sans-serif;
-  font-size: calc(8.3px * var(--brain-font-scale, 1));
+  font-size: calc(10.8px * var(--brain-font-scale, 1));
   font-weight: 710;
   letter-spacing: .20px;
   text-rendering: optimizeLegibility;
   fill: var(--brain-gray);
   paint-order: stroke fill;
-  stroke: #F5F5F7;
-  stroke-width: .6px;
+  stroke: transparent;
+  stroke-width: 0;
   stroke-linejoin: round;
   transition: fill .16s ease, font-size .16s ease, stroke-width .16s ease;
 }
-.brain-small-text { font-size: 8px; letter-spacing: .16px; }
+.brain-small-text { font-size: calc(9.6px * var(--brain-font-scale, 1)); letter-spacing: .16px; }
 .brain-separator-dot { fill: var(--gm-gold); stroke: #9E885E; stroke-width: .35; }
 .brain-service-link { cursor: pointer; outline: none; }
 .brain-service-link:is(:hover,:focus-visible,.is-active) .brain-service-text {
-  font-size: calc(9.6px * var(--brain-font-scale, 1)); fill: var(--brain-gold-ink);
-  stroke-width: 1.6px;
+  font-size: calc(12.3px * var(--brain-font-scale, 1)); fill: var(--brain-gold-ink);
+  stroke-width: 0;
   font-weight: 800;
 }
-.brain-service-link:is(:hover,:focus-visible,.is-active) .brain-small-text { font-size: 9px; }
+.brain-service-link:is(:hover,:focus-visible,.is-active) .brain-small-text { font-size: calc(10.8px * var(--brain-font-scale, 1)); }
 
 .brain-service-link:focus-visible .brain-service-text { text-decoration: underline; }
 .brain-caption { text-align: center; margin: .45rem auto 0; }
@@ -1274,7 +1274,6 @@ details.faq-item[open] .faq-question i { transform: rotate(45deg); }
 }
 @media(max-width: 600px) {
   .brain-art { max-width: 420px; }
-  .brain-service-text { font-size: calc(8.3px * var(--brain-font-scale, 1)); }
   .brain-pause, .brain-all, .brain-service-list summary { font-size: .86rem; }
   .brain-mark-shell { padding-inline: .25rem; }
 }
