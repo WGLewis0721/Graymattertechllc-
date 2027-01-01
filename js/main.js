@@ -81,7 +81,9 @@
 // === HERO FLIP WORDS ===
 (function() {
   const title = document.querySelector('[data-flip-title]');
-  if (!title || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!title) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const motion = document.querySelector('[data-brain-motion]');
 
   const slots = [...title.querySelectorAll('.flip[data-flip]')].map(slot => {
     const words = [slot.textContent.trim(), ...slot.dataset.flip.split('|')];
@@ -106,7 +108,7 @@
   while (title.firstChild) visual.appendChild(title.firstChild);
   const spoken = document.createElement('span');
   spoken.className = 'visually-hidden';
-  spoken.textContent = 'I build ' + list(slots[0].words) + ' for ' + list(slots[1] ? slots[1].words : []) + ' in Montgomery.';
+  spoken.textContent = 'Gray Matter builds ' + list(slots[0].words) + ' for ' + list(slots[1] ? slots[1].words : []) + ' in Montgomery.';
   title.append(spoken, visual);
 
   // Different intervals keep the two slots out of step, so every pairing turns up.
@@ -132,7 +134,7 @@
     setTimeout(() => out.classList.remove('is-out'), 650);
   };
   const sync = () => {
-    const run = !paused && onScreen && !document.hidden;
+    const run = !paused && onScreen && !document.hidden && !reduced.matches && (!motion || motion.checked);
     if (run === running) return;
     running = run;
     slots.forEach(slot => {
@@ -141,16 +143,13 @@
     });
   };
 
-  const toggle = document.createElement('button');
-  toggle.type = 'button';
-  toggle.className = 'flip-toggle';
-  const label = () => {
-    toggle.setAttribute('aria-label', paused ? 'Play the rotating headline' : 'Pause the rotating headline');
-    toggle.innerHTML = '<i class="fa-solid ' + (paused ? 'fa-play' : 'fa-pause') + '" aria-hidden="true"></i>';
-  };
-  label();
-  toggle.addEventListener('click', () => { paused = !paused; label(); sync(); });
-  title.insertAdjacentElement('afterend', toggle);
+  // Shared motion preference in the existing service disclosure, with
+  // no visible pause control competing with the restored headline.
+  motion?.addEventListener('change', sync);
+  motion?.addEventListener('gm-motion-change', sync);
+  reduced.addEventListener?.('change', sync);
+  title.addEventListener('pointerenter', () => { paused = true; sync(); });
+  title.addEventListener('pointerleave', () => { paused = false; sync(); });
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(entries => { onScreen = entries[0].isIntersecting; sync(); }).observe(title);
@@ -514,41 +513,35 @@ function gmEscape(str) {
 })();
 
 // === HERO FLOW: ROTATING BUSINESS GOAL ===
-// Restored from the original site: goal → Gray Matter → build → result.
-// Examples, not client testimonials. Crossfade text without shifting layout.
+// One line changes every few seconds to show the same pipeline serving
+// different goals. Nothing moves position; only the text cross-fades.
 (function() {
   const root = document.querySelector('[data-hero-flow]');
   if (!root) return;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const motion = document.querySelector('[data-brain-motion]');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
   const goalEl = root.querySelector('[data-flow-goal]');
   const solutionEl = root.querySelector('[data-flow-solution]');
   const resultEl = root.querySelector('[data-flow-result]');
   if (!goalEl || !solutionEl || !resultEl) return;
-  const fields = [goalEl, solutionEl, resultEl];
+
   const scenes = [
     { goal: '“I need more bookings.”', solution: 'Website + Booking + Reminders', result: '“Customers book themselves.”' },
-    { goal: '“I’m buried in admin work.”', solution: 'Workflow Automation + Forms', result: '“Less copying information.”' },
-    { goal: '“We keep losing track of job updates.”', solution: 'Custom Apps + Client Portal', result: '“Everyone sees the same updates.”' },
-    { goal: '“We can’t find the right documents.”', solution: 'Private AI + Document Search', result: '“Staff can find approved records.”' },
-    { goal: '“Everything is on one laptop.”', solution: 'Backup + Remote Access', result: '“Files are safer and reachable.”' },
-    { goal: '“Nobody can find my business.”', solution: 'Website + Google Setup', result: '“Customers can find my business.”' }
+    { goal: '“I answer the same price question all day.”', solution: 'Website + Services & Pricing', result: '“Customers know before they call.”' },
+    { goal: '“Customers can’t tell what I offer.”', solution: 'Website + Quote Request Form', result: '“Customers ask for a quote online.”' },
+    { goal: '“I take orders in my DMs.”', solution: 'Website + Online Payments', result: '“Customers pay without messaging me.”' }
   ];
-  const canAnimate = () => !document.hidden && !reduced.matches && (!motion || motion.checked) &&
-    !root.matches(':hover') && !root.contains(document.activeElement);
+
   let i = 0;
   setInterval(() => {
-    if (!canAnimate()) return;
-    fields.forEach(el => { el.dataset.fading = 'true'; });
+    i = (i + 1) % scenes.length;
+    const scene = scenes[i];
+    [goalEl, solutionEl, resultEl].forEach(el => { el.dataset.fading = 'true'; });
     setTimeout(() => {
-      if (canAnimate()) {
-        i = (i + 1) % scenes.length;
-        const scene = scenes[i];
-        goalEl.textContent = scene.goal;
-        solutionEl.textContent = scene.solution;
-        resultEl.textContent = scene.result;
-      }
-      fields.forEach(el => { el.dataset.fading = 'false'; });
+      goalEl.textContent = scene.goal;
+      solutionEl.textContent = scene.solution;
+      resultEl.textContent = scene.result;
+      [goalEl, solutionEl, resultEl].forEach(el => { el.dataset.fading = 'false'; });
     }, 320);
   }, 4200);
 })();

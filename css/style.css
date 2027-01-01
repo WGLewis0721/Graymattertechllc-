@@ -1233,7 +1233,7 @@ details.faq-item[open] .faq-question i { transform: rotate(45deg); }
 .brain-art.is-enhanced .brain-track { stroke: var(--brain-guide); pointer-events: none; }
 .brain-service-text {
   font-family: Inter,Arial,sans-serif;
-  font-size: calc(11.4px * var(--brain-font-scale, 1));
+  font-size: calc(10.8px * var(--brain-font-scale, 1));
   font-weight: 800;
   letter-spacing: .1em;
   text-rendering: optimizeLegibility;
@@ -1244,17 +1244,17 @@ details.faq-item[open] .faq-question i { transform: rotate(45deg); }
   stroke-linejoin: round;
   transition: fill .16s ease, font-size .16s ease, stroke-width .16s ease;
 }
-.brain-monogram-text { font-size: calc(12.1px * var(--brain-font-scale, 1)); font-weight: 900; fill: var(--gm-ink); }
-.brain-small-text { font-size: calc(10.6px * var(--brain-font-scale, 1)); font-weight: 850; fill: var(--gm-ink); }
+.brain-monogram-text { font-size: calc(11.2px * var(--brain-font-scale, 1)); font-weight: 850; fill: var(--gm-ink); }
+.brain-small-text { font-size: calc(9.8px * var(--brain-font-scale, 1)); font-weight: 850; fill: var(--gm-ink); }
 .brain-separator-dot { fill: var(--gm-gold); stroke: #9E885E; stroke-width: .35; }
 .brain-service-link { cursor: pointer; outline: none; }
 .brain-service-link:is(:hover,:focus-visible,.is-active) .brain-service-text {
-  font-size: calc(13px * var(--brain-font-scale, 1)); fill: var(--brain-gold-ink);
+  font-size: calc(12.3px * var(--brain-font-scale, 1)); fill: var(--brain-gold-ink);
   stroke-width: 0;
   font-weight: 900;
 }
-.brain-service-link:is(:hover,:focus-visible,.is-active) .brain-monogram-text { font-size: calc(13.5px * var(--brain-font-scale, 1)); }
-.brain-service-link:is(:hover,:focus-visible,.is-active) .brain-small-text { font-size: calc(12px * var(--brain-font-scale, 1)); }
+.brain-service-link:is(:hover,:focus-visible,.is-active) .brain-monogram-text { font-size: calc(12.7px * var(--brain-font-scale, 1)); }
+.brain-service-link:is(:hover,:focus-visible,.is-active) .brain-small-text { font-size: calc(11px * var(--brain-font-scale, 1)); }
 
 .brain-service-link:focus-visible .brain-service-text { text-decoration: underline; }
 .brain-caption { text-align: center; margin: .45rem auto 0; }
@@ -1281,23 +1281,21 @@ details.faq-item[open] .faq-question i { transform: rotate(45deg); }
   .brain-service-text { transition: none; }
 }
 
-/* The original revolving business-goal hero, now in a compact four-step
-   layout alongside the service brain. Reserve room for the longest scene. */
+
+/* Restore the December 21 headline's two independently flipping slots.
+   Each slot reserves its longest word so the hero stays still. */
+.home-hero-brain h1.hero-flip { font-size: clamp(2rem,3.8vw,3.1rem); line-height: 1.12; margin: .75rem 0 1.15rem; letter-spacing: -.035em; }
+.home-hero-brain .hero-flip .flip { color: #795A25; }
+.home-hero-brain .hero-flip .hl-line { white-space: nowrap; }
+.home-hero-brain .hero-outcome { font-size: clamp(1.05rem,1.6vw,1.25rem); color: var(--gm-ink); margin: 0 0 .7rem; line-height: 1.35; }
 .home-hero-brain .hero-sub { margin-bottom: 1.15rem; }
 .home-hero-brain .hero-terms { margin: 1.1rem 0 1.4rem; }
-.hero-flow-compact { max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .52rem; margin: 0; text-align: left; }
-.hero-flow-compact .flow-node { min-width: 0; min-height: 88px; padding: .7rem .82rem; border-radius: 10px; box-shadow: none; }
-.hero-flow-compact .flow-kicker { font-size: .64rem; letter-spacing: .06em; }
-.hero-flow-compact .flow-text { font-size: .84rem; font-weight: 700; line-height: 1.35; }
-.hero-flow-compact .flow-node.is-gm { text-align: left; }
-.hero-flow-compact .flow-node.is-solution { border-left-color: var(--gm-gold); }
-.hero-flow-compact .flow-node.is-result { border-left-color: var(--gm-gold); background: #F4F0E6; }
 .brain-motion-option { display: flex; align-items: center; justify-content: center; gap: .4rem; padding: .35rem; min-height: 44px; color: var(--gm-ink); font-size: .82rem; }
 .brain-motion-option[hidden] { display: none; }
 .brain-motion-option input { accent-color: var(--gm-ink); }
-@media(max-width: 400px) {
-  .hero-flow-compact .flow-node { min-height: 104px; padding: .65rem .7rem; }
+@media(min-width: 1000px) and (max-width: 1199px) {
+  .home-hero-brain h1.hero-flip { font-size: clamp(1.8rem,3.25vw,2.55rem); }
 }
-@media(prefers-reduced-motion: reduce) {
-  .hero-flow-compact .flow-swap { transition: none; }
+@media(max-width: 600px) {
+  .home-hero-brain h1.hero-flip { font-size: min(2.2rem,7.9vw); line-height: 1.18; }
 }
