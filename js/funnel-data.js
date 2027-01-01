@@ -26,7 +26,7 @@
    -------------------------------------------------------------
    CHECKOUT.links below is the ONLY place a real payment or
    deposit URL belongs. Every value ships empty on purpose. While
-   a value is empty the plan's primary action stays "Send My Plan"
+   a value is empty the plan's primary action stays "Send Your Plan"
    and submits through the existing inquiry form - no fake
    checkout is ever shown. Paste a real, verified URL (for
    example a Stripe Payment Link) to switch that one plan to a
@@ -40,7 +40,7 @@
      ---------------------------------------------------------------
      links[planId] - a real external checkout / deposit URL, or ''.
        '' (the shipped default) => the plan's primary action is
-       "Send My Plan" and the configured plan is submitted through
+       "Send Your Plan" and the configured plan is submitted through
        the last step of the funnel.
        A real https:// URL => the primary action becomes the plan's
        reserve label and opens that URL in a new tab.
@@ -76,13 +76,13 @@
      SHARED WORDING
   ---------------------------------------------------------------- */
   var COPY = {
-    promise: 'Choose your goal. Build your plan. Approve before we start.',
-    headline: 'Tell us what needs to change. We figure out the technology.',
+    promise: 'Choose your goal. Build your plan. Approve before work starts.',
+    headline: 'Describe what needs to change. Gray Matter Digital Technology Solutions identifies the right technology.',
     support: 'Grow. Save. Protect. Get it handled.',
     step1Heading: 'What Do You Want to Fix First?',
     step1Sub: 'Choose the result that would help your business most right now.',
     planTitle: 'Your Plan',
-    planNote: 'We’ll confirm the exact scope, price, and timeline before anything starts.',
+    planNote: 'The company confirms the exact scope, price and timeline before work starts.',
     confirmSub: 'Review your choices. Nothing starts until you approve the scope, price, and timeline.',
     reassuranceTitle: 'Nothing Starts Until You Approve',
     reassurance: [
@@ -107,7 +107,7 @@
       legacyGoal: 'get-more-customers',
       title: 'Get More Customers',
       description: 'Help people find you, trust you, and take action.',
-      cta: 'Help Me Grow',
+      cta: 'Grow Your Business',
       icon: 'fa-arrow-trend-up',
       planTitle: 'Your Plan to Grow Your Business',
       shortGoal: 'Get more customers'
@@ -117,7 +117,7 @@
       legacyGoal: 'save-time',
       title: 'Save Time and Money',
       description: 'Cut repetitive work, confusion, and unnecessary technology costs.',
-      cta: 'Help Me Save',
+      cta: 'Save Time and Money',
       icon: 'fa-clock',
       planTitle: 'Your Plan to Save Time and Money',
       shortGoal: 'Save time and money'
@@ -125,22 +125,22 @@
     {
       id: 'protect',
       legacyGoal: 'protect-my-business',
-      title: 'Protect My Business',
+      title: 'Protect Your Business',
       description: 'Keep your accounts, devices, and important files safe.',
       cta: 'Protect What Matters',
       icon: 'fa-shield-halved',
       planTitle: 'Your Plan to Protect Your Business',
-      shortGoal: 'Protect my business'
+      shortGoal: 'Protect your business'
     },
     {
       id: 'support',
       legacyGoal: 'handle-it-for-me',
-      title: 'Handle My Technology',
+      title: 'Manage Business Technology',
       description: 'Get a clear plan or reliable ongoing help.',
-      cta: 'Handle It for Me',
+      cta: 'Manage Technology',
       icon: 'fa-handshake-angle',
       planTitle: 'Your Technology Support Plan',
-      shortGoal: 'Handle my technology'
+      shortGoal: 'Manage business technology'
     }
   ];
 
@@ -161,16 +161,16 @@
   var options = {
     /* --- AI consulting options ---------------------------------- */
     'ai-forms': {
-      label: 'Make My Forms Work for AI Agents',
+      label: 'Make Forms Work for AI Agents',
       detail: 'Quote, booking, and onboarding forms an AI assistant can finish for your customer.'
     },
     'ai-receptionist': {
       label: 'See If an AI Receptionist Fits',
-      detail: 'We look at your real calls before you pay for a phone tool.',
+      detail: 'The assessment reviews real calls before recommending a phone tool.',
       guide: 'Good if you miss calls while working'
     },
     'ai-command-center': {
-      label: 'Bring My AI Tools Into One Place',
+      label: 'Bring AI Tools Into One Place',
       detail: 'The AI tools you already use, organized with a clear role for each.',
       guide: 'Good for AI-heavy teams'
     },
@@ -189,7 +189,7 @@
       detail: 'Paid plans and access that unlock when a payment clears.'
     },
     'app-assistant': {
-      label: 'An Assistant That Knows My Business',
+      label: 'An Assistant That Knows the Business',
       detail: 'Answers drawn from your own documents and policies.'
     },
 
@@ -229,12 +229,12 @@
       }
     },
     'web-copy': {
-      label: 'Write the Words for Me',
-      detail: 'We write the homepage, about, and services copy instead of you supplying it.',
+      label: 'Website Copywriting',
+      detail: 'The company writes the homepage, about and services copy for you.',
       priceNote: 'Add-on: +$400 – $900'
     },
     'web-google': {
-      label: 'Help People Find Me on Google',
+      label: 'Improve Google Visibility',
       detail: 'Keyword research, meta tags, sitemap, and Google Search Console setup.',
       priceNote: 'Add-on: +$350 – $750'
     },
@@ -260,7 +260,7 @@
       detail: 'Add government, corporate, and subcontracting opportunities to the search.'
     },
     'opp-recurring': {
-      label: 'Send Me a New List Each Month',
+      label: 'Monthly Prospect List',
       detail: 'Recurring research so the list does not go stale.',
       guide: 'Optional ongoing protection'
     },
@@ -272,11 +272,11 @@
       guide: 'Good for social-first businesses'
     },
     'flow-confirmations': {
-      label: 'Send Confirmations for Me',
+      label: 'Automate Confirmations',
       detail: 'Appointment confirmations and reminders go out without you touching them.'
     },
     'flow-followups': {
-      label: 'Chase Follow-Ups for Me',
+      label: 'Automate Follow-Ups',
       detail: 'Quote and lead follow-ups send on time, every time.'
     },
     'flow-reviews': {
@@ -288,11 +288,11 @@
       detail: 'Customer information moves between your tools by itself.'
     },
     'flow-invoices': {
-      label: 'Send Invoices Without Me',
+      label: 'Automate Invoices',
       detail: 'Invoicing and scheduling steps run on their own schedule.'
     },
     'flow-ai-command-center': {
-      label: 'Bring My AI Tools Into One Place',
+      label: 'Bring AI Tools Into One Place',
       detail: 'ChatGPT, Claude, Gemini, and the other AI tools you use get organized into one simple system with a clear role for each.',
       guide: 'Good for AI-heavy teams'
     },
@@ -308,12 +308,12 @@
       detail: 'Written steps for the problems that keep interrupting you.'
     },
     'doc-training': {
-      label: 'Train My Team on the New System',
-      detail: 'A working session so people actually use what we wrote.',
+      label: 'Train the Team on the New System',
+      detail: 'A working session so staff can use the documented process.',
       guide: 'Good for teams'
     },
     'doc-upkeep': {
-      label: 'Keep It Current for Me',
+      label: 'Keep Documentation Current',
       detail: 'Scheduled reviews so the procedures do not go out of date.',
       guide: 'Optional ongoing protection'
     },
@@ -324,30 +324,30 @@
       detail: 'Additional laptops, phones, or tablets beyond the first one.'
     },
     'remote-team': {
-      label: 'Give My Team Their Own Access',
+      label: 'Give Staff Their Own Access',
       detail: 'Each person gets what they need, and only what they need.',
       guide: 'Good for teams'
     },
     'remote-backup': {
-      label: 'Keep My Files Safely Backed Up',
+      label: 'Keep Files Safely Backed Up',
       detail: 'Add a protected copy of the files you would hate to lose.',
       guide: 'Best for important files'
     },
 
     /* --- technology cost cleanup --------------------------------- */
     'cost-cancel': {
-      label: 'Cancel and Consolidate for Me',
-      detail: 'We handle the cancellations and downgrades instead of handing you a list.'
+      label: 'Cancel and Consolidate',
+      detail: 'The service includes handling approved cancellations and downgrades.'
     },
     'cost-recheck': {
-      label: 'Check My Costs Again Each Quarter',
+      label: 'Review Costs Each Quarter',
       detail: 'A repeat review so the waste does not creep back.',
       guide: 'Optional ongoing protection'
     },
 
     /* --- protection ---------------------------------------------- */
     'prot-accounts': {
-      label: 'Secure Our Business Accounts',
+      label: 'Secure Business Accounts',
       detail: 'Lock down business email and logins, and remove access people no longer need.',
       guide: 'Recommended for your plan'
     },
@@ -356,7 +356,7 @@
       detail: 'Cover the extra laptops, phones, and tablets your business runs on.'
     },
     'prot-backup': {
-      label: 'Keep My Files Safely Backed Up',
+      label: 'Keep Files Safely Backed Up',
       detail: 'Automatic backup of the records, photos, and documents you cannot replace.',
       guide: 'Best for important files'
     },
@@ -366,7 +366,7 @@
       guide: 'Recommended for your plan'
     },
     'prot-training': {
-      label: 'Teach My Team What to Avoid',
+      label: 'Train Staff on Security',
       detail: 'A short session on the scams and mistakes that cause most incidents.',
       guide: 'Good for teams'
     },
@@ -382,11 +382,11 @@
       detail: 'Support for a bigger team than a single owner-operator.'
     },
     'partner-website': {
-      label: 'Include My Website Updates',
+      label: 'Include Website Updates',
       detail: 'Content and page changes handled as part of the same arrangement.'
     },
     'partner-backups': {
-      label: 'Watch My Backups Too',
+      label: 'Monitor Backups Too',
       detail: 'Backups get checked on a schedule instead of when someone remembers.',
       guide: 'Best for important files'
     }
@@ -418,7 +418,7 @@
       excludes: 'Online booking, payments, and stores are separate scope. Add one and the plan updates.',
       options: ['web-booking', 'web-copy', 'web-google', 'web-care'],
       checkoutMode: 'deposit',
-      reserveLabel: 'Reserve My Project',
+      reserveLabel: 'Reserve Your Project',
       rank: 1
     },
     {
@@ -436,7 +436,7 @@
       excludes: 'One customer action is set up in this plan. Online payments and online stores are part of the larger Full Platform build.',
       options: ['web-payments', 'web-store', 'web-email-marketing', 'web-copy', 'web-google', 'web-care'],
       checkoutMode: 'deposit',
-      reserveLabel: 'Reserve My Project',
+      reserveLabel: 'Reserve Your Project',
       rank: 2
     },
     {
@@ -468,7 +468,7 @@
       detailUrl: 'services/workflow-automation',
       price: FIT_PRICE,
       timeline: FIT_TIME,
-      includes: ['We map the repeat work first', 'One routine handed to a system', 'Connected to the tools you already use'],
+      includes: ['Map the repeat work first', 'One routine handed to a system', 'Connected to the tools you already use'],
       options: ['flow-social-orders', 'flow-ai-command-center', 'flow-confirmations', 'flow-followups', 'flow-reviews', 'flow-records', 'flow-invoices'],
       checkoutMode: 'fit-check'
     },
@@ -621,7 +621,7 @@
       goal: 'support',
       name: 'Business Technology Checkup',
       badge: 'One-Time',
-      result: 'We review what you have, identify what matters, and give you a prioritized action plan.',
+      result: 'The checkup reviews current systems, identifies priorities and provides an action plan.',
       icon: 'fa-clipboard-check',
       service: 'business-technology-checkup',
       serviceName: 'Business Technology Checkup',
@@ -629,7 +629,7 @@
       price: { display: '$349 flat', status: 'approved' },
       timeline: { display: 'One 90-minute session plus a written plan', status: 'approved' },
       includes: ['Review of your software, systems, and accounts', 'Security, backup, and cost gaps identified', 'A prioritized plan you are free to act on yourself', 'The $349 is credited toward a project booked within 30 days'],
-      excludes: 'This is the review and the plan. There is no obligation to have us do the work afterwards.',
+      excludes: 'This is the review and the plan. There is no obligation to purchase implementation afterwards.',
       options: [],
       checkoutMode: 'fit-check'
     },
@@ -662,8 +662,8 @@
       options: [
         { id: 'grow', label: 'Get more customers' },
         { id: 'operate', label: 'Save time and money' },
-        { id: 'protect', label: 'Protect my business' },
-        { id: 'support', label: 'Just handle my technology' }
+        { id: 'protect', label: 'Protect your business' },
+        { id: 'support', label: 'Manage business technology' }
       ]
     },
     {
@@ -883,14 +883,14 @@
    */
   function resolveAction(planId) {
     var plan = getPlan(planId);
-    if (!plan) return { kind: 'inquiry', label: 'Send My Plan' };
+    if (!plan) return { kind: 'inquiry', label: 'Send Your Plan' };
     var link = CHECKOUT.links[planId];
     var usable = plan.checkoutMode === 'deposit' &&
                  typeof link === 'string' && /^https:\/\/\S+$/.test(link.trim());
     if (usable) {
-      return { kind: 'checkout', label: plan.reserveLabel || 'Reserve My Project', href: link.trim(), note: CHECKOUT.depositNote };
+      return { kind: 'checkout', label: plan.reserveLabel || 'Reserve Your Project', href: link.trim(), note: CHECKOUT.depositNote };
     }
-    return { kind: 'inquiry', label: 'Send My Plan' };
+    return { kind: 'inquiry', label: 'Send Your Plan' };
   }
 
   global.GM_FUNNEL = {

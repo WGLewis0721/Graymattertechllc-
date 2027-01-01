@@ -33,7 +33,7 @@
       problem: 'My computer slows down when I need it most.',
       outcome: 'Keep your most important Windows apps responsive with a tailored background performance setup.',
       helps: ['Prioritize up to six apps', 'Reduce avoidable interruptions', 'Review performance adjustments'],
-      cta: 'Protect My PC',
+      cta: 'Protect Your PC',
       url: 'services/pc-performance-protection',
       interest: 'pc-performance-protection'
     },
@@ -46,7 +46,7 @@
       problem: 'I don’t know what I actually need.',
       outcome: 'Get a plain-language review of what’s working, what’s risky, and what to fix first.',
       helps: ['See what you already have', 'Spot what’s at risk', 'Find wasted spend', 'Get a first-things-first plan'],
-      cta: 'Review My Technology',
+      cta: 'Review Your Technology',
       url: 'services/business-technology-checkup',
       interest: 'business-technology-checkup'
     },
@@ -59,7 +59,7 @@
       problem: 'I need customers to find me and take action.',
       outcome: 'Give customers one professional place to understand your business and take the next step.',
       helps: ['View your services', 'See pricing', 'Book an appointment', 'Request a quote'],
-      cta: 'Build My Website',
+      cta: 'Build Your Website',
       url: 'services/business-websites',
       interest: 'business-websites'
     },
@@ -72,7 +72,7 @@
       problem: 'I keep doing the same tasks over and over.',
       outcome: 'Let the routine parts of your business happen without you.',
       helps: ['Send confirmations', 'Move customer information', 'Trigger follow-ups', 'Send reminders'],
-      cta: 'Help Me Save Time',
+      cta: 'Save Time',
       url: 'services/workflow-automation',
       interest: 'workflow-automation'
     },
@@ -85,7 +85,7 @@
       problem: 'Everything important is in someone\u2019s head.',
       outcome: 'Turn scattered procedures into one system people can actually use.',
       helps: ['Train new people faster', 'Delegate without re-explaining', 'Keep results consistent', 'Stop depending on one person'],
-      cta: 'Organize My Documentation',
+      cta: 'Organize Documentation',
       url: 'services/process-documentation',
       interest: 'process-documentation'
     },
@@ -98,7 +98,7 @@
       problem: 'Everything important lives on one computer.',
       outcome: 'Keep a protected copy of what your business can’t afford to lose.',
       helps: ['Protect customer records', 'Protect contracts and photos', 'Recover after a device fails', 'Keep working after a bad day'],
-      cta: 'Protect My Files',
+      cta: 'Protect Files',
       url: 'services/backup-recovery',
       interest: 'backup-recovery'
     },
@@ -111,7 +111,7 @@
       problem: 'I’m not sure who still has access to my business.',
       outcome: 'Lock down the accounts, devices, and information that matter.',
       helps: ['Remove access people shouldn’t have', 'Stop shared passwords', 'Protect business email', 'Protect customer information'],
-      cta: 'Protect My Business',
+      cta: 'Protect Your Business',
       url: 'services/business-security',
       interest: 'business-security'
     },
@@ -137,7 +137,7 @@
       problem: 'I’m paying for things nobody uses.',
       outcome: 'See what you’re paying for, and stop paying for what you don’t use.',
       helps: ['List every subscription', 'Find duplicates', 'Close old accounts', 'Right-size what you keep'],
-      cta: 'Review My Technology Costs',
+      cta: 'Review Technology Costs',
       url: 'services/technology-cost-cleanup',
       interest: 'technology-cost-cleanup'
     },
@@ -181,7 +181,7 @@
       description: 'Make it easier for people to find, contact, book, or buy from you.',
       lead: 'Here’s how Gray Matter Digital Technology Solutions helps you win more customers',
       services: ['business-websites', 'workflow-automation', 'business-opportunity-finder'],
-      cta: 'Help Me Get More Customers'
+      cta: 'Get More Customers'
     },
     {
       goal: 'save-time',
@@ -190,25 +190,25 @@
       description: 'Stop repeating the same manual work every single week.',
       lead: 'Here are the ways Gray Matter Digital Technology Solutions can help you save time',
       services: ['workflow-automation', 'process-documentation', 'business-websites'],
-      cta: 'Help Me Save Time'
+      cta: 'Save Time'
     },
     {
       goal: 'organize-my-business',
-      title: 'Organize My Business',
+      title: 'Organize Your Business',
       icon: 'fa-folder-tree',
       description: 'Get what\u2019s in your head into a system other people can run.',
       lead: 'Here\u2019s how Gray Matter Digital Technology Solutions gets it out of your head',
       services: ['process-documentation', 'workflow-automation', 'technology-partner'],
-      cta: 'Organize My Business'
+      cta: 'Organize Your Business'
     },
     {
       goal: 'protect-my-business',
-      title: 'Protect My Business',
+      title: 'Protect Your Business',
       icon: 'fa-shield-halved',
       description: 'Guard your accounts, devices, files, and customer information.',
       lead: 'Here’s how Gray Matter Digital Technology Solutions helps you protect the business',
       services: ['business-security', 'backup-recovery'],
-      cta: 'Protect My Business'
+      cta: 'Protect Your Business'
     },
     {
       goal: 'work-from-anywhere',
@@ -217,7 +217,7 @@
       description: 'Run the business from the shop, the house, or the road.',
       lead: 'Here’s how Gray Matter Digital Technology Solutions unties you from one computer',
       services: ['work-from-anywhere', 'backup-recovery'],
-      cta: 'Help Me Work From Anywhere'
+      cta: 'Work From Anywhere'
     },
     {
       goal: 'save-money',
@@ -226,11 +226,11 @@
       description: 'Stop paying for software, accounts, and licenses nobody uses.',
       lead: 'Here’s how Gray Matter Digital Technology Solutions helps you cut technology waste',
       services: ['technology-cost-cleanup', 'workflow-automation'],
-      cta: 'Help Me Cut Costs'
+      cta: 'Cut Costs'
     },
     {
       goal: 'handle-it-for-me',
-      title: 'Handle It For Me',
+      title: 'Manage Technology',
       icon: 'fa-handshake-angle',
       description: 'You don’t want to manage technology. You want someone who does.',
       lead: 'Here’s what handing it off looks like',
@@ -240,12 +240,12 @@
     {
       // Always last: it's the card for people none of the others fit.
       goal: 'not-sure',
-      title: 'Not Sure What I Need',
+      title: 'Get a Recommendation',
       icon: 'fa-circle-question',
-      description: 'Describe the problem in your own words. We’ll sort out the technology.',
+      description: 'Describe the problem in plain language. Gray Matter Digital Technology Solutions identifies the right technology.',
       lead: 'Start here - no technical answers required',
       services: ['business-technology-checkup', 'technology-partner'],
-      cta: 'Help Me Figure It Out'
+      cta: 'Get a Recommendation'
     }
   ];
 
@@ -503,7 +503,7 @@
 
     { goal: 'save-time', when: { written: 'no' }, service: 'process-documentation',
       addons: ['Workflow Automation once the steps are clear'],
-      why: 'The steps live in your head right now, and automating something undefined just makes the mess run faster - so we write it down first, simplify it, then automate the right parts.' },
+      why: 'The steps live in your head right now, and automating something undefined just makes the mess run faster - so the process starts with documentation, simplification and then automation.' },
     { goal: 'save-time', service: 'workflow-automation',
       addons: ['Forms and notifications', 'Follow-up automation'],
       why: 'The repetitive parts of the job are already well defined, which makes them the easiest thing to hand to a system.' },
@@ -532,14 +532,14 @@
 
     { goal: 'handle-it-for-me', when: { who: 'me' }, service: 'technology-partner',
       addons: ['Business Technology Checkup first'],
-      why: 'You are the technology department right now, so the first step is a checkup that tells us what you have been carrying.' },
+      why: 'You are the technology department right now, so the first step is a checkup that identifies the responsibilities currently falling on you.' },
     { goal: 'handle-it-for-me', service: 'technology-partner',
       addons: ['Business Technology Checkup first'],
       why: 'One place to call works best once someone has actually looked at what you are running.' },
 
     { goal: 'not-sure', when: { friction: 'customers' }, service: 'business-websites',
       addons: ['Business Technology Checkup'],
-      why: 'You named customers as the problem, so we would start where customers actually meet your business.' },
+      why: 'You named customers as the problem, so the recommended starting point is where customers actually meet your business.' },
     { goal: 'not-sure', when: { friction: 'admin' }, service: 'workflow-automation',
       addons: ['Business Technology Checkup'],
       why: 'Admin work is the friction you named, and it is usually the easiest thing to measurably reduce.' },
@@ -559,11 +559,11 @@
   var ladder = [
     { id: 'plan', title: 'Start Small', quote: 'Show me what I should do.',
       description: 'A written recommendation you could act on yourself.', cta: 'Get My Plan', icon: 'fa-map' },
-    { id: 'build', title: 'Have Us Build It', quote: 'Set this up for me.',
-      description: 'We implement the recommended solution end to end.', cta: 'Build It For Me', icon: 'fa-hammer' },
+    { id: 'build', title: 'Implementation', quote: 'Set this up for me.',
+      description: 'The company implements the recommended solution end to end.', cta: 'Build the Solution', icon: 'fa-hammer' },
     { id: 'custom', title: 'Build Something Custom', quote: 'My business needs something specific.',
       description: 'Scoped around how your business actually runs.', cta: 'Talk About My Business', icon: 'fa-compass-drafting' },
-    { id: 'ongoing', title: 'Have Us Manage It', quote: 'Help me keep it working.',
+    { id: 'ongoing', title: 'Ongoing Support', quote: 'Help me keep it working.',
       description: 'Ongoing support so technology stops landing on you.', cta: 'Handle This For Me', icon: 'fa-headset' }
   ];
 
@@ -648,11 +648,11 @@
 
   /* --- TECH FIT TO COMPLETION ----------------------------------- */
   var roadmapPreview = [
-    { n: 1, title: 'Tell Us', text: 'Describe the problem in your own words.' },
-    { n: 2, title: 'Fit Check', text: 'We confirm we’re the right people for it.' },
+    { n: 1, title: 'Describe the Need', text: 'Describe the problem in your own words.' },
+    { n: 2, title: 'Fit Check', text: 'Confirm the project is a good fit.' },
     { n: 3, title: 'Recommend', text: 'You get a plain-language recommendation.' },
-    { n: 4, title: 'Build', text: 'We scope it, build it, and test it.' },
-    { n: 5, title: 'Launch', text: 'It goes live - and we’re still here.' }
+    { n: 4, title: 'Build', text: 'Scope, build and test the solution.' },
+    { n: 5, title: 'Launch', text: 'Launch with handoff and agreed support.' }
   ];
 
   /* --- INDUSTRIES ------------------------------------------------ */
