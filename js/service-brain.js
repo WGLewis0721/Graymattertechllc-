@@ -9,8 +9,9 @@
   const defs = svg.querySelector('[data-brain-defs]');
   const labelsGroup = svg.querySelector('[data-brain-labels]');
   const status = figure.querySelector('[data-brain-status]');
-  const pauseButton = figure.querySelector('[data-brain-pause]');
-  if (!defs || !labelsGroup || !pauseButton) return;
+  const motionPreference = figure.querySelector('[data-brain-motion]');
+  const motionOption = figure.querySelector('[data-brain-motion-option]');
+  if (!defs || !labelsGroup || !motionPreference || !motionOption) return;
 
   const NS = 'http://www.w3.org/2000/svg';
   const XLINK = 'http://www.w3.org/1999/xlink';
@@ -21,39 +22,39 @@
     left: [
       service('Websites', 'business-websites', 'Website solutions'),
       service('Bookings', 'apps-and-ai', 'Appointment booking'),
-      service('Client Intake', 'business-websites', 'Client intake'),
+      service('Intake', 'business-websites', 'Client intake'),
       service('Payments', 'apps-and-ai', 'Payment collection'),
       service('Automation', 'workflow-automation', 'Workflow automation'),
       service('Paperwork', 'process-documentation', 'Document workflows'),
-      service('AI Consulting', 'ai-consulting'),
+      service('AI Advice', 'ai-consulting', 'AI consulting'),
       service('Quotes', 'business-websites', 'Quote requests'),
-      service('Prospects', 'business-opportunity-finder', 'Business opportunity finder')
+      service('Leads', 'business-opportunity-finder', 'Business opportunity finder')
     ],
     right: [
       service('Private AI', 'apps-and-ai#private-ai'),
       service('Security', 'business-security', 'Business security'),
       service('Backups', 'backup-recovery', 'Backup and recovery'),
-      service('Remote Access', 'work-from-anywhere'),
-      service('PC Protection', 'pc-performance-protection'),
+      service('Remote IT', 'work-from-anywhere', 'Remote access'),
+      service('PC Health', 'pc-performance-protection', 'PC performance protection'),
       service('Local AI', 'apps-and-ai#private-ai'),
-      service('Tech Checkup', 'business-technology-checkup', 'Business technology checkup'),
-      service('Cost Cleanup', 'technology-cost-cleanup'),
+      service('Checkup', 'business-technology-checkup', 'Business technology checkup'),
+      service('Cost Savings', 'technology-cost-cleanup', 'Technology cost cleanup'),
       service('IT Partner', 'technology-partner', 'Technology partner')
     ],
     g: [
-      service('Custom Apps', 'apps-and-ai'),
+      service('Apps', 'apps-and-ai', 'Custom apps'),
       service('Quotes', 'business-websites', 'Quote requests'),
       service('Follow-ups', 'workflow-automation'),
-      service('Client Portals', 'apps-and-ai'),
+      service('Portals', 'apps-and-ai', 'Client portals'),
       service('Sites', 'business-websites', 'Websites')
     ],
     m: [
       service('Local AI', 'apps-and-ai#private-ai'),
-      service('Document Search', 'apps-and-ai#private-ai'),
+      service('Documents', 'apps-and-ai#private-ai', 'Document search'),
       service('IT Support', 'technology-partner')
     ],
     'left-foot': [service('SEO', 'business-websites', 'Website search visibility')],
-    'm-leg': [service('IT Help', 'technology-partner', 'IT Support')],
+    'm-leg': [service('IT Help', 'technology-partner', 'IT support')],
     'right-foot': [service('Backup', 'backup-recovery', 'Backup and recovery')],
     'right-joint': [service('AI', 'ai-consulting', 'AI consulting')]
   };
@@ -77,30 +78,15 @@
   let elapsed = 0;
   let tracks = [];
 
-  function reversePath(d) {
-    const values = (d.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
-    const parts = [];
-    let current = values.slice(0, 2);
-    for (let i = 2; i < values.length; i += 6) {
-      const end = values.slice(i + 4, i + 6);
-      parts.push([current, values.slice(i, i + 2), values.slice(i + 2, i + 4), end]);
-      current = end;
-    }
-    return 'M' + current.join(' ') + parts.reverse().map(v => ' C' + [...v[2], ...v[1], ...v[0]].join(' ')).join('');
-  }
-  function repeatedPath(d) { return d + ' ' + d.slice(d.indexOf('C')) + ' ' + d.slice(d.indexOf('C')); }
-  function setPath(textPath, id) {
-    if (textPath.getAttribute('href') === '#' + id) return;
-    textPath.setAttribute('href', '#' + id);
-    textPath.setAttributeNS(XLINK, 'xlink:href', '#' + id);
-  }
-
-  function measuringText(value, small) {
-    const t = create('text', { 'class': small ? 'brain-service-text brain-small-text' : 'brain-service-text', x: 0, y: 0, 'aria-hidden': 'true' });
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const textClass = (track) => 'brain-service-text' +
+    (track.small ? ' brain-small-text' : track.monogram ? ' brain-monogram-text' : '');
+  function measuringText(value, track) {
+    const t = create('text', { 'class': textClass(track), x: 0, y: 0, 'aria-hidden': 'true' });
     t.style.visibility = 'hidden';
     t.textContent = value;
     labelsGroup.append(t);
-    const width = t.getComputedTextLength() || value.length * (small ? 5 : 5.6);
+    const width = t.getComputedTextLength() || value.length * 7;
     t.remove();
     return width;
   }
@@ -111,12 +97,17 @@
       'aria-label': item.full, 'data-service': item.full
     });
     link.setAttributeNS(XLINK, 'xlink:href', item.href);
+    // Each word owns a generously sized local baseline derived from the
+    // original logo's moving center and tangent. This keeps every glyph
+    // intact on the tight turns and avoids truncating words at track ends.
+    const baselineID = 'gm-word-' + track.key + '-' + index;
+    const baseline = create('path', { id: baselineID, d: 'M0 0 L1 0' });
+    defs.append(baseline);
     const text = create('text', {
-      'class': 'brain-service-text' + (track.small ? ' brain-small-text' : ''),
-      'text-anchor': 'middle', 'dominant-baseline': 'central'
+      'class': textClass(track), 'text-anchor': 'middle', 'dominant-baseline': 'central'
     });
-    const tsp = create('textPath', { href: '#' + track.motionID, startOffset: 0 });
-    tsp.setAttributeNS(XLINK, 'xlink:href', '#' + track.motionID);
+    const tsp = create('textPath', { href: '#' + baselineID, startOffset: '50%' });
+    tsp.setAttributeNS(XLINK, 'xlink:href', '#' + baselineID);
     tsp.append(document.createTextNode(item.label));
     const dot = track.small ? null : create('circle', { class: 'brain-separator-dot', r: 1.1, 'aria-hidden': 'true', 'pointer-events': 'none' });
     if (dot) labelsGroup.append(dot);
@@ -138,7 +129,7 @@
       focused = false; link.classList.remove('is-active'); if (active === link) active = null;
       setStatus(null); figure.classList.remove('brain-has-active'); updateMotion();
     });
-    return { link, text, tsp, dot, width, index, base: 0, gapAfter: 0 };
+    return { link, text, tsp, baseline, dot, width, index, base: 0, gapAfter: 0, reverse: null, turn: null };
   }
 
   function build() {
@@ -152,22 +143,17 @@
       const length = guide.getTotalLength();
       const closed = guide.dataset.closed === 'true';
       const small = length < 85;
-      const motionID = 'gm-brain-motion-' + key;
-      const d = guide.getAttribute('d');
-      const reversedID = motionID + '-reverse';
-      const reversed = reversePath(d);
-      defs.append(create('path', { id: motionID, d: closed ? repeatedPath(d) : d }));
-      defs.append(create('path', { id: reversedID, d: closed ? repeatedPath(reversed) : reversed }));
-      const widths = list.map(item => measuringText(item.label, small));
+      const monogram = !closed;
+      const widths = list.map(item => measuringText(item.label, { small, monogram }));
       const total = widths.reduce((a, b) => a + b, 0);
-      // Genuine arc-length layout. Short service names and independent dots
-      // leave at least 9 SVG units between words, including the loop seam.
-      const minGap = small ? 4 : 9;
+      // Reserve each word's full width including 10% letter spacing and
+      // space for the enlarged hover state. Short labels keep the shape legible.
+      const minGap = small ? 5 : 11;
       const scale = total + minGap * list.length > length
         ? Math.min(1, Math.max(0.65, (length - minGap * list.length) / total)) : 1;
       const scaled = widths.map(w => w * scale);
       const gap = Math.max(minGap, (length - scaled.reduce((a,b)=>a+b,0)) / list.length);
-      const track = { key, closed, length, small, motionID, reversedID, guide, items: [], phase: 0, gap, scale };
+      const track = { key, closed, length, small, monogram, guide, items: [], gap, scale };
       track.period = closed ? length : Math.max(length, scaled.reduce((a,b)=>a+b,0) + gap * list.length);
       let position = gap / 2;
       list.forEach((item, i) => {
@@ -183,40 +169,71 @@
       tracks.push(track);
     });
     figure.classList.add('is-enhanced');
-    pauseButton.hidden = false;
+    motionOption.hidden = false;
     render();
     updateMotion();
   }
 
+  function curveLabel(track, item, center) {
+    const at = v => track.guide.getPointAtLength(track.closed ? mod(v,track.length) : clamp(v,0,track.length));
+    const p = at(center);
+    // Average the tangent over a small neighborhood to avoid jagged turns.
+    const sample = Math.min(16, Math.max(7, item.width * .24));
+    const before = at(center - sample), after = at(center + sample);
+    const dx = after.x - before.x, dy = after.y - before.y;
+    const norm = Math.hypot(dx,dy) || 1;
+    const tx = dx/norm, ty = dy/norm;
+    if (item.reverse === null) item.reverse = tx < -.05 || (Math.abs(tx) < .05 && ty < 0);
+    // Maintain direction on verticals using hysteresis. Turn the baseline
+    // only when fully faded, rather than visibly flipping 180 degrees.
+    const wantsReverse = item.reverse ? tx < .38 : tx < -.38;
+    if (item.turn === null && wantsReverse !== item.reverse) {
+      item.turn = { start: elapsed, next: wantsReverse };
+    }
+    let turnOpacity = 1;
+    if (item.turn !== null) {
+      const phase = clamp((elapsed - item.turn.start) / 500, 0, 1);
+      if (phase >= .5) item.reverse = item.turn.next;
+      turnOpacity = Math.abs(1 - 2*phase);
+      if (phase >= 1) item.turn = null;
+    }
+    const direction = item.reverse ? -1 : 1;
+    const ux = tx * direction, uy = ty * direction;
+    const nx = -uy, ny = ux;
+    // Unclipped whole-word baseline; cap curvature so glyphs never fold
+    // into one another even when the original mark has an almost 90° corner.
+    const span = Math.max(14, item.width * .72 + 7);
+    const localBend = ((before.x + after.x)/2 - p.x)*nx + ((before.y + after.y)/2 - p.y)*ny;
+    const bend = clamp(localBend * (span/sample)**2, -span*.18, span*.18);
+    const xy = (x,y) => x.toFixed(2)+' '+y.toFixed(2);
+    item.baseline.setAttribute('d',
+      'M'+xy(p.x-ux*span+nx*bend,p.y-uy*span+ny*bend)+
+      ' Q'+xy(p.x-nx*bend,p.y-ny*bend)+' '+
+      xy(p.x+ux*span+nx*bend,p.y+uy*span+ny*bend));
+    return turnOpacity;
+  }
+
   function render() {
     tracks.forEach((t, j) => {
+      const at = v => t.guide.getPointAtLength(t.closed ? mod(v,t.length) : clamp(v,0,t.length));
       t.items.forEach((item) => {
         let center;
         let opacity = 1;
         if (t.small) {
           const available = Math.max(0, t.length - item.width - 4);
-          center = t.length / 2 + Math.sin(elapsed * 0.002 + j) * available * 0.25;
+          center = t.length / 2 + Math.sin(elapsed * 0.0014 + j) * available * 0.22;
         } else {
           center = mod(item.base + elapsed * speed / 1000 * (j % 2 ? -1 : 1), t.period);
           if (!t.closed) {
-            const edge = Math.min(center - item.width / 2, t.length - center - item.width / 2);
-            opacity = Math.max(0, Math.min(1, (edge + 8) / 8));
-            item.link.style.opacity = String(opacity);
-            item.link.style.pointerEvents = opacity > 0.65 ? '' : 'none';
+            // Entire words leave the invisible guides before fading.
+            const edge = Math.min(center - item.width/2, t.length - center - item.width/2);
+            opacity = clamp(edge/5,0,1);
           }
         }
-
-        // Keep words facing a readable direction even on the top, bottom and
-        // vertical portions of the exact traced outline.
-        const clamp = (v) => Math.max(0, Math.min(t.length, v));
-        const at = (v) => t.guide.getPointAtLength(t.closed ? mod(v,t.length) : clamp(v));
-        const p1 = at(center - 6), p2 = at(center + 6);
-        const dx = p2.x - p1.x, dy = p2.y - p1.y;
-        const reverse = dx < -1.25 || (Math.abs(dx) <= 1.25 && dy < 0);
-        setPath(item.tsp, reverse ? t.reversedID : t.motionID);
-        const logicalOffset = reverse ? t.length - center : center;
-        const offset = t.closed ? t.length + mod(logicalOffset,t.length) : logicalOffset;
-        item.tsp.setAttribute('startOffset', offset.toFixed(2));
+        opacity *= curveLabel(t,item,center);
+        if (document.activeElement === item.link || active === item.link) opacity = 1;
+        item.link.style.opacity = opacity.toFixed(3);
+        item.link.style.pointerEvents = opacity > .65 ? '' : 'none';
         if (item.dot) {
           const dotCenter = t.closed ? mod(center + item.width/2 + item.gapAfter/2, t.length) : center + item.width/2 + item.gapAfter/2;
           const d = at(dotCenter);
@@ -243,10 +260,7 @@
     raf = null; lastTime = null;
   }
   function updateMotion() {
-    const paused = manualPause;
-    pauseButton.setAttribute('aria-pressed', String(paused));
-    pauseButton.querySelector('span').textContent = paused ? 'Play motion' : 'Pause motion';
-    pauseButton.querySelector('i').className = 'fa-solid ' + (paused ? 'fa-play' : 'fa-pause');
+    motionPreference.checked = !manualPause;
     if (shouldRun() && raf === null) raf = requestAnimationFrame(frame);
     if (!shouldRun()) stopFrame();
   }
@@ -257,7 +271,7 @@
     if (!focused && active) { active.classList.remove('is-active'); active = null; figure.classList.remove('brain-has-active'); setStatus(null); }
     updateMotion();
   });
-  pauseButton.addEventListener('click', () => { manualPause = !manualPause; updateMotion(); });
+  motionPreference.addEventListener('change', () => { manualPause = !motionPreference.checked; updateMotion(); });
   reduced.addEventListener?.('change', (e) => { manualPause = e.matches; updateMotion(); });
   document.addEventListener('visibilitychange', updateMotion);
   if ('IntersectionObserver' in window) {

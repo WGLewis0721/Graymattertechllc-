@@ -11,7 +11,8 @@ class ServiceBrainTests(unittest.TestCase):
         for service in (ROOT/'services').glob('*.html'):
             self.assertIn(f'/services/{service.stem}',page)
             self.assertRegex(script,rf"'{re.escape(service.stem)}(?:#private-ai)?'")
-        self.assertIn('data-brain-pause',page)
+        self.assertNotIn('data-brain-pause',page)
+        self.assertIn('data-brain-motion',page)
         self.assertIn('prefers-reduced-motion: reduce',script)
         self.assertIn('pointerenter',script)
         self.assertIn('requestAnimationFrame',script)
@@ -21,7 +22,17 @@ class ServiceBrainTests(unittest.TestCase):
         self.assertIn("Gray matter is brain tissue",page)
         css=(ROOT/'css/style.css').read_text()
         self.assertIn("--brain-guide: transparent",css)
-        self.assertIn("calc(10.8px * var(--brain-font-scale, 1))",css)
+        self.assertIn("calc(11.4px * var(--brain-font-scale, 1))",css)
+        self.assertIn("letter-spacing: .1em",css)
+        self.assertIn("brain-monogram-text",css)
+        self.assertIn("curveLabel",script)
+        self.assertIn("startOffset: '50%'",script)
+        self.assertIn("item.turn.next",script)
+        for selector in ('data-hero-flow','data-flow-goal','data-flow-solution','data-flow-result'):
+            self.assertIn(selector,page)
+        main=(ROOT/'js/main.js').read_text()
+        self.assertIn('Private AI + Document Search',main)
+        self.assertIn('Custom Apps + Client Portal',main)
         self.assertIn("'dominant-baseline': 'central'",script)
 
 if __name__=='__main__': unittest.main()
