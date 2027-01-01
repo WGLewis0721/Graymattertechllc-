@@ -280,7 +280,7 @@
       '<div class="funnel-step-head">' +
         backButton('outcome', 'Choose a different goal') +
         stepLabel(2) +
-        '<h3 tabindex="-1" data-step-heading>Where We’d Start: ' + esc(outcome.title) + '</h3>' +
+        '<h3 tabindex="-1" data-step-heading>Recommended Starting Point: ' + esc(outcome.title) + '</h3>' +
         '<p>Pick the one that sounds like your business.</p>' +
       '</div>' +
       railOpen('starting points') +
@@ -357,7 +357,7 @@
     return '<div class="funnel-step" data-step="browse">' +
       '<div class="funnel-step-head">' +
         backButton('outcome', 'Back to the menu') +
-        '<h3 tabindex="-1" data-step-heading>I Know What I Need</h3>' +
+        '<h3 tabindex="-1" data-step-heading>Choose a Service</h3>' +
         '<p>Every standard starting point, grouped by what it does for your business.</p>' +
         '<div class="browse-search">' +
           '<label for="funnel-search">Search starting points</label>' +
@@ -410,8 +410,8 @@
     return '<div class="funnel-step" data-step="questions">' +
       '<div class="funnel-step-head">' +
         backButton('outcome', 'Back to the menu') +
-        '<h3 tabindex="-1" data-step-heading>Recommend It for Me</h3>' +
-        '<p>Three quick questions. We’ll name one place to start and tell you why.</p>' +
+        '<h3 tabindex="-1" data-step-heading>Get a Recommendation</h3>' +
+        '<p>Three quick questions identify a recommended starting point and explain why.</p>' +
       '</div>' +
       F.questions.map(function (q) {
         return '<fieldset class="funnel-q">' +
@@ -427,7 +427,7 @@
         '</fieldset>';
       }).join('') +
       '<div class="funnel-actions">' +
-        '<button type="button" class="btn btn-primary" data-see-reco>Show My Recommendation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>' +
+        '<button type="button" class="btn btn-primary" data-see-reco>Show Recommendation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>' +
         '<button type="button" class="btn btn-outline" data-go="outcome">Choose It Myself</button>' +
       '</div>' +
     '</div>';
@@ -438,8 +438,8 @@
     if (!plan) { state.step = 'questions'; return renderQuestions(); }
     return '<div class="funnel-step" data-step="recommendation">' +
       '<div class="funnel-step-head">' +
-        backButton('questions', 'Change my answers') +
-        '<h3 tabindex="-1" data-step-heading>We recommend: ' + esc(plan.name) + '</h3>' +
+        backButton('questions', 'Change answers') +
+        '<h3 tabindex="-1" data-step-heading>Recommended: ' + esc(plan.name) + '</h3>' +
         '<p class="reco-because">This fits because ' + esc(state.why) + '</p>' +
       '</div>' +
       '<div class="reco-single">' + planCard(plan, { wide: true }) + '</div>' +
@@ -459,10 +459,10 @@
     const back = plan ? (F.optionsFor(plan.id).length ? 'customize' : 'plans') : 'outcome';
     return '<div class="funnel-step" data-step="send">' +
       '<div class="funnel-step-head">' +
-        backButton(back, plan ? 'Change my plan' : 'Build a plan instead') +
+        backButton(back, plan ? 'Change plan' : 'Build a plan instead') +
         (plan ? stepLabel(4) : '') +
-        '<h3 tabindex="-1" data-step-heading>' + (plan ? 'Where Should I Send Your Quote?' : 'Tell Me What You Need') + '</h3>' +
-        '<p>I reply with the scope, price, and timeline in writing. Nothing starts until you approve them.</p>' +
+        '<h3 tabindex="-1" data-step-heading>' + (plan ? 'Where Should the Quote Be Sent?' : 'Describe What You Need') + '</h3>' +
+        '<p>Gray Matter Digital Technology Solutions confirms scope, price and timeline in writing. Nothing starts until you approve them.</p>' +
       '</div>' +
     '</div>';
   }
@@ -513,11 +513,11 @@
     bar.hidden = !lanes;
     bar.innerHTML = !lanes ? '' :
       '<button type="button" class="funnel-bar-btn" data-go="questions">' +
-        '<i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Recommend It for Me</button>' +
+        '<i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Get a Recommendation</button>' +
       '<button type="button" class="funnel-bar-btn" data-go="browse">' +
-        '<i class="fa-solid fa-list" aria-hidden="true"></i> I Know What I Need</button>' +
+        '<i class="fa-solid fa-list" aria-hidden="true"></i> Choose a Service</button>' +
       (plan
-        ? '<button type="button" class="funnel-bar-btn is-start" data-go="send">Send My Plan: ' + esc(plan.name) +
+        ? '<button type="button" class="funnel-bar-btn is-start" data-go="send">Send Your Plan: ' + esc(plan.name) +
             ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>'
         : '');
   }
@@ -661,7 +661,7 @@
       state.options = [];
       state.why = result.why;
       goTo('recommendation');
-      announce('We recommend ' + result.plan.name + '.');
+      announce('Recommended: ' + result.plan.name + '.');
       return;
     }
 
