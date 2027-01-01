@@ -23,6 +23,8 @@
   const F = window.GM_FUNNEL;
   const description = form.querySelector('#description');
   const service = form.querySelector('#service');
+  const success = form.querySelector('#success');
+  let autoSuccess = '';
   let autoText = '';
   // A service named in the link was preselected by js/main.js, not by hand.
   const linkedService = service ? service.value : '';
@@ -52,6 +54,12 @@
     autoService = value;
   }
 
+  function fillOutcome(text) {
+    if (!success || (success.value && success.value !== autoSuccess)) return;
+    success.value = text;
+    autoSuccess = text;
+  }
+
   function clear(outcome) {
     mount.hidden = true;
     mount.innerHTML = '';
@@ -60,6 +68,7 @@
     set('plan_goal', outcome ? outcome.title : '');
     set('goal', outcome ? outcome.legacyGoal || outcome.id : '');
     fillDescription('');
+    fillOutcome('');
     if (autoService) fillService(linkedService);
   }
 
@@ -69,6 +78,7 @@
 
     const optionIds = (current.options || []).filter(function (id) { return F.allows(plan.id, id); });
     const answers = current.answers || {};
+    const quick = current.quick;
     const outcome = F.getOutcome(plan.goal);
     const money = F.pricing(plan.id, optionIds);
     const action = F.resolveAction(plan.id);
@@ -107,7 +117,7 @@
     set('plan_goal', outcome ? outcome.title : '');
     set('plan_starting_point', plan.name + ' (' + plan.serviceName + ')');
     set('plan_options', optionLabels.length ? optionLabels.join('; ') : 'None');
-    set('plan_answers', answerLines.length ? answerLines.join(' | ') : 'Guided questions not used');
+    set('plan_answers', [quick ? quick.sentence : '', ...answerLines].filter(Boolean).join(' | ') || 'Guided questions not used');
     set('plan_price', money.price.display +
       (money.price.status === 'approved' ? ' (published starting price)' : ' (not yet quoted)'));
     set('plan_timeline', money.timeline.display +
@@ -117,7 +127,8 @@
       : 'Send my plan and confirm scope, price, and timeline');
 
     fillService(plan.service);
-    fillDescription('I’d like to start with ' + plan.name +
+    fillOutcome(quick ? quick.outcome : '');
+    fillDescription((quick ? quick.sentence + '\n\n' : '') + 'I’d like to start with ' + plan.name +
       (optionLabels.length ? ', plus ' + optionLabels.join(', ') : '') + '.\n\n');
   }
 

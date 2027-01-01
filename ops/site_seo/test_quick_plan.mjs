@@ -1,0 +1,48 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+const root = new URL('../../', import.meta.url);
+const window = {};
+const env = vm.createContext({window,URLSearchParams});
+for (const file of ['js/funnel-data.js','js/quick-plan.js']) {
+  vm.runInContext(readFileSync(new URL(file,root),'utf8'), env);
+}
+const Q=window.GM_QUICK_PLAN,F=window.GM_FUNNEL;
+test('every business, service and outcome maps to a real package and compatible scope',()=>{
+  let total=0;
+  for(const b of Q.businesses)for(const s of Q.services)for(const o of s[3]) {
+    const q=Q.resolve(b[0],s[0],o[0]);
+    assert.ok(q, [b[0],s[0],o[0]].join('/'));
+    assert.equal(F.getPlan(q.plan).goal,q.goal);
+    assert.ok(q.options.every(id=>F.allows(q.plan,id)));
+    const route=new URL(Q.link(q),'https://example.test');
+    assert.equal(route.pathname,'/start-a-project');
+    assert.equal(route.hash,'#build-my-plan');
+    assert.equal(route.searchParams.get('step'),'customize');
+    assert.equal(route.searchParams.get('plan'),q.plan);
+    assert.equal(Q.fromParams(route.searchParams).sentence,q.sentence);
+    total++;
+  }
+  assert.ok(total>=400);
+});
+test('explicit online payment choice selects the published full platform upgrade',()=>{
+  const q=Q.resolve('detailers','booking','payments');
+  assert.equal(q.sentence,'I am a mobile detailer and I want online booking and quotes so that customers can book and pay online.');
+  assert.equal(F.pricing(q.plan,q.options).price.display,'Starting at $3,000');
+  assert.equal(F.pricing(Q.resolve('detailers','booking','book').plan,[]).price.display,'Starting at $1,500');
+});
+test('private AI is scoped as an assistant fit check, not an unapproved fixed price',()=>{
+  const q=Q.resolve('professional-services','private-ai','records');
+  assert.equal(q.plan,'custom-app');
+  assert.ok(q.options.includes('app-assistant'));
+  assert.equal(F.pricing(q.plan,q.options).price.status,'fit-check');
+});
+test('reject unknown and incompatible values from URLs',()=>{
+  assert.equal(Q.resolve('bad','booking','book'),null);
+  assert.equal(Q.resolve('detailers','backup','payments'),null);
+  assert.equal(Q.fromParams(new URLSearchParams('quick_business=detailers&quick_service=booking&quick_outcome=%3Cscript%3E')),null);
+  const p=new URLSearchParams('quick_business=bad&quick_service=backup&quick_outcome=invalid');
+  Q.writeParams(p,null);
+  assert.equal(p.toString(),'');
+});

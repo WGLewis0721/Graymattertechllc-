@@ -30,6 +30,7 @@
   if (!root || !window.GM_FUNNEL) return;
 
   const F = window.GM_FUNNEL;
+  const Q = window.GM_QUICK_PLAN;
   const stage = root.querySelector('[data-funnel-stage]');
   const bar = root.querySelector('[data-funnel-bar]');
   const sendPanel = root.querySelector('[data-funnel-send]');
@@ -76,7 +77,8 @@
     plan: null,
     options: [],
     answers: {},
-    why: ''
+    why: '',
+    quick: null
   };
 
   function enabledOptions() {
@@ -87,7 +89,7 @@
   /* The send step's form listens in js/plan-intake.js. */
   function publish() {
     F.current = {
-      plan: state.plan, options: enabledOptions(), answers: state.answers, goal: state.goal, next: next
+      plan: state.plan, options: enabledOptions(), answers: state.answers, goal: state.goal, next: next, quick: state.quick
     };
     document.dispatchEvent(new CustomEvent('gm:plan', { detail: F.current }));
   }
@@ -97,7 +99,7 @@
     try {
       window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
         step: state.step, goal: state.goal, plan: state.plan,
-        options: state.options, answers: state.answers, why: state.why
+        options: state.options, answers: state.answers, why: state.why, quick: state.quick
       }));
     } catch (err) { /* private mode: the funnel still works, it just forgets */ }
   }
@@ -122,6 +124,7 @@
       : [];
     state.answers = (data.answers && typeof data.answers === 'object') ? data.answers : {};
     state.why = typeof data.why === 'string' ? data.why : '';
+    state.quick = Q && data.quick ? Q.resolve(data.quick.businessId, data.quick.serviceId, data.quick.outcomeId) : null;
     const steps = ['outcome', 'plans', 'customize', 'browse', 'questions', 'recommendation', 'send'];
     state.step = steps.indexOf(data.step) > -1 ? data.step : 'outcome';
     if (state.step === 'plans' && !state.goal) state.step = 'outcome';
@@ -153,6 +156,7 @@
     if (answerKeys.length) {
       params.set('ans', answerKeys.map(function (k) { return k + ':' + state.answers[k]; }).join(','));
     }
+    if (Q) Q.writeParams(params, state.quick);
     const qs = params.toString();
     return window.location.pathname + (qs ? '?' + qs : '');
   }
@@ -178,6 +182,7 @@
       plan: params.get('plan'),
       options: (params.get('opts') || '').split(',').filter(Boolean),
       answers: answers,
+      quick: Q ? Q.fromParams(params) : null,
       why: ''
     });
   }
@@ -478,7 +483,13 @@
     else if (state.step === 'recommendation') html = renderRecommendation();
     else html = renderOutcomes();
 
-    stage.innerHTML = html;
+    const quickParams = new URLSearchParams();
+    if (Q) Q.writeParams(quickParams, state.quick);
+    const request = state.quick
+      ? '<p class="quick-plan-request"><strong>What you want:</strong> ' + esc(state.quick.sentence) +
+        ' <a href="/?' + esc(quickParams.toString()) + '#quick-plan-title">Change your choices</a></p>'
+      : '';
+    stage.innerHTML = request + html;
     stage.querySelectorAll('[data-rail]').forEach(mountRail);
     if (intakeIntro) intakeIntro.hidden = state.step === 'send';
     if (sendPanel) {
@@ -638,7 +649,7 @@
     const intakeMode = event.target.closest('[data-intake-mode]');
     if (intakeMode && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && event.button === 0) {
       event.preventDefault();
-      state.goal = null; state.plan = null; state.options = []; state.answers = {}; state.why = '';
+      state.goal = null; state.plan = null; state.options = []; state.answers = {}; state.why = ''; state.quick = null;
       next = 'review';
       goTo(intakeMode.dataset.intakeMode === 'send' ? 'send' : 'outcome');
       return;
@@ -703,6 +714,7 @@
       state.goal = null;
       state.plan = null;
       state.options = [];
+      state.quick = null;
     }
     render();
     save();
