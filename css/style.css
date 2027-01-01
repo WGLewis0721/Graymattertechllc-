@@ -1299,3 +1299,41 @@ details.faq-item[open] .faq-question i { transform: rotate(45deg); }
 @media(max-width: 600px) {
   .home-hero-brain h1.hero-flip { font-size: min(2.2rem,7.9vw); line-height: 1.18; }
 }
+
+/* The visitor describes a goal in their own words, then sees one plan. */
+.quick-plan-wrap { margin-top: clamp(1.7rem,4vw,3rem); }
+.quick-plan[hidden] { display:none; }
+.quick-plan { max-width: 1080px; margin-inline: auto; padding: clamp(1.15rem,3vw,2rem); border: 1px solid var(--gm-line); border-radius: var(--gm-radius-panel); background: rgba(255,255,255,.86); text-align:center; }
+.quick-plan h2 { font-size: clamp(1.2rem,2vw,1.55rem); margin: 0 0 1rem; font-weight: 750; }
+.quick-plan-sentence { display:grid; gap:.95rem; grid-template-columns: 1fr 1fr 1.45fr; align-items:start; text-align:left; }
+.quick-plan-clause { display:grid; gap:.35rem; min-width:0; font-family: Manrope,Inter,sans-serif; font-weight:750; font-size: clamp(1rem,1.5vw,1.25rem); }
+.quick-plan-clause select { width:100%; min-width:0; max-width:100%; font: 600 1rem/1.35 Inter,Arial,sans-serif; color:var(--gm-ink); padding:.85rem .7rem; min-height:52px; border:1px solid #A6A6A8; border-radius:var(--gm-radius-control); background:var(--gm-paper); text-overflow:ellipsis; cursor:pointer; }
+.quick-plan-clause select:disabled { opacity:.64; cursor:default; }
+.quick-plan-clause select:focus-visible,.quick-plan-cta:focus-visible { outline:3px solid #795A25; outline-offset:4px; }
+.quick-plan-cta { position:relative; isolation:isolate; overflow:hidden; display:grid; place-items:center; width:min(100%,19rem); min-height:54px; margin:1.2rem auto 0; padding:.8rem .6rem; border:1px solid #B49A65; border-radius:var(--gm-radius-control); background:linear-gradient(110deg,#D3BB85 0%,#F2E4C5 35%,#D3BB85 65%,#C5AA72 100%); background-size:240% 100%; color:var(--gm-ink); font:750 1.05rem/1.35 Manrope,Inter,sans-serif; cursor:pointer; animation:quick-plan-glow 4s linear infinite; }
+.quick-plan-cta span { grid-area:1/1; transition: opacity .16s ease, transform .16s ease; }
+.quick-plan-cta [data-quick-hover] { opacity:0; transform:translateY(5px); }
+.quick-plan-cta:not(:disabled):is(:hover,:focus-visible) [data-quick-default] { opacity:0; transform:translateY(-5px); }
+.quick-plan-cta:not(:disabled):is(:hover,:focus-visible) [data-quick-hover] { opacity:1; transform:translateY(0); }
+.quick-plan-cta:disabled:not([data-loading]) { background:#E5E5E7; border-color:var(--gm-line); color:#545458; cursor:default; animation:none; }
+.quick-plan-cta[data-loading] { cursor:progress; animation-duration:1s; }
+.quick-plan-status { font-size:.8rem; min-height:1.25em; margin:.5rem 0 0; }
+.quick-plan-request { border-left:3px solid var(--gm-gold); padding:.8rem 1rem; margin:0 0 1.2rem; background:var(--gm-paper); color:var(--gm-ink); border-radius:8px; overflow-wrap:anywhere; }
+.quick-plan-request a { display:inline-block; text-decoration:underline; font-weight:600; margin-left:.35rem; }
+@keyframes quick-plan-glow { to { background-position:-240% 0; } }
+@media (max-width:767px) {
+  .quick-plan-sentence { grid-template-columns:minmax(0,1fr); gap:.75rem; }
+  .quick-plan-clause { font-size:1.12rem; }
+  .quick-plan { padding:1rem; border-radius:20px; }
+  .quick-plan-cta { width:100%; }
+}
+@media (prefers-reduced-motion:reduce) { .quick-plan-cta { animation:none!important; } .quick-plan-cta span { transition:none; } }
+/* Keep the native, keyboard-accessible picker, with a wrapping display of
+   its selection in the sentence so long outcomes never truncate. */
+.quick-plan-field { display:flex; align-items:center; position:relative; min-height:54px; min-width:0; border-radius:var(--gm-radius-control); border:1px solid #A6A6A8; background:var(--gm-paper); padding:.75rem 2rem .75rem .8rem; }
+.quick-plan-value { font:600 1rem/1.35 Inter,Arial,sans-serif; overflow-wrap:anywhere; }
+.quick-plan-field::after { content:""; position:absolute; border-right:2px solid currentColor; border-bottom:2px solid currentColor; width:8px; height:8px; right:1rem; top:calc(50% - 6px); transform:rotate(45deg); pointer-events:none; }
+.quick-plan-field select { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.quick-plan-field[data-disabled="true"] { opacity:.62; }
+.quick-plan-field:focus-within { outline:3px solid #795A25; outline-offset:3px; }
+.quick-plan-field:not([data-disabled="true"]):hover { border-color:#795A25; }

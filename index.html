@@ -369,7 +369,19 @@
         </figcaption>
       </figure>
     </div>
-    <div class="container"><ul class="chip-row" role="list" aria-label="Businesses served"><li><a href="/industries/barbers-salons">Barbers and salons</a></li><li><a href="/industries/detailers">Detailers</a></li><li><a href="/industries/contractors">Contractors</a></li><li><a href="/industries/cleaning-services">Cleaning services</a></li><li><a href="/industries/food-trucks">Food trucks</a></li><li><a href="/industries/churches-nonprofits">Churches and nonprofits</a></li><li><a href="/industries/real-estate">Real estate</a></li><li><a href="/industries/professional-services">Professional services</a></li><li><a href="/industries/appointment-businesses">Appointment businesses</a></li><li><a href="/industries/entrepreneurs">New businesses</a></li></ul></div>
+    <div class="container quick-plan-wrap">
+      <form class="quick-plan" data-quick-plan hidden aria-labelledby="quick-plan-title">
+        <h2 id="quick-plan-title">What do you want to accomplish?</h2>
+        <div class="quick-plan-sentence">
+          <label class="quick-plan-clause"><span>I run</span><span class="quick-plan-field"><span class="quick-plan-value" aria-hidden="true">Choose your industry…</span><select name="quick_business" required aria-label="Your type of business"><option value="">Choose your business…</option></select></span></label>
+          <label class="quick-plan-clause"><span>and I want</span><span class="quick-plan-field"><span class="quick-plan-value" aria-hidden="true">Choose a service…</span><select name="quick_service" required disabled aria-label="The service you want"><option value="">Choose a service…</option></select></span></label>
+          <label class="quick-plan-clause"><span>so that</span><span class="quick-plan-field"><span class="quick-plan-value" aria-hidden="true">Choose your outcome…</span><select name="quick_outcome" required disabled aria-label="The result you want"><option value="">Choose your outcome…</option></select></span></label>
+        </div>
+        <button class="quick-plan-cta" type="submit" disabled aria-label="Let’s work — build your plan"><span data-quick-default>Let’s work →</span><span data-quick-hover aria-hidden="true">Let’s work →</span></button>
+        <p class="quick-plan-status" data-quick-status role="status" aria-live="polite"></p>
+      </form>
+      <noscript><div class="container"><ul class="chip-row" role="list" aria-label="Businesses served"><li><a href="/industries/barbers-salons">Barbers and salons</a></li><li><a href="/industries/detailers">Detailers</a></li><li><a href="/industries/contractors">Contractors</a></li><li><a href="/industries/cleaning-services">Cleaning services</a></li><li><a href="/industries/food-trucks">Food trucks</a></li><li><a href="/industries/churches-nonprofits">Churches and nonprofits</a></li><li><a href="/industries/real-estate">Real estate</a></li><li><a href="/industries/professional-services">Professional services</a></li><li><a href="/industries/appointment-businesses">Appointment businesses</a></li><li><a href="/industries/entrepreneurs">New businesses</a></li></ul></div><p class="text-center"><a class="btn btn-primary" href="/start-a-project?step=outcome#build-my-plan">Build a plan →</a></p></noscript>
+    </div>
   </section>
 
   <section class="section-pad section-white" aria-labelledby="paths-title">
@@ -582,6 +594,8 @@
   </div>
   <script src="js/data.js"></script>
   <script src="js/service-brain.js" defer></script>
+  <script src="js/funnel-data.js" defer></script>
+  <script src="js/quick-plan.js" defer></script>
   <script src="js/main.js"></script>
 </body>
 </html>
