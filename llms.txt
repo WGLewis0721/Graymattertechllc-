@@ -9,6 +9,11 @@
 - [Google Business Profile](https://share.google/yEAIrmzuSNhW6NefV)
 - [Facebook](https://www.facebook.com/graymattertechops)
 
+## Build a technology plan
+- [Guided industry, service and outcome selector](https://graymatterdigitalsolutions.com/#quick-plan-title): select an industry, the service wanted and desired business outcome. Relevant service choices are suggested, and the existing package builder opens with the chosen goal, starting point and explicit compatible options already filled in. The visitor can review or change selections before submitting an inquiry. No payment is collected by this selector.
+- [Package builder](https://graymatterdigitalsolutions.com/start-a-project): review included scope, compatible optional additions, published starting prices where available, and indicative timelines or written-quote requirements.
+- The selector covers personal, home and auto services; construction and trades; retail and e-commerce; food and hospitality; professional services; healthcare and wellness; real estate; manufacturing, wholesale and logistics; education; churches and nonprofits; public-sector organizations; and other businesses or organizations.
+
 ## Technology partnership for growing companies
 - [Technology partnership overview](https://graymatterdigitalsolutions.com/#technology-partnership): invest in people and technology; technology expertise for owners, new CEOs and leadership succession.
 - [Technology services for growing businesses](https://graymatterdigitalsolutions.com/services#mid-market-technology): multi-site integration, branch expansion systems, commercial infrastructure, workflow automation, and an assessment of whether private or local AI and document search are suitable.

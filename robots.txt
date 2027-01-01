@@ -1,4 +1,5 @@
-# Public business pages and resources remain crawlable.
+# Public business pages, the guided package builder and resources remain crawlable.
+# Plan selection query parameters use canonical page URLs; do not block crawlers from reading canonical tags.
 # Explicitly permit the search crawler used by ChatGPT; training-crawler policy is unchanged.
 User-agent: OAI-SearchBot
 Allow: /
