@@ -792,30 +792,30 @@
       id: 'starter',
       tier: 'Starter',
       name: 'Essential Site',
-      price: 'From $750',
+      price: '$199',
       forWho: 'I need a professional website.',
       outcome: 'Customers can find you, understand what you do, and get in touch.',
-      features: ['Up to 3 pages', 'Mobile-friendly design', 'Contact form', 'Social links', 'Basic search setup', 'Delivered in 7–10 business days'],
+      features: ['One page', 'Mobile-friendly design', 'Contact form', 'Basic SEO', 'One revision', 'Target 2–3 business days'],
       featured: false
     },
     {
       id: 'business',
       tier: 'Business',
       name: 'Business Site',
-      price: 'From $1,500',
+      price: '$349',
       forWho: 'I want customers to contact or book me.',
       outcome: 'Customers can browse services, see pricing, and book without calling.',
-      features: ['Up to 5 customized pages', 'Online booking', 'Inquiry form', 'Services and pricing', 'Photo gallery', 'Search and analytics setup', 'Delivered in 2–3 weeks'],
+      features: ['Up to 3 pages', 'One hosted booking or quote flow', 'Services and pricing', 'Basic SEO and analytics', 'One revision', 'Target 3–5 business days'],
       featured: true
     },
     {
       id: 'growth',
       tier: 'Growth',
-      name: 'Full Platform',
-      price: 'From $3,000',
+      name: 'Book & Get Paid',
+      price: '$499',
       forWho: 'I want my website connected to how my business runs.',
       outcome: 'The website feeds the rest of your business instead of sitting beside it.',
-      features: ['Up to 8 pages', 'Booking and payments', 'Defined e-commerce or digital-product scope', 'One core automation integration', 'Lead capture', 'Analytics and conversion tracking', 'Delivered in 4–6 weeks'],
+      features: ['Up to 4 pages', 'One hosted booking or order flow', 'One payment link or single-product checkout', 'Basic confirmation and analytics', 'One revision', 'Target 5–7 business days'],
       featured: false
     }
   ];

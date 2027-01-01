@@ -16,6 +16,8 @@ test('every business, service and outcome maps to a real package and compatible 
     assert.ok(q, [b[0],s[0],o[0]].join('/'));
     assert.equal(F.getPlan(q.plan).goal,q.goal);
     assert.ok(q.options.every(id=>F.allows(q.plan,id)));
+    const price=F.pricing(q.plan,q.options).price.display;
+    for(const match of price.matchAll(/\$([\d,]+)/g)) assert.ok(Number(match[1].replaceAll(',',''))<=500,price);
     const route=new URL(Q.link(q),'https://example.test');
     assert.equal(route.pathname,'/start-a-project');
     assert.equal(route.hash,'#build-my-plan');
@@ -29,14 +31,15 @@ test('every business, service and outcome maps to a real package and compatible 
 test('explicit online payment choice selects the published full platform upgrade',()=>{
   const q=Q.resolve('local-services','booking','payments');
   assert.equal(q.sentence,'I run a personal, home or auto service business and I want online booking and quotes so that customers can book and pay online.');
-  assert.equal(F.pricing(q.plan,q.options).price.display,'Starting at $3,000');
-  assert.equal(F.pricing(Q.resolve('local-services','booking','book').plan,[]).price.display,'Starting at $1,500');
+  assert.equal(F.pricing(q.plan,q.options).price.display,'$499 fixed scope');
+  assert.equal(F.pricing(Q.resolve('local-services','booking','book').plan,[]).price.display,'$349 fixed scope');
 });
 test('private AI is scoped as an assistant fit check, not an unapproved fixed price',()=>{
   const q=Q.resolve('professional-services','private-ai','records');
   assert.equal(q.plan,'custom-app');
   assert.ok(q.options.includes('app-assistant'));
   assert.equal(F.pricing(q.plan,q.options).price.status,'fit-check');
+  assert.equal(F.pricing(q.plan,q.options).price.display,'$499 scoped starter');
 });
 test('reject unknown and incompatible values from URLs',()=>{
   assert.equal(Q.resolve('bad','booking','book'),null);
