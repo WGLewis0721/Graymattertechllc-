@@ -34,6 +34,7 @@
   const bar = root.querySelector('[data-funnel-bar]');
   const sendPanel = root.querySelector('[data-funnel-send]');
   const live = root.querySelector('[data-funnel-live]');
+  const intakeIntro = root.querySelector('[data-intake-intro]');
   if (!stage) return;
 
   const STORAGE_KEY = 'gm-funnel-v1';
@@ -479,6 +480,7 @@
 
     stage.innerHTML = html;
     stage.querySelectorAll('[data-rail]').forEach(mountRail);
+    if (intakeIntro) intakeIntro.hidden = state.step === 'send';
     if (sendPanel) {
       sendPanel.hidden = state.step !== 'send';
       const requestType = sendPanel.querySelector('[name="request_type"]');
