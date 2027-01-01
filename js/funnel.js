@@ -635,6 +635,14 @@
   }
 
   root.addEventListener('click', function (event) {
+    const intakeMode = event.target.closest('[data-intake-mode]');
+    if (intakeMode && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && event.button === 0) {
+      event.preventDefault();
+      state.goal = null; state.plan = null; state.options = []; state.answers = {}; state.why = '';
+      next = 'review';
+      goTo(intakeMode.dataset.intakeMode === 'send' ? 'send' : 'outcome');
+      return;
+    }
     const goalBtn = event.target.closest('[data-goal]');
     if (goalBtn && root.contains(goalBtn)) { chooseGoal(goalBtn.dataset.goal); return; }
 

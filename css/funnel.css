@@ -12,7 +12,7 @@
 
 :root {
   --gm-nav-h: 82px;
-  --gm-sky: #EDF1F8;          /* light blue-grey supporting surface */
+  --gm-sky: #EFEFF0;          /* light blue-grey supporting surface */
   --gm-card-w: 86vw;
 }
 @media (max-width: 767px) { :root { --gm-nav-h: 74px; } }
@@ -34,9 +34,9 @@
 }
 .funnel-bar-btn i { font-size: 0.82rem; color: var(--gm-blue); }
 .funnel-bar-btn:hover { border-color: var(--gm-blue); }
-.funnel-bar-btn.is-start { background: var(--gm-blue); border-color: var(--gm-blue); color: var(--gm-white); }
+.funnel-bar-btn.is-start { background: var(--gm-gold); border-color: var(--gm-gold); color: var(--gm-ink); }
 .funnel-bar-btn.is-start i { color: var(--gm-white); }
-.funnel-bar-btn.is-start:hover { background: var(--gm-blue-dark); border-color: var(--gm-blue-dark); }
+.funnel-bar-btn.is-start:hover { background: #C5AA72; border-color: #C5AA72; }
 @media (min-width: 768px) { .funnel-bar-btn { flex: 0 0 auto; padding: 0.5rem 1.25rem; } }
 
 /* --- STEP 1: GOAL TILES --------------------------------------- */
@@ -141,12 +141,12 @@
   border-radius: var(--gm-radius-card); padding: 1.5rem 1.35rem;
   transition: border-color 0.2s ease-out, box-shadow 0.2s ease-out;
 }
-.menu-card:hover { border-color: rgba(47,100,214,0.4); box-shadow: var(--gm-shadow-raised); }
+.menu-card:hover { border-color: rgba(84,84,88,0.4); box-shadow: var(--gm-shadow-raised); }
 .menu-card h4 { font-family: 'Manrope', Arial, sans-serif; font-size: 1.12rem; font-weight: 700; line-height: 1.25; }
 .menu-card p { font-size: 0.9rem; line-height: 1.55; margin: 0; }
 .menu-icon {
   width: 48px; height: 48px; border-radius: var(--gm-radius-control);
-  background: rgba(47,100,214,0.1); display: flex; align-items: center; justify-content: center;
+  background: rgba(84,84,88,0.1); display: flex; align-items: center; justify-content: center;
 }
 .menu-icon i { font-size: 1.25rem; color: var(--gm-blue); }
 .menu-badge {
@@ -226,7 +226,7 @@
   position: relative; background: var(--gm-white); border: 1.5px solid var(--gm-line);
   border-radius: var(--gm-radius-card); padding: 0.35rem;
 }
-.switch-row:has(.switch[aria-checked="true"]) { border-color: var(--gm-blue); background: rgba(47,100,214,0.035); }
+.switch-row:has(.switch[aria-checked="true"]) { border-color: var(--gm-blue); background: rgba(84,84,88,0.035); }
 .switch {
   display: flex; align-items: flex-start; gap: 0.9rem; width: 100%;
   min-height: 56px; padding: 0.85rem 0.95rem; text-align: left;
@@ -241,7 +241,7 @@
 .switch-thumb {
   position: absolute; top: 3px; left: 3px; width: 22px; height: 22px;
   background: var(--gm-white); border-radius: 50%;
-  box-shadow: 0 1px 3px rgba(21,34,56,0.3);
+  box-shadow: 0 1px 3px rgba(37,37,39,0.3);
   transition: transform 0.2s ease-out;
 }
 .switch[aria-checked="true"] .switch-track { background: var(--gm-blue); }
