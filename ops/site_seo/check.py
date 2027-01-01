@@ -16,6 +16,12 @@ ROOT = Path(__file__).resolve().parents[2]
 ORIGIN = "https://graymatterdigitalsolutions.com"
 NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 PROBE = "/seo-release-page-does-not-exist"
+# Set only when public page content, structured data, or links change materially.
+LAST_MODIFIED = {
+    "index.html": "2027-01-01",
+    "services.html": "2027-01-01",
+    "start-a-project.html": "2027-01-01",
+}
 
 
 def page_route(source):
@@ -77,8 +83,9 @@ class Page(HTMLParser):
 
 
 def render_sitemap(sources):
-    entries = "".join(f"  <url><loc>{escape(ORIGIN + page_route(source))}</loc></url>\n"
-                      for source in sources)
+    entries = "".join(f"  <url><loc>{escape(ORIGIN + page_route(source))}</loc>"
+                      + (f"<lastmod>{LAST_MODIFIED[source]}</lastmod>" if source in LAST_MODIFIED else "")
+                      + "</url>\n" for source in sources)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="{NS}">\n{entries}</urlset>\n'
 
 
@@ -134,8 +141,9 @@ def check_robots(content, indexed):
         errors.append("robots.txt does not advertise the canonical sitemap")
     for source in indexed:
         url = ORIGIN + page_route(source)
-        if not parser.can_fetch("Googlebot", url):
-            errors.append(f"robots.txt blocks {url}")
+        for agent in ("Googlebot", "bingbot", "OAI-SearchBot"):
+            if not parser.can_fetch(agent, url):
+                errors.append(f"robots.txt blocks {agent} from {url}")
     return errors
 
 
