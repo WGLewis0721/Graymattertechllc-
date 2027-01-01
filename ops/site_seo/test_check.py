@@ -24,6 +24,21 @@ class SiteSeoTest(unittest.TestCase):
         self.assertIn("<loc>https://graymatterdigitalsolutions.com/start-a-project</loc><lastmod>2027-01-01</lastmod>", xml)
         self.assertIn("<loc>https://graymatterdigitalsolutions.com/about</loc></url>", xml)
 
+    def test_article_metadata_matches_visible_content(self):
+        url = "https://graymatterdigitalsolutions.com/articles/example"
+        page = Page(f'<title>Example search title</title><h1>Example article</h1>'
+                    f'<link rel="canonical" href="{url}">'
+                    '<meta name="description" content="A useful example">'
+                    f'<meta property="og:url" content="{url}">'
+                    '<meta name="twitter:description" content="A useful example">'
+                    '<meta property="article:modified_time" content="2027-01-01">'
+                    '<script type="application/ld+json">{"@type":"BlogPosting","headline":"Example article",'
+                    '"description":"A useful example","datePublished":"2026-12-25","dateModified":"2027-01-01",'
+                    f'"mainEntityOfPage":"{url}"' + '}</script>')
+        self.assertEqual(check_page(page, url, "index"), [])
+        page.h1_text = "Different article"
+        self.assertIn("BlogPosting headline must match the visible H1", check_page(page, url, "index"))
+
     def test_broken_fixture(self):
         page = Page('<title>Services</title><h1>Services</h1><meta name="robots" content="noindex">'
                     '<script type="application/ld+json">{invalid}</script>')
