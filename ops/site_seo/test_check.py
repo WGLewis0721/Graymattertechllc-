@@ -1,6 +1,7 @@
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from check import Page, check_links, check_page, page_route, render_sitemap
 
@@ -15,6 +16,13 @@ class SiteSeoTest(unittest.TestCase):
         self.assertEqual(check_page(page, expected, "index"), [])
         self.assertIn(f"<loc>{expected}</loc>", render_sitemap(["services.html"]))
         self.assertEqual(page_route("publisher/index.html"), "/publisher/")
+
+    def test_material_update_dates(self):
+        with patch("check.LAST_MODIFIED", {"index.html": "2026-12-30", "services.html": "2026-12-31", "start-a-project.html": "2027-01-01"}):
+            xml = render_sitemap(["index.html", "services.html", "start-a-project.html", "about.html"])
+        self.assertEqual(xml.count("<lastmod>"), 3)
+        self.assertIn("<loc>https://graymatterdigitalsolutions.com/start-a-project</loc><lastmod>2027-01-01</lastmod>", xml)
+        self.assertIn("<loc>https://graymatterdigitalsolutions.com/about</loc></url>", xml)
 
     def test_broken_fixture(self):
         page = Page('<title>Services</title><h1>Services</h1><meta name="robots" content="noindex">'
