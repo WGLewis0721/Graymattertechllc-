@@ -1,3 +1,8 @@
+# Public business pages and resources remain crawlable.
+# Explicitly permit the search crawler used by ChatGPT; training-crawler policy is unchanged.
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: *
 Allow: /
 
