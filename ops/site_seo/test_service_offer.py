@@ -18,7 +18,7 @@ class ServiceOfferTests(unittest.TestCase):
             self.assertIn('consultation=1&amp;step=send',section)
     def test_pricing_and_inactive_offer(self):
         source=(ROOT/'pricing.html').read_text()
-        for amount in ('$199','$349','$499','$99','$79','50%','within 30 days'):
+        for amount in ('$199','$349','$499','$99','$50','$500','$229','$449','50%','within 30 days'):
             self.assertIn(amount,source)
         self.assertIn('id="custom-work"',source)
         self.assertIn('noindex, nofollow',(ROOT/'adopt-a-website.html').read_text())
