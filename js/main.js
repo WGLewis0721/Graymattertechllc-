@@ -726,9 +726,10 @@ function gmEscape(str) {
   // Configurator selections arrive as ?wants=book,quote — turn them back into
   // a sentence the visitor can edit rather than a code they'd have to decode.
   const description = form.querySelector('#description');
-  const pkg = (D.packages || []).find(x => x.id === params.get('package'));
+  const legacyPackage = { starter: 'online-presence', business: 'customer-actions', growth: 'business-complete' }[params.get('package')];
+  const pkg = legacyPackage && window.GM_FUNNEL && window.GM_FUNNEL.getPlan(legacyPackage);
   if (pkg && description && !description.value) {
-    description.value = 'From the website: I\u2019m interested in the ' + pkg.name + ' (' + pkg.price.toLowerCase() + ').\n\n';
+    description.value = 'From the website: I\u2019m interested in the ' + pkg.name + ' (' + pkg.price.display + ').\n\n';
   }
 
   const wants = params.get('wants');

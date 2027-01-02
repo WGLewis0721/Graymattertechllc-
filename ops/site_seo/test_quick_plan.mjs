@@ -69,3 +69,25 @@ test('homepage HTML mirrors the current industry choices and sitemap uses canoni
   assert.match(robots,/User-agent: OAI-SearchBot\s+Allow: \//);
   assert.match(robots,/Sitemap: https:\/\/graymatterdigitalsolutions\.com\/sitemap\.xml/);
 });
+
+test('published packages and legacy links use the canonical pricing catalog',()=>{
+  const expected = {
+    'solo-starter':[99,4],'solo-standard':[199,5],'solo-complete':[299,6],
+    'online-presence':[199,5],'customer-actions':[349,7],'business-complete':[499,10],
+    'organization-starter':[299,6],'organization-standard':[399,8],'organization-complete':[499,10],
+    'technology-partner':[99,2],'partner-business':[229,5],'partner-organization':[449,10],
+    'work-ticket':[50,1],'work-spike':[100,2],'work-story':[100,2],
+    'work-feature':[200,4],'work-epic':[350,7],'work-project':[500,10]
+  };
+  for(const [id,[amount,credits]] of Object.entries(expected)){
+    const plan=F.getPlan(id);
+    assert.equal(plan.amount,amount,id); assert.equal(plan.credits,credits,id);
+    assert.equal(F.resolveAction(id).kind,'inquiry',id);
+  }
+  for (const id of ['online-presence','customer-actions','business-complete','solo-standard','solo-complete']){
+    assert.ok(!F.allows(id,'web-booking')); assert.ok(!F.allows(id,'web-payments'));
+  }
+  const faq=readFileSync(new URL('services/business-websites.html',root),'utf8');
+  assert.equal([...faq.matchAll(/Every commercial website package includes one compatible hosted booking flow and one hosted payment or deposit link when relevant/g)].length,2);
+  assert.ok(!faq.includes('Business Complete adds one hosted payment link'));
+});

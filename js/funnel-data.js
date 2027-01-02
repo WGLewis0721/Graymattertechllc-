@@ -194,60 +194,29 @@
     },
 
     /* --- website options ---------------------------------------- */
-    'web-booking': {
-      label: 'Let Customers Book Online',
-      detail: 'Customers pick a time themselves instead of calling or messaging you.',
-      guide: 'Recommended for appointment businesses',
-      upgrade: {
-        rank: 2,
-        price: { display: '$349 fixed scope', status: 'approved' },
-        timeline: { display: 'Target 3–5 business days', status: 'approved' },
-        includes: ['Up to 3 pages', 'One hosted booking or quote-request flow', 'Basic SEO and analytics, one revision'],
-        why: 'One hosted booking or quote-request flow fits the $349 Business Site.'
-      }
-    },
-    'web-payments': {
-      label: 'Take Payments Online',
-      detail: 'Customers pay you from the website instead of chasing an invoice.',
-      upgrade: {
-        rank: 3,
-        price: { display: '$499 fixed scope', status: 'approved' },
-        timeline: { display: 'Target 5–7 business days', status: 'approved' },
-        includes: ['Up to 4 pages', 'One hosted booking or order flow', 'One hosted payment link, basic confirmation and analytics'],
-        why: 'One hosted payment link fits the $499 Book & Get Paid package.'
-      }
-    },
-    'web-store': {
-      label: 'Sell Products Online',
-      detail: 'One hosted checkout for a single product; custom stores are not included.',
-      upgrade: {
-        rank: 3,
-        price: { display: '$499 fixed scope', status: 'approved' },
-        timeline: { display: 'Target 5–7 business days', status: 'approved' },
-        includes: ['Up to 4 pages', 'One hosted order flow or single-product checkout', 'One hosted payment link, basic confirmation and analytics'],
-        why: 'A single-product hosted checkout fits the $499 Book & Get Paid package; a full custom store is not included.'
-      }
-    },
+    'web-booking': {label:'Booking included',detail:'One compatible hosted booking flow included when relevant.'},
+    'web-payments': {label:'Payment collection included',detail:'One compatible hosted payment/deposit link included when relevant.'},
+    'web-store': {label:'Discuss a custom store',detail:'Complex stores are scoped separately.'},
     'web-copy': {
       label: 'Website Copywriting',
       detail: 'One page of customer-focused copy using your business facts.',
-      priceNote: 'Separate optional service: $99 for one page of copy'
+      priceNote: 'Separate optional Story: $100 / 2 work credits'
     },
     'web-google': {
       label: 'Improve Google Visibility',
       detail: 'One small site: titles, descriptions, sitemap and Search Console setup.',
-      priceNote: 'Separate optional service: $149 for focused SEO'
+      priceNote: 'Separate optional Feature: $200 / 4 work credits'
     },
     'web-email-marketing': {
       label: 'Stay in Touch by Email',
       detail: 'One welcome email and opt-in form using your existing platform.',
-      priceNote: 'Separate optional service: $149 for one opt-in and welcome email'
+      priceNote: 'Separate optional Story: $100 / 2 work credits'
     },
     'web-care': {
       label: 'Keep It Updated Every Month',
-      detail: 'One site: basic uptime check and up to 30 minutes of minor edits per month.',
+      detail: 'Approve and prioritize ongoing website work within the agreed credit allowance.',
       guide: 'Optional ongoing protection',
-      priceNote: 'Optional ongoing care: $49/month, up to 30 minutes of edits'
+      priceNote: 'Optional work-credit membership from $99/month'
     },
 
     /* --- opportunity finder -------------------------------------- */
@@ -412,9 +381,7 @@
       service: 'business-websites',
       serviceName: 'Website Solutions',
       detailUrl: 'services/business-websites',
-      price: { display: '$199 fixed scope', status: 'approved' },
       timeline: { display: 'Target 2–3 business days', status: 'approved' },
-      includes: ['One mobile-friendly page', 'Contact form and basic SEO', 'One revision and handoff'],
       excludes: 'Booking and payment collection are standard when relevant; custom stores are separate.',
       options: ['web-booking', 'web-copy', 'web-google', 'web-care'],
       checkoutMode: 'fit-check',
@@ -430,9 +397,7 @@
       service: 'business-websites',
       serviceName: 'Website Solutions',
       detailUrl: 'services/business-websites',
-      price: { display: '$349 fixed scope', status: 'approved' },
       timeline: { display: 'Target 3–5 business days', status: 'approved' },
-      includes: ['Up to 3 pages', 'One hosted booking or quote-request flow', 'Basic SEO and analytics, one revision'],
       excludes: 'Booking and payment collection are standard where relevant; custom stores are excluded.',
       options: ['web-payments', 'web-store', 'web-email-marketing', 'web-copy', 'web-google', 'web-care'],
       checkoutMode: 'fit-check',
@@ -448,9 +413,7 @@
       service: 'business-opportunity-finder',
       serviceName: 'Business Opportunity Finder',
       detailUrl: 'services/business-opportunity-finder',
-      price: { display: '$149 scoped starter', status: 'fit-check' },
       timeline: FIT_TIME,
-      includes: ['One local target market', 'Up to 15 qualified public leads', 'Contact details where available; no outreach'],
       excludes: 'One defined starter engagement. Additional requested work is only considered as a separately approved phase; fees for external tools and hardware are separate.',
       options: ['opp-wider-area', 'opp-contracts', 'opp-recurring'],
       checkoutMode: 'fit-check'
@@ -466,9 +429,7 @@
       service: 'workflow-automation',
       serviceName: 'Workflow Automation',
       detailUrl: 'services/workflow-automation',
-      price: { display: '$249 scoped starter', status: 'fit-check' },
       timeline: FIT_TIME,
-      includes: ['One repeatable task', 'Up to two compatible existing tools', 'Test and handoff'],
       excludes: 'One defined starter engagement; other requests and software costs are separate.',
       options: ['flow-social-orders', 'flow-ai-command-center', 'flow-confirmations', 'flow-followups', 'flow-reviews', 'flow-records', 'flow-invoices'],
       checkoutMode: 'fit-check'
@@ -482,9 +443,7 @@
       service: 'ai-consulting',
       serviceName: 'AI Consulting',
       detailUrl: 'services/ai-consulting',
-      price: { display: '$149 scoped starter', status: 'fit-check' },
       timeline: FIT_TIME,
-      includes: ['One AI tool', 'One repeatable use case', 'Written instructions and walkthrough'],
       excludes: 'One defined starter engagement. Additional requested work is only considered as a separately approved phase; fees for external tools and hardware are separate.',
       options: ['ai-forms', 'ai-receptionist', 'ai-command-center'],
       checkoutMode: 'fit-check'
@@ -498,9 +457,7 @@
       service: 'custom-apps-ai',
       serviceName: 'Custom Apps & AI',
       detailUrl: 'services/apps-and-ai',
-      price: { display: '$499 scoped starter', status: 'fit-check' },
       timeline: FIT_TIME,
-      includes: ['One small single-purpose calculator, form or prototype', 'Or local AI starter on compatible existing hardware with approved non-sensitive samples', 'Fit check and handoff; no custom production backend or sensitive records'],
       excludes: 'One defined starter engagement; other requests and software costs are separate.',
       options: ['app-booking', 'app-portal', 'app-payments', 'app-assistant'],
       checkoutMode: 'fit-check'
@@ -514,9 +471,7 @@
       service: 'process-documentation',
       serviceName: 'Process & Documentation Systems',
       detailUrl: 'services/process-documentation',
-      price: { display: '$199 scoped starter', status: 'fit-check' },
       timeline: FIT_TIME,
-      includes: ['One workflow', 'Up to three short procedures', 'Use existing tools'],
       excludes: 'One defined starter engagement; other requests and software costs are separate.',
       options: ['doc-checklists', 'doc-runbooks', 'doc-training', 'doc-upkeep'],
       checkoutMode: 'fit-check'
@@ -530,9 +485,7 @@
       service: 'work-from-anywhere',
       serviceName: 'Work From Anywhere',
       detailUrl: 'services/work-from-anywhere',
-      price: { display: '$149 scoped starter', status: 'fit-check' },
       timeline: FIT_TIME,
-      includes: ['One user', 'One device', 'One existing account or shared folder'],
       excludes: 'One defined starter engagement; other requests and software costs are separate.',
       options: ['remote-devices', 'remote-team', 'remote-backup'],
       checkoutMode: 'fit-check'
@@ -546,9 +499,7 @@
       service: 'technology-cost-cleanup',
       serviceName: 'Technology Cost Cleanup',
       detailUrl: 'services/technology-cost-cleanup',
-      price: { display: '$99 scoped starter', status: 'fit-check' },
       timeline: FIT_TIME,
-      includes: ['Review up to 10 subscriptions', 'Flag duplication and unused accounts', 'Savings estimate, cancel only with approval'],
       excludes: 'One defined starter engagement; other requests and software costs are separate.',
       options: ['cost-cancel', 'cost-recheck'],
       checkoutMode: 'fit-check'
@@ -564,9 +515,7 @@
       service: 'business-security',
       serviceName: 'Business Security',
       detailUrl: 'services/business-security',
-      price: { display: '$199 scoped starter', status: 'fit-check' },
       timeline: FIT_TIME,
-      includes: ['One user, up to three accounts', 'MFA and access review', 'Owner-approved changes'],
       excludes: 'One defined starter engagement; other requests and software costs are separate.',
       options: ['prot-devices', 'prot-training', 'prot-backup', 'prot-monitoring'],
       checkoutMode: 'fit-check'
@@ -580,9 +529,7 @@
       service: 'backup-recovery',
       serviceName: 'Backup & Recovery',
       detailUrl: 'services/backup-recovery',
-      price: { display: '$199 scoped starter', status: 'fit-check' },
       timeline: FIT_TIME,
-      includes: ['One computer and one backup destination', 'Test restore', 'Handoff instructions'],
       excludes: 'One defined starter engagement; other requests and software costs are separate.',
       options: ['prot-restore-test', 'prot-devices', 'prot-accounts', 'prot-monitoring'],
       checkoutMode: 'fit-check'
@@ -599,9 +546,7 @@
       detailUrl: 'services/business-security',
       alsoUrl: 'services/backup-recovery',
       alsoName: 'Backup & Recovery',
-      price: { display: '$349 scoped starter', status: 'fit-check' },
       timeline: FIT_TIME,
-      includes: ['One user and one computer', 'Account protection and backup setup', 'One verified restore'],
       excludes: 'One defined starter engagement; other requests and software costs are separate.',
       options: ['prot-devices', 'prot-backup', 'prot-restore-test', 'prot-training', 'prot-monitoring', 'prot-accounts'],
       checkoutMode: 'fit-check'
@@ -617,9 +562,7 @@
       service: 'pc-performance-protection',
       serviceName: 'PC Performance Protection',
       detailUrl: 'services/pc-performance-protection',
-      price: { display: '$79 scoped starter', status: 'fit-check' },
       timeline: FIT_TIME,
-      includes: ['One Windows computer', 'Review up to six priority apps', 'Test and explain how to undo changes'],
       excludes: 'Not a guarantee against freezes or a replacement for hardware repairs.',
       options: [],
       checkoutMode: 'fit-check'
@@ -651,9 +594,7 @@
       service: 'technology-partner',
       serviceName: 'Technology Partner',
       detailUrl: 'services/technology-partner',
-      price: { display: '$99/month', status: 'fit-check' },
       timeline: FIT_TIME,
-      includes: ['One remote support hour per month', 'One check-in', 'More work separately agreed; no 24/7 support'],
       excludes: 'One defined starter engagement. Additional requested work is only considered as a separately approved phase; fees for external tools and hardware are separate.',
       options: ['partner-people', 'partner-website', 'partner-backups'],
       checkoutMode: 'fit-check'
@@ -1056,13 +997,6 @@
   });
   installPlan({id:'simple-feature',goal:'grow',name:'Quote calculator feature',result:'Build one simple quote calculator with agreed inputs and output.',icon:'fa-calculator',service:'custom-apps-ai',serviceName:'Custom Apps & AI',detailUrl:'services/apps-and-ai',price:{display:'$200 · 4 work credits',status:'fit-check'},amount:200,credits:4,timeline:FIT_TIME,includes:['One scoped quote calculator','Agreed inputs and pricing rules','Test and handoff'],excludes:baseNote,options:[],checkoutMode:'fit-check',directOnly:true});
   installPlan({id:'pc-quick-fix',goal:'protect',name:'PC optimization ticket',result:'One small supported optimization to an existing Windows computer.',icon:'fa-gauge-high',service:'pc-performance-protection',serviceName:'PC Performance Protection',detailUrl:'services/pc-performance-protection',price:{display:'$50 · 1 work credit',status:'fit-check'},amount:50,credits:1,timeline:FIT_TIME,includes:['One small supported change','Test and explain how to undo it'],excludes:baseNote,options:[],checkoutMode:'fit-check',directOnly:true});
-  options['web-booking']={label:'Booking included',detail:'One compatible hosted booking flow included when relevant.'};
-  options['web-payments']={label:'Payment collection included',detail:'One compatible hosted payment/deposit link included when relevant.'};
-  options['web-store']={label:'Discuss a custom store',detail:'Complex stores are scoped separately.'};
-  options['web-copy'].priceNote='Separate optional Story: $100 / 2 work credits';
-  options['web-google'].priceNote='Separate optional Feature: $200 / 4 work credits';
-  options['web-email-marketing'].priceNote='Separate optional Story: $100 / 2 work credits';
-  options['web-care'].priceNote='Optional work-credit membership from $99/month';
   ['online-presence','customer-actions','business-complete','solo-standard','solo-complete'].forEach(function(id){
     var plan=plans.find(function(p){return p.id===id;});
     plan.options=['web-copy','web-google','web-email-marketing','web-care'];

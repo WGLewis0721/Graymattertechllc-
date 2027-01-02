@@ -264,14 +264,12 @@
     { id: 'buy', label: 'Buy', icon: 'fa-cart-shopping', summary: 'Buy products or packages', addons: ['Online store'] },
     { id: 'apply', label: 'Apply', icon: 'fa-pen-to-square', summary: 'Apply or sign up', addons: ['Application form'] },
     { id: 'upload', label: 'Upload Information', icon: 'fa-cloud-arrow-up', summary: 'Send you documents or photos', addons: ['File upload form'] },
-    { id: 'staff', label: 'Choose a Team Member', icon: 'fa-user-group', summary: 'Pick who they work with', addons: ['Team profiles', 'Online booking'] },
+    { id: 'staff', label: 'Choose a Team Member', icon: 'fa-user-group', summary: 'Pick who they work with', addons: ['Team profiles'] },
     { id: 'work', label: 'View Your Work', icon: 'fa-images', summary: 'See examples of your work', addons: ['Photo gallery'] }
   ];
 
-  /* What every website build starts from. Kept identical to the Starter
-     package on pricing.html: booking, payments, stores, and Google Business
-     Profile setup are separate scope, never universal inclusions. */
-  var websiteBaseAddons = ['Mobile-friendly design', 'Contact form', 'Basic on-page SEO setup'];
+  /* Standard commercial website foundation; additional work is scoped separately. */
+  var websiteBaseAddons = ['Mobile-friendly design', 'Contact form', 'Basic on-page SEO setup', 'Hosted booking flow when relevant', 'Hosted payment link when relevant'];
 
   /* --- WORKFLOW AUTOMATION OPTIONS ------------------------------ */
   var automationTasks = [
@@ -783,43 +781,6 @@
     }
   ];
 
-  /* --- WEBSITE PACKAGES -----------------------------------------
-     Mirrors the published pricing on pricing.html. Prices are the
-     business's own; none are invented here.
-  ---------------------------------------------------------------- */
-  var packages = [
-    {
-      id: 'starter',
-      tier: 'Starter',
-      name: 'Essential Site',
-      price: '$199',
-      forWho: 'I need a professional website.',
-      outcome: 'Customers can find you, understand what you do, and get in touch.',
-      features: ['One page', 'Mobile-friendly design', 'Booking and payments included when relevant', 'Contact and basic SEO', 'Walkthrough', '5 work credits'],
-      featured: false
-    },
-    {
-      id: 'business',
-      tier: 'Business',
-      name: 'Business Site',
-      price: '$349',
-      forWho: 'I want customers to contact or book me.',
-      outcome: 'Customers can browse services, see pricing, and book without calling.',
-      features: ['Up to 3 pages', 'Booking and payments included', 'One scoped customer workflow', 'Basic SEO', 'Walkthrough', '7 work credits'],
-      featured: true
-    },
-    {
-      id: 'growth',
-      tier: 'Growth',
-      name: 'Complete Business Site',
-      price: '$499',
-      forWho: 'I want my website connected to how my business runs.',
-      outcome: 'The website feeds the rest of your business instead of sitting beside it.',
-      features: ['Up to 4 pages', 'Booking and payments included', 'One follow-up or intake flow', 'Basic SEO', 'Walkthrough', '10 work credits'],
-      featured: false
-    }
-  ];
-
   /* --- HELPERS --------------------------------------------------- */
   function root() {
     return (document.body && document.body.dataset.root) || '';
@@ -897,7 +858,6 @@
     roadmapPreview: roadmapPreview,
     industries: industries,
     caseStudies: caseStudies,
-    packages: packages,
     root: root,
     url: url,
     getService: getService,
