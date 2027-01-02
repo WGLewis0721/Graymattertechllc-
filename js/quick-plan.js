@@ -30,8 +30,8 @@
   const services = [
     ['website','a website','online-presence',[
       ['found','more customers can find me','Get found'],['trust','customers know they can trust my business','Build trust'],['visibility','more people can find me on Google','Get found','web-google']]],
-    ['booking','online booking and quotes','customer-actions',[
-      ['book','customers can book without calling me','Get booked'],['quotes','customers can request a quote online','Get more quotes'],['payments','customers can book and pay online','Get paid','web-payments']]],
+    ['booking','online booking and quotes','online-presence',[
+      ['book','customers can book without calling me','Get booked'],['quotes','customers can request a quote online','Get more quotes'],['payments','customers can book and pay online','Get paid']]],
     ['automation','automated workflows','workflow-time-saver',[
       ['followups','I can follow up without remembering every customer','Save time','flow-followups'],['invoices','I spend less time chasing invoices','Get paid','flow-invoices'],['orders','I can keep orders organized','Stay organized']]],
     ['documents','organized paperwork and documents','process-system',[

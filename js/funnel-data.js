@@ -82,7 +82,7 @@
     step1Heading: 'What Do You Want to Fix First?',
     step1Sub: 'Choose the result that would help your business most right now.',
     planTitle: 'Your Plan',
-    planNote: 'The company confirms the exact scope, price and timeline before work starts.',
+    planNote: 'Standard engagements are $500 or less for their agreed scope. Package credits cover included work. Additional choices are optional, separately scoped requests; no payment until scope approval.',
     confirmSub: 'Review your choices. Nothing starts until you approve the scope, price, and timeline.',
     reassuranceTitle: 'Nothing Starts Until You Approve',
     reassurance: [
@@ -182,15 +182,15 @@
     },
     'app-portal': {
       label: 'A Portal or Internal Tool',
-      detail: 'A private place to check status, or a replacement for the spreadsheet you work around.'
+      detail: 'One small tool or prototype; production access systems are separately scoped.'
     },
     'app-payments': {
       label: 'Payments or Memberships',
-      detail: 'Paid plans and access that unlock when a payment clears.'
+      detail: 'One hosted payment link or a demo; custom billing is not included.'
     },
     'app-assistant': {
       label: 'An Assistant That Knows the Business',
-      detail: 'Answers drawn from your own documents and policies.'
+      detail: 'Fit-tested local demo using approved non-sensitive sample records on compatible existing hardware.'
     },
 
     /* --- website options ---------------------------------------- */
@@ -200,10 +200,10 @@
       guide: 'Recommended for appointment businesses',
       upgrade: {
         rank: 2,
-        price: { display: 'Starting at $1,500', status: 'approved' },
-        timeline: { display: 'Typically 2–3 weeks', status: 'approved' },
-        includes: ['Up to 5 customized pages', 'Online booking or quote requests', 'Services and pricing'],
-        why: 'Online booking is part of the Professional website package, so the plan moves up to that build.'
+        price: { display: '$349 fixed scope', status: 'approved' },
+        timeline: { display: 'Target 3–5 business days', status: 'approved' },
+        includes: ['Up to 3 pages', 'One hosted booking or quote-request flow', 'Basic SEO and analytics, one revision'],
+        why: 'One hosted booking or quote-request flow fits the $349 Business Site.'
       }
     },
     'web-payments': {
@@ -211,43 +211,43 @@
       detail: 'Customers pay you from the website instead of chasing an invoice.',
       upgrade: {
         rank: 3,
-        price: { display: 'Starting at $3,000', status: 'approved' },
-        timeline: { display: 'Typically 4–6 weeks', status: 'approved' },
-        includes: ['Up to 8 pages', 'Booking and payments', 'One core CRM or automation integration'],
-        why: 'Online payments are part of the Premium / Full Platform build, so the plan moves up to that build.'
+        price: { display: '$499 fixed scope', status: 'approved' },
+        timeline: { display: 'Target 5–7 business days', status: 'approved' },
+        includes: ['Up to 4 pages', 'One hosted booking or order flow', 'One hosted payment link, basic confirmation and analytics'],
+        why: 'One hosted payment link fits the $499 Book & Get Paid package.'
       }
     },
     'web-store': {
       label: 'Sell Products Online',
-      detail: 'A defined online store or digital-product scope, agreed in writing first.',
+      detail: 'One hosted checkout for a single product; custom stores are not included.',
       upgrade: {
         rank: 3,
-        price: { display: 'Starting at $3,000', status: 'approved' },
-        timeline: { display: 'Typically 4–6 weeks', status: 'approved' },
-        includes: ['Up to 8 pages', 'A defined store or digital-product scope', 'Booking and payments'],
-        why: 'An online store is part of the Premium / Full Platform build, so the plan moves up to that build.'
+        price: { display: '$499 fixed scope', status: 'approved' },
+        timeline: { display: 'Target 5–7 business days', status: 'approved' },
+        includes: ['Up to 4 pages', 'One hosted order flow or single-product checkout', 'One hosted payment link, basic confirmation and analytics'],
+        why: 'A single-product hosted checkout fits the $499 Book & Get Paid package; a full custom store is not included.'
       }
     },
     'web-copy': {
       label: 'Website Copywriting',
-      detail: 'The company writes the homepage, about and services copy for you.',
-      priceNote: 'Add-on: +$400 – $900'
+      detail: 'One page of customer-focused copy using your business facts.',
+      priceNote: 'Separate optional service: $99 for one page of copy'
     },
     'web-google': {
       label: 'Improve Google Visibility',
-      detail: 'Keyword research, meta tags, sitemap, and Google Search Console setup.',
-      priceNote: 'Add-on: +$350 – $750'
+      detail: 'One small site: titles, descriptions, sitemap and Search Console setup.',
+      priceNote: 'Separate optional service: $149 for focused SEO'
     },
     'web-email-marketing': {
       label: 'Stay in Touch by Email',
-      detail: 'Email list setup, a welcome sequence, and a sign-up form on your site.',
-      priceNote: 'Add-on: +$300 – $600'
+      detail: 'One welcome email and opt-in form using your existing platform.',
+      priceNote: 'Separate optional service: $149 for one opt-in and welcome email'
     },
     'web-care': {
       label: 'Keep It Updated Every Month',
-      detail: 'Monthly updates, backups, and small content changes handled for you.',
+      detail: 'One site: basic uptime check and up to 30 minutes of minor edits per month.',
       guide: 'Optional ongoing protection',
-      priceNote: 'Add-on: $149 – $299 / month'
+      priceNote: 'Optional ongoing care: $49/month, up to 30 minutes of edits'
     },
 
     /* --- opportunity finder -------------------------------------- */
@@ -412,13 +412,13 @@
       service: 'business-websites',
       serviceName: 'Website Solutions',
       detailUrl: 'services/business-websites',
-      price: { display: 'Starting at $750', status: 'approved' },
-      timeline: { display: 'Typically 7–10 business days', status: 'approved' },
-      includes: ['Up to 3 pages', 'Mobile-friendly design', 'Contact form'],
-      excludes: 'Online booking, payments, and stores are separate scope. Add one and the plan updates.',
+      price: { display: '$199 fixed scope', status: 'approved' },
+      timeline: { display: 'Target 2–3 business days', status: 'approved' },
+      includes: ['One mobile-friendly page', 'Contact form and basic SEO', 'One revision and handoff'],
+      excludes: 'Booking and payment collection are standard when relevant; custom stores are separate.',
       options: ['web-booking', 'web-copy', 'web-google', 'web-care'],
-      checkoutMode: 'deposit',
-      reserveLabel: 'Reserve Your Project',
+      checkoutMode: 'fit-check',
+      reserveLabel: 'Request Your Project',
       rank: 1
     },
     {
@@ -430,13 +430,13 @@
       service: 'business-websites',
       serviceName: 'Website Solutions',
       detailUrl: 'services/business-websites',
-      price: { display: 'Starting at $1,500', status: 'approved' },
-      timeline: { display: 'Typically 2–3 weeks', status: 'approved' },
-      includes: ['Up to 5 customized pages', 'Online booking or quote requests', 'Services and pricing'],
-      excludes: 'One customer action is set up in this plan. Online payments and online stores are part of the larger Full Platform build.',
+      price: { display: '$349 fixed scope', status: 'approved' },
+      timeline: { display: 'Target 3–5 business days', status: 'approved' },
+      includes: ['Up to 3 pages', 'One hosted booking or quote-request flow', 'Basic SEO and analytics, one revision'],
+      excludes: 'Booking and payment collection are standard where relevant; custom stores are excluded.',
       options: ['web-payments', 'web-store', 'web-email-marketing', 'web-copy', 'web-google', 'web-care'],
-      checkoutMode: 'deposit',
-      reserveLabel: 'Reserve Your Project',
+      checkoutMode: 'fit-check',
+      reserveLabel: 'Request Your Project',
       rank: 2
     },
     {
@@ -448,10 +448,10 @@
       service: 'business-opportunity-finder',
       serviceName: 'Business Opportunity Finder',
       detailUrl: 'services/business-opportunity-finder',
-      price: FIT_PRICE,
+      price: { display: '$149 scoped starter', status: 'fit-check' },
       timeline: FIT_TIME,
-      includes: ['Researched list of businesses that fit', 'Contact details where publicly available', 'Fit scoring so you know who to call first'],
-      excludes: 'You receive the research and the list. Making the outreach stays with you.',
+      includes: ['One local target market', 'Up to 15 qualified public leads', 'Contact details where available; no outreach'],
+      excludes: 'One defined starter engagement. Additional requested work is only considered as a separately approved phase; fees for external tools and hardware are separate.',
       options: ['opp-wider-area', 'opp-contracts', 'opp-recurring'],
       checkoutMode: 'fit-check'
     },
@@ -466,9 +466,10 @@
       service: 'workflow-automation',
       serviceName: 'Workflow Automation',
       detailUrl: 'services/workflow-automation',
-      price: FIT_PRICE,
+      price: { display: '$249 scoped starter', status: 'fit-check' },
       timeline: FIT_TIME,
-      includes: ['Map the repeat work first', 'One routine handed to a system', 'Connected to the tools you already use'],
+      includes: ['One repeatable task', 'Up to two compatible existing tools', 'Test and handoff'],
+      excludes: 'One defined starter engagement; other requests and software costs are separate.',
       options: ['flow-social-orders', 'flow-ai-command-center', 'flow-confirmations', 'flow-followups', 'flow-reviews', 'flow-records', 'flow-invoices'],
       checkoutMode: 'fit-check'
     },
@@ -481,10 +482,10 @@
       service: 'ai-consulting',
       serviceName: 'AI Consulting',
       detailUrl: 'services/ai-consulting',
-      price: FIT_PRICE,
+      price: { display: '$149 scoped starter', status: 'fit-check' },
       timeline: FIT_TIME,
-      includes: ['A short list of tasks worth doing', 'One task set up and tested', 'Training and simple written steps'],
-      excludes: 'Monthly fees for AI tools are separate and listed in your proposal.',
+      includes: ['One AI tool', 'One repeatable use case', 'Written instructions and walkthrough'],
+      excludes: 'One defined starter engagement. Additional requested work is only considered as a separately approved phase; fees for external tools and hardware are separate.',
       options: ['ai-forms', 'ai-receptionist', 'ai-command-center'],
       checkoutMode: 'fit-check'
     },
@@ -497,9 +498,10 @@
       service: 'custom-apps-ai',
       serviceName: 'Custom Apps & AI',
       detailUrl: 'services/apps-and-ai',
-      price: FIT_PRICE,
+      price: { display: '$499 scoped starter', status: 'fit-check' },
       timeline: FIT_TIME,
-      includes: ['A written scope before work starts', 'Working previews while it is built', 'Yours to keep after final payment'],
+      includes: ['One small single-purpose calculator, form or prototype', 'Or local AI starter on compatible existing hardware with approved non-sensitive samples', 'Fit check and handoff; no custom production backend or sensitive records'],
+      excludes: 'One defined starter engagement; other requests and software costs are separate.',
       options: ['app-booking', 'app-portal', 'app-payments', 'app-assistant'],
       checkoutMode: 'fit-check'
     },
@@ -512,9 +514,10 @@
       service: 'process-documentation',
       serviceName: 'Process & Documentation Systems',
       detailUrl: 'services/process-documentation',
-      price: FIT_PRICE,
+      price: { display: '$199 scoped starter', status: 'fit-check' },
       timeline: FIT_TIME,
-      includes: ['Written steps for the work you repeat', 'One current version, one place', 'Kept in tools you already pay for'],
+      includes: ['One workflow', 'Up to three short procedures', 'Use existing tools'],
+      excludes: 'One defined starter engagement; other requests and software costs are separate.',
       options: ['doc-checklists', 'doc-runbooks', 'doc-training', 'doc-upkeep'],
       checkoutMode: 'fit-check'
     },
@@ -527,9 +530,10 @@
       service: 'work-from-anywhere',
       serviceName: 'Work From Anywhere',
       detailUrl: 'services/work-from-anywhere',
-      price: FIT_PRICE,
+      price: { display: '$149 scoped starter', status: 'fit-check' },
       timeline: FIT_TIME,
-      includes: ['Secure access to files and shared folders', 'Email and apps on the device you have', 'Safer remote login'],
+      includes: ['One user', 'One device', 'One existing account or shared folder'],
+      excludes: 'One defined starter engagement; other requests and software costs are separate.',
       options: ['remote-devices', 'remote-team', 'remote-backup'],
       checkoutMode: 'fit-check'
     },
@@ -542,9 +546,10 @@
       service: 'technology-cost-cleanup',
       serviceName: 'Technology Cost Cleanup',
       detailUrl: 'services/technology-cost-cleanup',
-      price: FIT_PRICE,
+      price: { display: '$99 scoped starter', status: 'fit-check' },
       timeline: FIT_TIME,
-      includes: ['Every subscription listed', 'Duplicates and unused accounts flagged', 'Plain-numbers savings estimate'],
+      includes: ['Review up to 10 subscriptions', 'Flag duplication and unused accounts', 'Savings estimate, cancel only with approval'],
+      excludes: 'One defined starter engagement; other requests and software costs are separate.',
       options: ['cost-cancel', 'cost-recheck'],
       checkoutMode: 'fit-check'
     },
@@ -559,9 +564,10 @@
       service: 'business-security',
       serviceName: 'Business Security',
       detailUrl: 'services/business-security',
-      price: FIT_PRICE,
+      price: { display: '$199 scoped starter', status: 'fit-check' },
       timeline: FIT_TIME,
-      includes: ['Business email and logins protected', 'Access reviewed and old access removed', 'Plain-English explanation of the risks'],
+      includes: ['One user, up to three accounts', 'MFA and access review', 'Owner-approved changes'],
+      excludes: 'One defined starter engagement; other requests and software costs are separate.',
       options: ['prot-devices', 'prot-training', 'prot-backup', 'prot-monitoring'],
       checkoutMode: 'fit-check'
     },
@@ -574,9 +580,10 @@
       service: 'backup-recovery',
       serviceName: 'Backup & Recovery',
       detailUrl: 'services/backup-recovery',
-      price: FIT_PRICE,
+      price: { display: '$199 scoped starter', status: 'fit-check' },
       timeline: FIT_TIME,
-      includes: ['Automatic backup of important business files', 'A written recovery plan', 'Protection against deletion and device failure'],
+      includes: ['One computer and one backup destination', 'Test restore', 'Handoff instructions'],
+      excludes: 'One defined starter engagement; other requests and software costs are separate.',
       options: ['prot-restore-test', 'prot-devices', 'prot-accounts', 'prot-monitoring'],
       checkoutMode: 'fit-check'
     },
@@ -592,9 +599,10 @@
       detailUrl: 'services/business-security',
       alsoUrl: 'services/backup-recovery',
       alsoName: 'Backup & Recovery',
-      price: FIT_PRICE,
+      price: { display: '$349 scoped starter', status: 'fit-check' },
       timeline: FIT_TIME,
-      includes: ['Accounts, devices, and access secured', 'Important files backed up automatically', 'One coordinated plan instead of two'],
+      includes: ['One user and one computer', 'Account protection and backup setup', 'One verified restore'],
+      excludes: 'One defined starter engagement; other requests and software costs are separate.',
       options: ['prot-devices', 'prot-backup', 'prot-restore-test', 'prot-training', 'prot-monitoring', 'prot-accounts'],
       checkoutMode: 'fit-check'
     },
@@ -609,10 +617,10 @@
       service: 'pc-performance-protection',
       serviceName: 'PC Performance Protection',
       detailUrl: 'services/pc-performance-protection',
-      price: FIT_PRICE,
+      price: { display: '$79 scoped starter', status: 'fit-check' },
       timeline: FIT_TIME,
-      includes: ['Review your PC and choose up to six priority apps', 'Set up compatible background performance protection', 'Test your normal workflow and explain how to review or undo adjustments'],
-      excludes: 'Not a guarantee against freezes or a replacement for hardware repairs or upgrades.',
+      includes: ['One Windows computer', 'Review up to six priority apps', 'Test and explain how to undo changes'],
+      excludes: 'Not a guarantee against freezes or a replacement for hardware repairs.',
       options: [],
       checkoutMode: 'fit-check'
     },
@@ -621,14 +629,14 @@
       goal: 'support',
       name: 'Business Technology Checkup',
       badge: 'One-Time',
-      result: 'The checkup reviews current systems, identifies priorities and provides an action plan.',
+      result: 'The checkup reviews your primary systems and provides a one-page action plan.',
       icon: 'fa-clipboard-check',
       service: 'business-technology-checkup',
       serviceName: 'Business Technology Checkup',
       detailUrl: 'services/business-technology-checkup',
-      price: { display: '$349 flat', status: 'approved' },
-      timeline: { display: 'One 90-minute session plus a written plan', status: 'approved' },
-      includes: ['Review of your software, systems, and accounts', 'Security, backup, and cost gaps identified', 'A prioritized plan you are free to act on yourself', 'The $349 is credited toward a project booked within 30 days'],
+      price: { display: '$99 flat', status: 'approved' },
+      timeline: { display: 'One 45-minute remote session plus a one-page plan', status: 'approved' },
+      includes: ['Review of your primary device, website, accounts and software', 'Security, backup, and cost gaps identified', 'A prioritized plan you are free to act on yourself', 'The $99 is credited toward a project booked within 30 days'],
       excludes: 'This is the review and the plan. There is no obligation to purchase implementation afterwards.',
       options: [],
       checkoutMode: 'fit-check'
@@ -643,15 +651,427 @@
       service: 'technology-partner',
       serviceName: 'Technology Partner',
       detailUrl: 'services/technology-partner',
-      price: FIT_PRICE,
+      price: { display: '$99/month', status: 'fit-check' },
       timeline: FIT_TIME,
-      includes: ['One place to call when technology gets in the way', 'Maintenance and monitoring handled', 'A second opinion before you buy anything'],
-      excludes: 'Ongoing support is arranged monthly, with what it covers written down before it starts.',
+      includes: ['One remote support hour per month', 'One check-in', 'More work separately agreed; no 24/7 support'],
+      excludes: 'One defined starter engagement. Additional requested work is only considered as a separately approved phase; fees for external tools and hardware are separate.',
       options: ['partner-people', 'partner-website', 'partner-backups'],
       checkoutMode: 'fit-check'
     }
   ];
 
+
+  /* Approved audience packages and common Agile work credits. */
+  var corePricing = {
+  "audiences": [
+    {
+      "id": "solo",
+      "label": "Individuals & Solo Entrepreneurs",
+      "short": "Individuals & Solo",
+      "plans": [
+        "solo-starter",
+        "solo-standard",
+        "solo-complete"
+      ],
+      "membership": "technology-partner"
+    },
+    {
+      "id": "business",
+      "label": "Businesses",
+      "short": "Businesses",
+      "plans": [
+        "online-presence",
+        "customer-actions",
+        "business-complete"
+      ],
+      "membership": "partner-business"
+    },
+    {
+      "id": "organization",
+      "label": "Organizations",
+      "short": "Organizations",
+      "plans": [
+        "organization-starter",
+        "organization-standard",
+        "organization-complete"
+      ],
+      "membership": "partner-organization"
+    }
+  ],
+  "packages": [
+    [
+      "solo-starter",
+      "grow",
+      "Individual Starter",
+      "Get set up",
+      99,
+      4,
+      "Connect booking and payments or fix a specific problem.",
+      [
+        "Existing-site booking + payments",
+        "Or a scoped technology improvement",
+        "Guides, templates and handoff"
+      ],
+      "One chosen supported setup or scope; no new website in this package."
+    ],
+    [
+      "solo-standard",
+      "grow",
+      "Individual Standard",
+      "Get online",
+      199,
+      5,
+      "Launch a commercial website for your passion or business.",
+      [
+        "One-page commercial website",
+        "Booking, payments and intake included",
+        "Basic SEO and walkthrough"
+      ],
+      "One compatible hosted booking flow and one hosted payment/deposit link when relevant; provider fees separate."
+    ],
+    [
+      "solo-complete",
+      "grow",
+      "Individual Complete",
+      "Grow your business",
+      299,
+      6,
+      "Build a more complete online presence.",
+      [
+        "Up to two standard pages",
+        "Booking and payment collection",
+        "One supported small workflow"
+      ],
+      "One compatible hosted booking and payment flow; one bounded workflow subject to fit."
+    ],
+    [
+      "online-presence",
+      "grow",
+      "Business Starter",
+      "Business essentials",
+      199,
+      5,
+      "Make it easy for customers to find, book and pay you.",
+      [
+        "One-page commercial website",
+        "Booking, payments and intake included",
+        "Basic SEO and walkthrough"
+      ],
+      "One compatible hosted booking and payment flow; provider fees separate."
+    ],
+    [
+      "customer-actions",
+      "grow",
+      "Business Standard",
+      "Streamline operations",
+      349,
+      7,
+      "Give customers a smoother experience.",
+      [
+        "Up to three standard pages",
+        "Booking and payment collection",
+        "One scoped customer workflow"
+      ],
+      "One compatible hosted booking and payment flow; one scoped customer workflow."
+    ],
+    [
+      "business-complete",
+      "grow",
+      "Business Complete",
+      "Complete business setup",
+      499,
+      10,
+      "Connect the everyday steps that bring you customers.",
+      [
+        "Up to four standard pages",
+        "Booking and payment collection",
+        "One automated follow-up or intake flow"
+      ],
+      "One compatible hosted booking and payment flow; no custom store backend."
+    ],
+    [
+      "organization-starter",
+      "support",
+      "Organization Starter",
+      "Organize intake",
+      299,
+      6,
+      "Bring member or team requests into one place.",
+      [
+        "One member or team intake system",
+        "Existing supported tool",
+        "Training and handoff"
+      ],
+      "One compatible existing tool and one bounded intake process; no production regulated data."
+    ],
+    [
+      "organization-standard",
+      "support",
+      "Organization Standard",
+      "Simplify paperwork",
+      399,
+      8,
+      "Reduce manual document and approval steps.",
+      [
+        "One shared document/approval workflow",
+        "Agreed roles and permissions",
+        "Test and walkthrough"
+      ],
+      "One bounded existing-tool workflow; scope and permissions confirmed before work."
+    ],
+    [
+      "organization-complete",
+      "support",
+      "Organization Complete",
+      "Improve operations",
+      499,
+      10,
+      "Develop a focused solution for a specific bottleneck.",
+      [
+        "Bounded internal tool prototype or",
+        "Non-sensitive private AI pilot",
+        "Handoff and defined acceptance"
+      ],
+      "Compatible customer hardware and approved non-sensitive sample records only; no production regulated-data deployment."
+    ]
+  ],
+  "memberships": [
+    [
+      "technology-partner",
+      "Individual / Solo Membership",
+      99,
+      2
+    ],
+    [
+      "partner-business",
+      "Business Membership",
+      229,
+      5
+    ],
+    [
+      "partner-organization",
+      "Organization Membership",
+      449,
+      10
+    ]
+  ],
+  "workTypes": [
+    [
+      "work-ticket",
+      "Ticket",
+      50,
+      1,
+      "One small change or fix to an existing system.",
+      "Fix a broken contact link."
+    ],
+    [
+      "work-spike",
+      "Spike",
+      100,
+      2,
+      "A time-boxed investigation with findings and a recommendation.",
+      "Find why a form stops sending emails."
+    ],
+    [
+      "work-story",
+      "Story",
+      100,
+      2,
+      "One defined capability that the customer can use and test.",
+      "Send an appointment confirmation."
+    ],
+    [
+      "work-feature",
+      "Feature",
+      200,
+      4,
+      "One complete function made up of one or more steps.",
+      "Build a simple quote calculator."
+    ],
+    [
+      "work-epic",
+      "Epic",
+      350,
+      7,
+      "A group of related capabilities that solves one larger business need.",
+      "Intake, confirmations and follow-ups."
+    ],
+    [
+      "work-project",
+      "Project",
+      500,
+      10,
+      "A small complete solution with agreed deliverables, testing and handoff.",
+      "A scoped commercial website and customer workflow."
+    ]
+  ]
+};
+  var scopedWork = {
+  "opportunity-list": [
+    100,
+    2,
+    "Story",
+    [
+      "One local target market",
+      "Up to 10 qualified public leads",
+      "Contact details where available; no outreach"
+    ]
+  ],
+  "workflow-time-saver": [
+    200,
+    4,
+    "Feature",
+    [
+      "One scoped supported workflow",
+      "Use compatible existing tools",
+      "Test and handoff"
+    ]
+  ],
+  "ai-consulting": [
+    100,
+    2,
+    "Story",
+    [
+      "One AI tool",
+      "One repeatable use case",
+      "Written instructions and walkthrough"
+    ]
+  ],
+  "custom-app": [
+    500,
+    10,
+    "Project",
+    [
+      "One bounded tool or prototype",
+      "Or local AI pilot on compatible existing hardware using approved non-sensitive samples",
+      "Fit check and handoff; no complex backend or sensitive records"
+    ]
+  ],
+  "process-system": [
+    200,
+    4,
+    "Feature",
+    [
+      "One scoped workflow",
+      "Up to three short procedures",
+      "Use existing tools"
+    ]
+  ],
+  "work-anywhere": [
+    100,
+    2,
+    "Story",
+    [
+      "One user",
+      "One device",
+      "One existing account or shared folder"
+    ]
+  ],
+  "cost-cleanup": [
+    100,
+    2,
+    "Spike",
+    [
+      "Review up to five subscriptions",
+      "Flag duplication and unused accounts",
+      "Savings estimate; cancel only with approval"
+    ]
+  ],
+  "security-setup": [
+    200,
+    4,
+    "Feature",
+    [
+      "One user, up to three accounts",
+      "MFA and access review",
+      "Owner-approved changes"
+    ]
+  ],
+  "backup-setup": [
+    200,
+    4,
+    "Feature",
+    [
+      "One computer and one backup destination",
+      "Test restore",
+      "Handoff instructions"
+    ]
+  ],
+  "complete-protection": [
+    350,
+    7,
+    "Epic",
+    [
+      "One user and one computer",
+      "Account protection and backup setup",
+      "One verified restore"
+    ]
+  ],
+  "pc-performance-protection": [
+    100,
+    2,
+    "Story",
+    [
+      "One eligible Windows computer",
+      "Review up to six priority apps",
+      "Test and explain undo"
+    ]
+  ]
+};
+
+  function installPlan(obj) {
+    var existing = plans.find(function (p) { return p.id === obj.id; });
+    if (existing) Object.assign(existing, obj);
+    else plans.push(obj);
+  }
+  var baseNote = 'Written scope, price and timeline before work starts. Hardware and third-party fees disclosed separately. Package credits cover the agreed work, not an extra balance.';
+  corePricing.packages.forEach(function (p) {
+    var web = p[1] === 'grow';
+    installPlan({ id:p[0], goal:p[1], name:p[2], displayName:p[3], result:p[6],
+      icon:web?'fa-desktop':'fa-folder-tree', service:web?'business-websites':'process-documentation',
+      serviceName:web?'Website Solutions':'Organization solutions',
+      detailUrl:web?'services/business-websites':'services/process-documentation',
+      price:{display:'$'+p[4]+' · '+p[5]+' work credits',status:'approved'}, credits:p[5], amount:p[4],
+      timeline:FIT_TIME, includes:p[7], excludes:p[8]+' '+baseNote,
+      options:[], checkoutMode:'fit-check', directOnly:!['online-presence','customer-actions','business-complete'].includes(p[0]) });
+  });
+  corePricing.memberships.forEach(function(p) {
+    installPlan({id:p[0],goal:'support',name:p[1],result:'Optional ongoing work-credit capacity for approved tasks.',
+      icon:'fa-headset',service:'technology-partner',serviceName:'Technology Partner',detailUrl:'services/technology-partner',
+      price:{display:'$'+p[2]+'/month · '+p[3]+' work credits',status:'approved'},credits:p[3],amount:p[2],timeline:FIT_TIME,
+      includes:[p[3]+' work credits per month','Apply to scoped, approved work','No unlimited support or automatic overage'],
+      excludes:'Membership request only; billing and work reservation rules confirmed in writing before activation.',options:[],checkoutMode:'fit-check',directOnly:p[0]!=='technology-partner'});
+  });
+  corePricing.workTypes.forEach(function(p){
+    installPlan({id:p[0],goal:'support',name:p[1]+' — pay as you go',result:p[4],icon:'fa-ticket',
+      service:'business-technology-checkup',serviceName:'Agile work menu',detailUrl:'pricing#custom-work',
+      price:{display:'$'+p[2]+' · '+p[3]+' work credit'+(p[3]===1?'':'s'),status:'approved'},credits:p[3],amount:p[2],timeline:FIT_TIME,
+      includes:[p[4],'Example: '+p[5],'Agreed scope and completion check'],excludes:baseNote,options:[],checkoutMode:'fit-check',directOnly:true});
+  });
+  Object.keys(scopedWork).forEach(function(id){
+    var p=plans.find(function(p){return p.id===id;});var s=scopedWork[id];
+    if(!p)return;
+    p.price={display:'$'+s[0]+' · '+s[1]+' work credits ('+s[2]+')',status:'fit-check'};
+    p.credits=s[1];p.amount=s[0];p.includes=s[3];
+  });
+  installPlan({id:'simple-feature',goal:'grow',name:'Quote calculator feature',result:'Build one simple quote calculator with agreed inputs and output.',icon:'fa-calculator',service:'custom-apps-ai',serviceName:'Custom Apps & AI',detailUrl:'services/apps-and-ai',price:{display:'$200 · 4 work credits',status:'fit-check'},amount:200,credits:4,timeline:FIT_TIME,includes:['One scoped quote calculator','Agreed inputs and pricing rules','Test and handoff'],excludes:baseNote,options:[],checkoutMode:'fit-check',directOnly:true});
+  installPlan({id:'pc-quick-fix',goal:'protect',name:'PC optimization ticket',result:'One small supported optimization to an existing Windows computer.',icon:'fa-gauge-high',service:'pc-performance-protection',serviceName:'PC Performance Protection',detailUrl:'services/pc-performance-protection',price:{display:'$50 · 1 work credit',status:'fit-check'},amount:50,credits:1,timeline:FIT_TIME,includes:['One small supported change','Test and explain how to undo it'],excludes:baseNote,options:[],checkoutMode:'fit-check',directOnly:true});
+  options['web-booking']={label:'Booking included',detail:'One compatible hosted booking flow included when relevant.'};
+  options['web-payments']={label:'Payment collection included',detail:'One compatible hosted payment/deposit link included when relevant.'};
+  options['web-store']={label:'Discuss a custom store',detail:'Complex stores are scoped separately.'};
+  options['web-copy'].priceNote='Separate optional Story: $100 / 2 work credits';
+  options['web-google'].priceNote='Separate optional Feature: $200 / 4 work credits';
+  options['web-email-marketing'].priceNote='Separate optional Story: $100 / 2 work credits';
+  options['web-care'].priceNote='Optional work-credit membership from $99/month';
+  ['online-presence','customer-actions','business-complete','solo-standard','solo-complete'].forEach(function(id){
+    var plan=plans.find(function(p){return p.id===id;});
+    plan.options=['web-copy','web-google','web-email-marketing','web-care'];
+  });
+
+  // The four core service families are the same throughout the site.
+  outcomes[0].title='Websites';outcomes[1].title='Operations';outcomes[2].title='Security';
+  outcomes[3]={id:'ai',legacyGoal:'save-time',title:'AI',description:'Put AI to work in your day-to-day operations.',cta:'Explore AI',icon:'fa-brain',planTitle:'Your AI Plan',shortGoal:'Use AI'};
+  plans.forEach(function(p){if(p.goal==='support')p.goal='operate';if(['ai-consulting','custom-app','simple-feature'].includes(p.id))p.goal='ai';if(p.id==='pc-performance-protection')p.goal='protect';if(p.id==='opportunity-list')p.goal='operate';});
   /* ---------------------------------------------------------------
      GUIDED RECOMMENDATION - three questions, one answer
   ---------------------------------------------------------------- */
@@ -663,7 +1083,7 @@
         { id: 'grow', label: 'Get more customers' },
         { id: 'operate', label: 'Save time and money' },
         { id: 'protect', label: 'Protect your business' },
-        { id: 'support', label: 'Manage business technology' }
+        { id: 'ai', label: 'Use AI in my business' }
       ]
     },
     {
@@ -694,6 +1114,8 @@
   /* First matching rule wins, so the specific ones come first.
      `why` is one plain sentence built from what the customer said. */
   var rules = [
+    { when: { result: 'ai' }, plan: 'ai-consulting', why: 'start by choosing one useful task and learning how to use AI for it.' },
+
     { when: { frustration: 'ai-start' }, plan: 'ai-consulting',
       why: 'you want to use AI, and picking one task worth doing comes before picking a tool.' },
     { when: { result: 'support', mode: 'ongoing' }, plan: 'technology-partner',
@@ -752,7 +1174,7 @@
     packages: {
       'starter': { plan: 'online-presence' },
       'business': { plan: 'customer-actions' },
-      'growth': { plan: 'customer-actions', options: ['web-payments'] }
+      'growth': { plan: 'business-complete' }
     },
     services: {
       'business-websites': { goal: 'grow' },
@@ -776,7 +1198,7 @@
       'organize-my-business': { goal: 'operate' },
       'work-from-anywhere': { goal: 'operate' },
       'protect-my-business': { goal: 'protect' },
-      'handle-it-for-me': { goal: 'support' }
+      'handle-it-for-me': { goal: 'operate' }
     }
   };
 
@@ -791,6 +1213,7 @@
      HELPERS
   ---------------------------------------------------------------- */
   function getOutcome(id) {
+    if(id==='support')id='operate';
     for (var i = 0; i < outcomes.length; i++) if (outcomes[i].id === id) return outcomes[i];
     return null;
   }
@@ -801,7 +1224,8 @@
   }
 
   function plansFor(goal) {
-    return plans.filter(function (p) { return p.goal === goal; });
+    if(goal==='support')goal='operate';
+    return plans.filter(function (p) { return p.goal === goal && !p.directOnly; });
   }
 
   function getOption(id) {
@@ -895,6 +1319,7 @@
 
   global.GM_FUNNEL = {
     copy: COPY,
+    corePricing: corePricing,
     checkout: CHECKOUT,
     outcomes: outcomes,
     plans: plans,

@@ -255,12 +255,12 @@
   ---------------------------------------------------------------- */
   var websiteActions = [
     { id: 'call', label: 'Call', icon: 'fa-phone', summary: 'Call you in one tap', addons: [] },
-    { id: 'book', label: 'Book', icon: 'fa-calendar-check', summary: 'Book an appointment', addons: ['Online booking'] },
+    { id: 'book', label: 'Book', icon: 'fa-calendar-check', summary: 'Book an appointment', addons: [] },
     { id: 'quote', label: 'Request a Quote', icon: 'fa-file-invoice', summary: 'Request a quote', addons: ['Quote request form'] },
     { id: 'directions', label: 'Get Directions', icon: 'fa-map-location-dot', summary: 'Find your location', addons: ['Google Business Profile setup'] },
     { id: 'services', label: 'View Services', icon: 'fa-list-check', summary: 'Understand what you offer', addons: [] },
     { id: 'pricing', label: 'See Pricing', icon: 'fa-tag', summary: 'See what things cost', addons: [] },
-    { id: 'pay', label: 'Pay', icon: 'fa-credit-card', summary: 'Pay you online', addons: ['Online payments'] },
+    { id: 'pay', label: 'Pay', icon: 'fa-credit-card', summary: 'Pay you online', addons: [] },
     { id: 'buy', label: 'Buy', icon: 'fa-cart-shopping', summary: 'Buy products or packages', addons: ['Online store'] },
     { id: 'apply', label: 'Apply', icon: 'fa-pen-to-square', summary: 'Apply or sign up', addons: ['Application form'] },
     { id: 'upload', label: 'Upload Information', icon: 'fa-cloud-arrow-up', summary: 'Send you documents or photos', addons: ['File upload form'] },
@@ -792,30 +792,30 @@
       id: 'starter',
       tier: 'Starter',
       name: 'Essential Site',
-      price: 'From $750',
+      price: '$199',
       forWho: 'I need a professional website.',
       outcome: 'Customers can find you, understand what you do, and get in touch.',
-      features: ['Up to 3 pages', 'Mobile-friendly design', 'Contact form', 'Social links', 'Basic search setup', 'Delivered in 7–10 business days'],
+      features: ['One page', 'Mobile-friendly design', 'Booking and payments included when relevant', 'Contact and basic SEO', 'Walkthrough', '5 work credits'],
       featured: false
     },
     {
       id: 'business',
       tier: 'Business',
       name: 'Business Site',
-      price: 'From $1,500',
+      price: '$349',
       forWho: 'I want customers to contact or book me.',
       outcome: 'Customers can browse services, see pricing, and book without calling.',
-      features: ['Up to 5 customized pages', 'Online booking', 'Inquiry form', 'Services and pricing', 'Photo gallery', 'Search and analytics setup', 'Delivered in 2–3 weeks'],
+      features: ['Up to 3 pages', 'Booking and payments included', 'One scoped customer workflow', 'Basic SEO', 'Walkthrough', '7 work credits'],
       featured: true
     },
     {
       id: 'growth',
       tier: 'Growth',
-      name: 'Full Platform',
-      price: 'From $3,000',
+      name: 'Complete Business Site',
+      price: '$499',
       forWho: 'I want my website connected to how my business runs.',
       outcome: 'The website feeds the rest of your business instead of sitting beside it.',
-      features: ['Up to 8 pages', 'Booking and payments', 'Defined e-commerce or digital-product scope', 'One core automation integration', 'Lead capture', 'Analytics and conversion tracking', 'Delivered in 4–6 weeks'],
+      features: ['Up to 4 pages', 'Booking and payments included', 'One follow-up or intake flow', 'Basic SEO', 'Walkthrough', '10 work credits'],
       featured: false
     }
   ];

@@ -115,8 +115,7 @@
   function applySnapshot(data) {
     if (!data || typeof data !== 'object') return false;
     const plan = data.plan && F.getPlan(data.plan) ? data.plan : null;
-    const goal = data.goal && F.getOutcome(data.goal) ? data.goal
-               : (plan ? F.getPlan(plan).goal : null);
+    const goal = plan ? F.getPlan(plan).goal : (data.goal && F.getOutcome(data.goal) ? F.getOutcome(data.goal).id : null);
     state.goal = goal;
     state.plan = plan;
     state.options = Array.isArray(data.options)

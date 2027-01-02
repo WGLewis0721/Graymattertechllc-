@@ -79,6 +79,7 @@
     const optionIds = (current.options || []).filter(function (id) { return F.allows(plan.id, id); });
     const answers = current.answers || {};
     const quick = current.quick;
+    const audience = {solo:'Individual / Solo entrepreneur',business:'Business',organization:'Organization'}[new URLSearchParams(window.location.search).get('audience')] || '';
     const outcome = F.getOutcome(plan.goal);
     const money = F.pricing(plan.id, optionIds);
     const action = F.resolveAction(plan.id);
@@ -92,6 +93,7 @@
       '<div class="plan-intake">' +
         '<h3>' + esc(outcome ? outcome.planTitle : 'Your Plan') + '</h3>' +
         '<dl class="plan-intake-list">' +
+          (audience ? '<div><dt>Customer type</dt><dd>' + esc(audience) + '</dd></div>' : '') +
           '<div><dt>Starting with</dt><dd>' + esc(plan.name) + '</dd></div>' +
           '<div><dt>Included</dt><dd>' + esc(money.includes.join(' · ')) + '</dd></div>' +
           (optionLabels.length
@@ -117,7 +119,7 @@
     set('plan_goal', outcome ? outcome.title : '');
     set('plan_starting_point', plan.name + ' (' + plan.serviceName + ')');
     set('plan_options', optionLabels.length ? optionLabels.join('; ') : 'None');
-    set('plan_answers', [quick ? quick.sentence : '', ...answerLines].filter(Boolean).join(' | ') || 'Guided questions not used');
+    set('plan_answers', [audience, quick ? quick.sentence : '', ...answerLines].filter(Boolean).join(' | ') || 'Guided questions not used');
     set('plan_price', money.price.display +
       (money.price.status === 'approved' ? ' (published starting price)' : ' (not yet quoted)'));
     set('plan_timeline', money.timeline.display +
